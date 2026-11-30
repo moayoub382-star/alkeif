@@ -186,15 +186,8 @@ export const en = {
       philosophyP1:
         "ALKEIF takes its name from al-keif — an old Levantine word for pleasure taken slowly, without hurry. It started as a rejection of the rushed tasting menu and the loud dining room: food rooted in Levantine and Gulf tradition, served in a room built for staying rather than turning tables.",
       philosophyP2: "We're a few blocks off the Strip, close enough to walk to, far enough to leave the noise behind.",
-      chefEyebrow: "Executive Chef",
-      chefName: "Chef Omar Haddad",
-      chefBio:
-        "Chef Omar Haddad leads the kitchen at ALKEIF, building every dish on technique learned in family kitchens across the Levant and refined in fine-dining kitchens since. His approach favors restraint — bright acidity, patient spicing, and ingredients treated with a light hand.",
-      chefBioNote: "Full chef bio and credentials pending final content sign-off.",
       closing: "Come see it for yourself.",
       diningRoomImageAlt: "Interior of the main dining room",
-      diningRoomImageCaption: "Opened 2024",
-      chefImageAlt: "Chef Omar Haddad in the kitchen",
     },
     gallery: {
       eyebrow: "Gallery",
@@ -218,7 +211,7 @@ export const en = {
     },
     events: {
       eyebrow: "The Calendar",
-      title: "Tastings, residencies, and evenings worth planning around.",
+      title: "Evenings worth planning around.",
       emptyTitle: "Nothing on the calendar right now.",
       emptyDescription:
         "Check back soon, or follow us on social for announcements. Planning something of your own? We host private events year-round.",
@@ -432,7 +425,7 @@ export const en = {
     },
     events: {
       title: "Events",
-      description: (name: string) => `Upcoming tastings, chef residencies, and special evenings at ${name}.`,
+      description: (name: string) => `Upcoming events and special evenings at ${name}.`,
     },
     faq: {
       title: "FAQ",

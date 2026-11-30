@@ -55,7 +55,6 @@ export default async function OurStoryPage({ params }: { params: Promise<{ local
                 src={restaurant.ourStory.diningRoom?.src}
                 objectPosition={restaurant.ourStory.diningRoom?.position}
                 alt={t.diningRoomImageAlt}
-                caption={t.diningRoomImageCaption}
                 tone="warm"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
@@ -75,36 +74,12 @@ export default async function OurStoryPage({ params }: { params: Promise<{ local
         </Container>
       </section>
 
-      <section className="border-y border-border bg-surface py-20 md:py-36">
-        <Container>
-          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6 lg:col-start-1">
-              <Reveal variant="fade">
-                <Eyebrow>{t.chefEyebrow}</Eyebrow>
-              </Reveal>
-              <h2 className="text-headline font-display text-text-primary">
-                <RevealText text={t.chefName} />
-              </h2>
-              <Reveal variant="blur" delay={150}>
-                <p className="mt-8 max-w-lg text-base leading-[1.8] text-text-secondary md:text-lg">{t.chefBio}</p>
-                <p className="mt-4 text-xs text-text-muted">{t.chefBioNote}</p>
-              </Reveal>
-            </div>
-            <Reveal variant="image" className="relative aspect-square lg:col-span-5 lg:col-start-8">
-              <Media
-                fill
-                src={restaurant.ourStory.chef?.src}
-                objectPosition={restaurant.ourStory.chef?.position}
-                alt={t.chefImageAlt}
-                tone="deep"
-                sizes="(min-width: 1024px) 40vw, 100vw"
-              />
-            </Reveal>
-          </div>
-        </Container>
-      </section>
+      {/* TODO(content): the Executive Chef section was removed because the
+          name and bio were placeholders. Restore it (with a real photo slot
+          in content/media.ts) once the client supplies a real, approved
+          chef name and bio — see CONTENT_TODO.md. */}
 
-      <section className="bg-background py-24 text-center md:py-40">
+      <section className="border-t border-border bg-background py-24 text-center md:py-40">
         <Container>
           <h2 className="mx-auto max-w-[16ch] text-statement font-display text-text-primary">
             <RevealText text={t.closing} />
