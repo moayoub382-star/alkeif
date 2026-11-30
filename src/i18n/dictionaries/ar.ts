@@ -137,7 +137,7 @@ export const ar: typeof en = {
     contact: {
       eyebrow: "زورونا وتواصلوا معنا",
       title: "تجدوننا في 3650 S Jones Blvd.",
-      more: "المواقف والخريطة ونموذج المراسلة",
+      more: "الخريطة ونموذج المراسلة",
     },
   },
 
@@ -225,7 +225,6 @@ export const ar: typeof en = {
       title: "تجدوننا في 3650 S Jones Blvd.",
       addressTitle: "العنوان",
       contactTitle: "التواصل",
-      parkingTitle: "مواقف السيارات والوصول",
       general: "عام",
       reservationsLabel: "الحجوزات",
       email: "البريد الإلكتروني",
@@ -427,7 +426,7 @@ export const ar: typeof en = {
     },
     faq: {
       title: "الأسئلة الشائعة",
-      description: (name: string) => `إجابات عن الأسئلة الشائعة حول الحجوزات، الضيافة الخاصة، مواقف السيارات، والاحتياجات الغذائية في ${name}.`,
+      description: (name: string) => `إجابات عن الأسئلة الشائعة حول الحجوزات، الضيافة الخاصة، والاحتياجات الغذائية في ${name}.`,
     },
     locationContact: {
       title: "الموقع وساعات العمل",

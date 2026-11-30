@@ -137,7 +137,7 @@ export const en = {
     contact: {
       eyebrow: "Visit & Contact",
       title: "Find us at 3650 S Jones Blvd.",
-      more: "Parking, map & message form",
+      more: "Map & message form",
     },
   },
 
@@ -226,7 +226,6 @@ export const en = {
       title: "Find us at 3650 S Jones Blvd.",
       addressTitle: "Address",
       contactTitle: "Contact",
-      parkingTitle: "Parking & Arrival",
       general: "General",
       reservationsLabel: "Reservations",
       email: "Email",
@@ -429,7 +428,7 @@ export const en = {
     },
     faq: {
       title: "FAQ",
-      description: (name: string) => `Answers to common questions about reservations, private dining, parking, and dietary accommodations at ${name}.`,
+      description: (name: string) => `Answers to common questions about reservations, private dining, and dietary accommodations at ${name}.`,
     },
     locationContact: {
       title: "Location & Hours",

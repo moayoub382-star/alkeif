@@ -117,14 +117,6 @@ export default async function LocationContactPage({ params }: { params: Promise<
               </dl>
             </div>
 
-            <div>
-              <h2 className={sectionHeading}>{t.parkingTitle}</h2>
-              <ul className="mt-4 max-w-md space-y-3 text-sm leading-relaxed text-text-secondary">
-                <li>{site.parking.selfParking[locale]}</li>
-                <li>{site.parking.valet[locale]}</li>
-                <li>{site.parking.rideshare[locale]}</li>
-              </ul>
-            </div>
           </div>
 
           <div className="flex min-w-0 flex-col gap-12">

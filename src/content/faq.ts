@@ -52,15 +52,6 @@ export const faqItems: FaqItem[] = [
     },
   },
   {
-    question: { en: "Is parking available?", ar: "هل تتوفر مواقف للسيارات؟" },
-    answer: {
-      en: "Self-parking is available in the adjacent structure with validation, and valet is available at the main entrance. Rideshare drop-off is fastest at the North Promenade curb.",
-      ar: "تتوفر مواقف ذاتية في المبنى المجاور مع إمكانية ختم التذكرة، بالإضافة إلى خدمة صف السيارات (فاليه) عند المدخل الرئيسي. أسرع نقطة للنزول من سيارات الأجرة التشاركية هي رصيف الممشى الشمالي.",
-    },
-    href: "/location-contact",
-    linkLabel: { en: "Get directions & parking info", ar: "احصل على الاتجاهات ومعلومات المواقف" },
-  },
-  {
     question: { en: "Can you accommodate a special occasion?", ar: "هل يمكنكم المساعدة في الاحتفال بمناسبة خاصة؟" },
     answer: {
       en: "Absolutely — note it when you book (birthday, anniversary, or other celebration) and let us know how we can celebrate with you. We're happy to arrange a personalized touch.",

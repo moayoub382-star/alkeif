@@ -82,20 +82,10 @@ export const site = {
     } satisfies LocalizedText,
   },
 
-  parking: {
-    selfParking: {
-      en: "Self-parking available in the adjacent structure (validated 3 hours with dinner service).",
-      ar: "تتوفر مواقف ذاتية في المبنى المجاور (ختم مجاني لمدة 3 ساعات مع تناول العشاء).",
-    } satisfies LocalizedText,
-    valet: {
-      en: "Valet available at the main entrance, $18 flat rate.",
-      ar: "خدمة صف السيارات (فاليه) متوفرة عند المدخل الرئيسي، برسم ثابت 18 دولارًا.",
-    } satisfies LocalizedText,
-    rideshare: {
-      en: "Rideshare drop-off is fastest at the North Promenade curb, a 2-minute walk from the host stand.",
-      ar: "أسرع نقطة نزول لسيارات الأجرة التشاركية هي رصيف الممشى الشمالي، على بعد دقيقتين سيرًا من منصة الاستقبال.",
-    } satisfies LocalizedText,
-  },
+  // Parking / valet / rideshare details were removed: they described a
+  // previous fictional address. Re-add a `parking` block (and the Parking
+  // section on the Location page + the FAQ entry) once the client confirms
+  // the real arrangements — see CONTENT_TODO.md.
 
   // `day` is an internal English matching key (see lib/hours.ts /
   // lib/reservations.ts) — never localize it. There's no `label` field
