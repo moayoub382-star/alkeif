@@ -4,11 +4,11 @@ import { apiMessages, resolveApiLocale } from "@/lib/apiMessages";
 import {
   getBookableSlotsForDate,
   isRestaurantOpenOnDate,
-  isValidDateString,
   isValidSlotForDate,
   isWithinBookingWindow,
   meetsLeadTime,
 } from "@/lib/reservations";
+import { readJsonBody, validateReservation } from "@/lib/validation";
 
 /**
  * Reservation stub endpoint.
@@ -45,23 +45,6 @@ function rateLimited(ip: string): boolean {
   return hits.length > RATE_LIMIT;
 }
 
-interface ReservationRequest {
-  date: string;
-  time: string;
-  partySize: number;
-  name: string;
-  phone: string;
-  email: string;
-  notes?: string;
-  /** Client's active UI locale, used only to localize this response — not a
-   *  route segment, since API routes aren't nested under app/[locale]. */
-  locale?: string;
-}
-
-function isValidEmail(v: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-}
-
 // Deterministic "sold out" slots so the no-availability UX (Section 10.3/10.5)
 // is always reachable in a demo without real inventory.
 const SOLD_OUT_TIMES = new Set(["19:00", "19:30", "20:00"]);
@@ -69,12 +52,10 @@ const SOLD_OUT_TIMES = new Set(["19:00", "19:30", "20:00"]);
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for") ?? "local";
 
-  let body: Partial<ReservationRequest>;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readJsonBody(request);
+  if (!body) {
     const t = apiMessages[resolveApiLocale(undefined)];
-    return NextResponse.json({ error: t.invalidBody }, { status: 400 });
+    return NextResponse.json({ error: t.badRequest }, { status: 400 });
   }
 
   const t = apiMessages[resolveApiLocale(body.locale)];
@@ -83,30 +64,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: t.tooManyRequests }, { status: 429 });
   }
 
-  const errors: Record<string, string> = {};
-  if (!body.date) errors.date = t.dateRequired;
-  if (!body.time) errors.time = t.timeRequired;
-  if (!body.partySize || body.partySize < site.reservations.partySizeMin) {
-    errors.partySize = t.partySizeRequired;
+  const result = validateReservation(body, t);
+  if (result.kind === "bad") {
+    return NextResponse.json({ error: t.badRequest }, { status: 400 });
   }
-  if (!body.name?.trim()) errors.name = t.nameRequired;
-  if (!body.phone?.trim()) errors.phone = t.phoneRequired;
-  if (!body.email || !isValidEmail(body.email)) errors.email = t.emailRequired;
-
-  if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ errors }, { status: 422 });
+  if (result.kind === "fields") {
+    return NextResponse.json({ errors: result.errors }, { status: 422 });
   }
 
   // Server-side is the only source of truth for hours/lead-time — the
   // frontend restricts the date/time <select> to valid values as a UX nicety,
   // but a request can always bypass it (a replayed/hand-crafted payload), so
-  // every rule is re-checked here from scratch.
-  const date = body.date as string;
-  const time = body.time as string;
-
-  if (!isValidDateString(date)) {
-    return NextResponse.json({ errors: { date: t.dateInvalid } }, { status: 422 });
-  }
+  // every rule is re-checked here from scratch. (Date/time *shape* was
+  // already checked by validateReservation.)
+  const { date, time, partySize } = result.data;
   if (!isWithinBookingWindow(date)) {
     return NextResponse.json(
       { errors: { date: t.dateTooFar(site.reservations.maxAdvanceDays) } },
@@ -151,8 +122,8 @@ export async function POST(request: Request) {
   return NextResponse.json({
     available: true,
     confirmationNumber,
-    date: body.date,
-    time: body.time,
-    partySize: body.partySize,
+    date,
+    time,
+    partySize,
   });
 }

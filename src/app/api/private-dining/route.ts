@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { apiMessages, resolveApiLocale } from "@/lib/apiMessages";
+import { readJsonBody, validatePrivateDining } from "@/lib/validation";
 
 /**
  * Private Dining / Events inquiry stub endpoint (PRD Section 11.3/11.4,
@@ -29,19 +30,13 @@ function rateLimited(ip: string): boolean {
   return hits.length > RATE_LIMIT;
 }
 
-function isValidEmail(v: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-}
-
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for") ?? "local";
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readJsonBody(request);
+  if (!body) {
     const t = apiMessages[resolveApiLocale(undefined)];
-    return NextResponse.json({ error: t.invalidBody }, { status: 400 });
+    return NextResponse.json({ error: t.badRequest }, { status: 400 });
   }
 
   const t = apiMessages[resolveApiLocale(body.locale)];
@@ -50,16 +45,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: t.tooManyRequestsShort }, { status: 429 });
   }
 
-  const errors: Record<string, string> = {};
-  if (!String(body.name ?? "").trim()) errors.name = t.fullNameRequired;
-  if (!isValidEmail(String(body.email ?? ""))) errors.email = t.emailRequired;
-  if (!String(body.phone ?? "").trim()) errors.phone = t.phoneRequired;
-  if (!String(body.eventType ?? "").trim()) errors.eventType = t.eventTypeRequired;
-  if (!String(body.preferredDate ?? "").trim()) errors.preferredDate = t.preferredDateRequired;
-  if (!body.guestCount) errors.guestCount = t.guestCountRequired;
-
-  if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ errors }, { status: 422 });
+  const result = validatePrivateDining(body, t);
+  if (result.kind === "bad") {
+    return NextResponse.json({ error: t.badRequest }, { status: 400 });
+  }
+  if (result.kind === "fields") {
+    return NextResponse.json({ errors: result.errors }, { status: 422 });
   }
 
   const referenceNumber = `PD-${Date.now().toString(36).toUpperCase()}`;

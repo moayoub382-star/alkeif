@@ -1,5 +1,6 @@
 "use client";
 
+import { GUEST_COUNT_MAX, LIMITS } from "@/lib/validation";
 import { useId, useRef, useState } from "react";
 import { FormField as Field, inputClass } from "@/components/forms/FormField";
 import { Button } from "@/components/ui/Button";
@@ -95,16 +96,16 @@ export function PrivateDiningInquiryForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id={`${formId}-name`} label={t.fullName} error={fieldErrors.name}>
-          <input id={`${formId}-name`} name="name" required aria-invalid={!!fieldErrors.name} className={inputClass(!!fieldErrors.name)} />
+          <input id={`${formId}-name`} name="name" maxLength={LIMITS.name} required aria-invalid={!!fieldErrors.name} className={inputClass(!!fieldErrors.name)} />
         </Field>
         <Field id={`${formId}-company`} label={t.company} optional optionalLabel={dict.common.optional}>
-          <input id={`${formId}-company`} name="company" className={inputClass(false)} />
+          <input id={`${formId}-company`} name="company" maxLength={LIMITS.shortText} className={inputClass(false)} />
         </Field>
         <Field id={`${formId}-email`} label={t.email} error={fieldErrors.email}>
-          <input id={`${formId}-email`} name="email" type="email" inputMode="email" dir="ltr" required aria-invalid={!!fieldErrors.email} className={inputClass(!!fieldErrors.email)} />
+          <input id={`${formId}-email`} name="email" maxLength={LIMITS.email} type="email" inputMode="email" dir="ltr" required aria-invalid={!!fieldErrors.email} className={inputClass(!!fieldErrors.email)} />
         </Field>
         <Field id={`${formId}-phone`} label={t.phone} error={fieldErrors.phone}>
-          <input id={`${formId}-phone`} name="phone" type="tel" inputMode="tel" dir="ltr" required aria-invalid={!!fieldErrors.phone} className={inputClass(!!fieldErrors.phone)} />
+          <input id={`${formId}-phone`} name="phone" maxLength={LIMITS.phone} type="tel" inputMode="tel" dir="ltr" required aria-invalid={!!fieldErrors.phone} className={inputClass(!!fieldErrors.phone)} />
         </Field>
         <Field id={`${formId}-eventType`} label={t.eventType} error={fieldErrors.eventType}>
           <select id={`${formId}-eventType`} name="eventType" required defaultValue="" aria-invalid={!!fieldErrors.eventType} className={inputClass(!!fieldErrors.eventType)}>
@@ -117,7 +118,7 @@ export function PrivateDiningInquiryForm() {
           </select>
         </Field>
         <Field id={`${formId}-guestCount`} label={t.guestCount} error={fieldErrors.guestCount}>
-          <input id={`${formId}-guestCount`} name="guestCount" type="number" min={1} required aria-invalid={!!fieldErrors.guestCount} className={inputClass(!!fieldErrors.guestCount)} />
+          <input id={`${formId}-guestCount`} name="guestCount" type="number" min={1} max={GUEST_COUNT_MAX} step={1} required aria-invalid={!!fieldErrors.guestCount} className={inputClass(!!fieldErrors.guestCount)} />
         </Field>
 
         <div className="sm:col-span-2">
@@ -163,7 +164,7 @@ export function PrivateDiningInquiryForm() {
 
         <div className="sm:col-span-2">
           <Field id={`${formId}-details`} label={t.additionalDetails} optional optionalLabel={dict.common.optional}>
-            <textarea id={`${formId}-details`} name="details" rows={4} className={inputClass(false)} />
+            <textarea id={`${formId}-details`} name="details" maxLength={LIMITS.longText} rows={4} className={inputClass(false)} />
           </Field>
         </div>
       </div>

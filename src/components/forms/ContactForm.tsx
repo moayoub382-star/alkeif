@@ -1,5 +1,6 @@
 "use client";
 
+import { LIMITS } from "@/lib/validation";
 import { useId, useRef, useState } from "react";
 import { FormField as Field, inputClass } from "@/components/forms/FormField";
 import { Button } from "@/components/ui/Button";
@@ -85,13 +86,13 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id={`${formId}-name`} label={t.name} error={fieldErrors.name}>
-          <input id={`${formId}-name`} name="name" required aria-invalid={!!fieldErrors.name} className={inputClass(!!fieldErrors.name)} />
+          <input id={`${formId}-name`} name="name" maxLength={LIMITS.name} required aria-invalid={!!fieldErrors.name} className={inputClass(!!fieldErrors.name)} />
         </Field>
         <Field id={`${formId}-email`} label={t.email} error={fieldErrors.email}>
-          <input id={`${formId}-email`} name="email" type="email" inputMode="email" dir="ltr" required aria-invalid={!!fieldErrors.email} className={inputClass(!!fieldErrors.email)} />
+          <input id={`${formId}-email`} name="email" maxLength={LIMITS.email} type="email" inputMode="email" dir="ltr" required aria-invalid={!!fieldErrors.email} className={inputClass(!!fieldErrors.email)} />
         </Field>
         <Field id={`${formId}-phone`} label={t.phone} optional optionalLabel={dict.common.optional}>
-          <input id={`${formId}-phone`} name="phone" type="tel" inputMode="tel" dir="ltr" className={inputClass(false)} />
+          <input id={`${formId}-phone`} name="phone" maxLength={LIMITS.phone} type="tel" inputMode="tel" dir="ltr" className={inputClass(false)} />
         </Field>
         <Field id={`${formId}-subject`} label={t.subject} error={fieldErrors.subject}>
           <select id={`${formId}-subject`} name="subject" required defaultValue="" aria-invalid={!!fieldErrors.subject} className={inputClass(!!fieldErrors.subject)}>
@@ -104,7 +105,7 @@ export function ContactForm() {
         </Field>
         <div className="sm:col-span-2">
           <Field id={`${formId}-message`} label={t.message} error={fieldErrors.message}>
-            <textarea id={`${formId}-message`} name="message" rows={5} required aria-invalid={!!fieldErrors.message} className={inputClass(!!fieldErrors.message)} />
+            <textarea id={`${formId}-message`} name="message" maxLength={LIMITS.longText} rows={5} required aria-invalid={!!fieldErrors.message} className={inputClass(!!fieldErrors.message)} />
           </Field>
         </div>
       </div>

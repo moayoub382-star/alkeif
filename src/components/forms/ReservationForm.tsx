@@ -1,5 +1,6 @@
 "use client";
 
+import { LIMITS } from "@/lib/validation";
 import { Link } from "@/i18n/Link";
 import { useCallback, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/content/site";
@@ -201,7 +202,9 @@ export function ReservationForm() {
         requestAnimationFrame(() => errorSummaryRef.current?.focus());
         return;
       }
-      if (res.status === 429) {
+      // Any other non-2xx (400 malformed, 429 rate-limited, 5xx) is an error —
+      // never fall through to the success screen with an empty payload.
+      if (!res.ok) {
         setStatus("error");
         requestAnimationFrame(() => errorSummaryRef.current?.focus());
         return;
@@ -519,7 +522,7 @@ export function ReservationForm() {
           <Field id={`${formId}-name`} label={t.fullName} error={fieldErrors.name}>
             <input
               id={`${formId}-name`}
-              name="name"
+              name="name" maxLength={LIMITS.name}
               type="text"
               autoComplete="name"
               required
@@ -532,7 +535,7 @@ export function ReservationForm() {
             <Field id={`${formId}-phone`} label={t.phone} error={fieldErrors.phone}>
               <input
                 id={`${formId}-phone`}
-                name="phone"
+                name="phone" maxLength={LIMITS.phone}
                 type="tel"
                 inputMode="tel"
                 dir="ltr"
@@ -546,7 +549,7 @@ export function ReservationForm() {
             <Field id={`${formId}-email`} label={t.email} error={fieldErrors.email}>
               <input
                 id={`${formId}-email`}
-                name="email"
+                name="email" maxLength={LIMITS.email}
                 type="email"
                 inputMode="email"
                 dir="ltr"
@@ -567,7 +570,7 @@ export function ReservationForm() {
           </legend>
           <textarea
             id={`${formId}-notes`}
-            name="notes"
+            name="notes" maxLength={LIMITS.longText}
             rows={2}
             aria-label={t.specialRequestsLabel}
             placeholder={t.specialRequestsLabel}
