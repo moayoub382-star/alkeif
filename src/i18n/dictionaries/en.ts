@@ -93,7 +93,7 @@ export const en = {
   hero: {
     eyebrow: "Arabian Restaurant & Lounge · Las Vegas",
     title: "An Arabian Experience\nin Las Vegas.",
-    description: "Levantine flavors and unhurried hospitality, elevated for nights on the Strip.",
+    description: "Burgers, pasta, sharing platters and Mazaya hookah, with warm Arabian hospitality.",
     scroll: "Scroll",
     posterAlt: "The Las Vegas Strip glowing at night, seen from above",
   },
@@ -136,7 +136,7 @@ export const en = {
     },
     contact: {
       eyebrow: "Visit & Contact",
-      title: "Find us near the Strip.",
+      title: "Find us at 3650 S Jones Blvd.",
       more: "Parking, map & message form",
     },
   },
@@ -185,7 +185,7 @@ export const en = {
       philosophyTitle: "The philosophy",
       philosophyP1:
         "ALKEIF takes its name from al-keif — an old Levantine word for pleasure taken slowly, without hurry. It started as a rejection of the rushed tasting menu and the loud dining room: food rooted in Levantine and Gulf tradition, served in a room built for staying rather than turning tables.",
-      philosophyP2: "We're a few blocks off the Strip, close enough to walk to, far enough to leave the noise behind.",
+      philosophyP2: "You'll find us at 3650 S Jones Blvd, Suite 10, Las Vegas.",
       closing: "Come see it for yourself.",
       diningRoomImageAlt: "Interior of the main dining room",
     },
@@ -223,7 +223,7 @@ export const en = {
     },
     locationContact: {
       eyebrow: "Location & Contact",
-      title: "Find us near the Strip.",
+      title: "Find us at 3650 S Jones Blvd.",
       addressTitle: "Address",
       contactTitle: "Contact",
       parkingTitle: "Parking & Arrival",
@@ -399,9 +399,9 @@ export const en = {
   },
 
   meta: {
-    siteTitleDefault: (name: string, cuisine: string) => `${name} — Luxury ${cuisine} Restaurant on the Las Vegas Strip`,
-    siteDescription: (name: string, cuisine: string) =>
-      `Experience refined ${cuisine.toLowerCase()} dining at ${name}, moments from the Las Vegas Strip. Reserve your table for an unforgettable evening.`,
+    siteTitleDefault: (name: string) => `${name} — Restaurant & Hookah Lounge in Las Vegas`,
+    siteDescription: (name: string) =>
+      `${name} is a restaurant and hookah lounge at 3650 S Jones Blvd, Las Vegas, serving burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends, with Mazaya hookah. Reserve your table online.`,
     menu: {
       title: "Menu",
       description:
@@ -433,7 +433,7 @@ export const en = {
     },
     locationContact: {
       title: "Location & Hours",
-      description: (name: string) => `Find directions, parking information, and hours for ${name}, near the Las Vegas Strip.`,
+      description: (name: string) => `Directions, map, and hours for ${name} at 3650 S Jones Blvd, Suite 10, Las Vegas.`,
     },
     privacyPolicy: {
       title: "Privacy Policy",

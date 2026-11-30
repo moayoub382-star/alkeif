@@ -55,15 +55,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const dict = getDictionary(locale);
   const name = site.name[locale];
-  const cuisine = site.cuisine[locale];
 
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: dict.meta.siteTitleDefault(name, cuisine),
+      default: dict.meta.siteTitleDefault(name),
       template: `%s — ${name}`,
     },
-    description: dict.meta.siteDescription(name, cuisine),
+    description: dict.meta.siteDescription(name),
     alternates: {
       canonical: `${site.url}/${locale}`,
       languages: {

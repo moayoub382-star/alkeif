@@ -28,8 +28,8 @@ export const site = {
   name: { en: "ALKEIF", ar: "الكيف" } satisfies LocalizedText,
   legalName: "ALKEIF Restaurant & Lounge LLC",
   tagline: {
-    en: "Contemporary Middle Eastern dining and lounge on the Las Vegas Strip",
-    ar: "تجربة طعام شرق أوسطية معاصرة، ولاونج راقٍ على ستريب لاس فيغاس",
+    en: "Restaurant & hookah lounge in Las Vegas",
+    ar: "مطعم ولاونج شيشة في لاس فيغاس",
   } satisfies LocalizedText,
   shortDescription: {
     en: "Levantine and Gulf flavors, unhurried hospitality, and a room built for the hours after dark.",

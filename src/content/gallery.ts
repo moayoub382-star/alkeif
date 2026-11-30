@@ -58,10 +58,10 @@ export const galleryImages: GalleryImage[] = [
   {
     id: "g6",
     category: "Exterior",
-    caption: { en: "Strip-Facing Entrance", ar: "المدخل المُطل على الستريب" },
+    caption: { en: "Entrance", ar: "المدخل" },
     alt: {
-      en: "The Strip-facing entrance at dusk.",
-      ar: "المدخل المُطل على الستريب عند الغسق.",
+      en: "The restaurant entrance at dusk.",
+      ar: "مدخل المطعم عند الغسق.",
     },
     tone: "cool",
   },
@@ -120,8 +120,8 @@ export const galleryImages: GalleryImage[] = [
     category: "Exterior",
     caption: { en: "Skyline Terrace", ar: "تراس الأفق" },
     alt: {
-      en: "The skyline terrace overlooking the Strip at night.",
-      ar: "تراس الأفق المُطل على الستريب ليلًا.",
+      en: "The terrace at night.",
+      ar: "التراس ليلًا.",
     },
     tone: "cool",
   },
