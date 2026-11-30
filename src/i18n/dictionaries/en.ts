@@ -210,7 +210,7 @@ export const en = {
       title: "Evenings worth planning around.",
       emptyTitle: "Nothing on the calendar right now.",
       emptyDescription:
-        "Check back soon, or follow us on social for announcements. Planning something of your own? We host private events year-round.",
+        "Check back soon. Planning something of your own? We host private events year-round.",
       cta: "Explore Private Dining",
     },
     faq: {

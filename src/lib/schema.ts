@@ -11,6 +11,9 @@ import type { Locale } from "@/i18n/config";
 // embedded in, instead of silently staying English on the Arabic pages.
 
 export function restaurantJsonLd(locale: Locale) {
+  const sameAs = [site.social.instagram, site.social.facebook, site.social.tiktok].filter(
+    (url): url is string => Boolean(url)
+  );
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -56,7 +59,8 @@ export function restaurantJsonLd(locale: Locale) {
         closes: p.close,
       }))
     ),
-    sameAs: [site.social.instagram, site.social.facebook, site.social.tiktok],
+    // Omitted entirely (not an empty array) until real profiles are set.
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 

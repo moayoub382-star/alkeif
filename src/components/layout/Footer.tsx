@@ -16,11 +16,12 @@ const legalLinks = [
   { href: "/legal/accessibility", key: "accessibilityStatement" },
 ] as const;
 
+// Only profiles that are actually configured in site.social are shown.
 const socials = [
   { href: site.social.instagram, label: "Instagram" },
   { href: site.social.facebook, label: "Facebook" },
   { href: site.social.tiktok, label: "TikTok" },
-];
+].filter((s): s is { href: string; label: string } => Boolean(s.href));
 
 // "Home" is the logo; every other primary and secondary destination is listed.
 const exploreLinks = [...navLinks.filter((l) => l.href !== "/"), ...moreLinks];
@@ -59,20 +60,22 @@ export function Footer() {
             <p className="mt-6 max-w-sm font-display text-xl leading-snug text-text-primary md:text-2xl">
               {dict.footer.statement}
             </p>
-            <ul className="mt-6 flex gap-6">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block py-1 text-sm text-text-secondary transition-colors hover:text-accent"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {socials.length > 0 && (
+              <ul className="mt-6 flex gap-6">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block py-1 text-sm text-text-secondary transition-colors hover:text-accent"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div

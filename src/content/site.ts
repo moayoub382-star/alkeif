@@ -126,11 +126,11 @@ export const site = {
     ar: "يُنصح بالحجز المسبق، خصوصًا من الخميس إلى الأحد. الحضور المباشر مُرحَّب به عند البار حسب توفر المساحة.",
   } satisfies LocalizedText,
 
-  social: {
-    instagram: "https://instagram.com/alkeiflv",
-    facebook: "https://facebook.com/alkeiflv",
-    tiktok: "https://tiktok.com/@alkeiflv",
-  },
+  // Official social profiles. Empty until the client confirms the real
+  // accounts (the previous @alkeiflv handles were unverified placeholders) —
+  // see CONTENT_TODO.md. Add a full URL to a key to show it in the footer and
+  // in the JSON-LD `sameAs`; anything left out simply isn't rendered.
+  social: {} as { instagram?: string; facebook?: string; tiktok?: string },
 
   reservations: {
     // PRD Section 10.4 — target architecture is an embedded third-party
