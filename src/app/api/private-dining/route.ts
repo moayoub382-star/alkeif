@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { apiMessages, resolveApiLocale } from "@/lib/apiMessages";
+import { createRateLimiter, getClientIp, isHoneypotTripped } from "@/lib/antiSpam";
 import { readJsonBody, validatePrivateDining } from "@/lib/validation";
 
 /**
@@ -9,29 +10,15 @@ import { readJsonBody, validatePrivateDining } from "@/lib/validation";
  * (Section 23).
  */
 
-const submissions = new Map<string, number[]>();
-const RATE_LIMIT = 5;
-const WINDOW_MS = 60_000;
+// 5 submissions per minute per IP — per server instance; see lib/antiSpam.ts.
+const limiter = createRateLimiter(5, 60_000);
 
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const hits = (submissions.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
-  // Drop IPs with no recent activity instead of leaving them in the Map
-  // forever — this stub has no persistence/expiry, so without this a
-  // long-lived server process would accumulate one entry per unique caller
-  // for good.
-  for (const [key, timestamps] of submissions) {
-    if (key !== ip && timestamps.every((t) => now - t >= WINDOW_MS)) {
-      submissions.delete(key);
-    }
-  }
-  submissions.set(ip, hits);
-  return hits.length > RATE_LIMIT;
+function newReferenceNumber() {
+  return `PD-${Date.now().toString(36).toUpperCase()}`;
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for") ?? "local";
+  const ip = getClientIp(request);
 
   const body = await readJsonBody(request);
   if (!body) {
@@ -41,8 +28,13 @@ export async function POST(request: Request) {
 
   const t = apiMessages[resolveApiLocale(body.locale)];
 
-  if (rateLimited(ip)) {
+  if (limiter.hit(ip)) {
     return NextResponse.json({ error: t.tooManyRequestsShort }, { status: 429 });
+  }
+
+  // Bot filled the hidden field: pretend it worked, do nothing.
+  if (isHoneypotTripped(body)) {
+    return NextResponse.json({ referenceNumber: newReferenceNumber() });
   }
 
   const result = validatePrivateDining(body, t);
@@ -53,6 +45,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ errors: result.errors }, { status: 422 });
   }
 
-  const referenceNumber = `PD-${Date.now().toString(36).toUpperCase()}`;
-  return NextResponse.json({ referenceNumber });
+  return NextResponse.json({ referenceNumber: newReferenceNumber() });
 }

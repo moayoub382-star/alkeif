@@ -1,5 +1,7 @@
 "use client";
 
+import { Honeypot } from "@/components/forms/Honeypot";
+import { HONEYPOT_FIELD } from "@/lib/antiSpam";
 import { GUEST_COUNT_MAX, LIMITS } from "@/lib/validation";
 import { useId, useRef, useState } from "react";
 import { FormField as Field, inputClass } from "@/components/forms/FormField";
@@ -36,6 +38,7 @@ export function PrivateDiningInquiryForm() {
       budget: fd.get("budget"),
       details: fd.get("details"),
       contactMethod: fd.get("contactMethod"),
+      [HONEYPOT_FIELD]: fd.get(HONEYPOT_FIELD),
       locale,
     };
 
@@ -77,6 +80,7 @@ export function PrivateDiningInquiryForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="space-y-5">
+      <Honeypot />
       {status === "error" && (
         <div role="alert" className="rounded-md border border-error bg-error/10 p-4 text-sm text-text-primary">
           {t.genericError(site.contact.privateDiningEmail)}

@@ -9,6 +9,7 @@ import {
   meetsLeadTime,
 } from "@/lib/reservations";
 import { readJsonBody, validateReservation } from "@/lib/validation";
+import { createRateLimiter, getClientIp, isHoneypotTripped } from "@/lib/antiSpam";
 
 /**
  * Reservation stub endpoint.
@@ -19,30 +20,13 @@ import { readJsonBody, validateReservation } from "@/lib/validation";
  * API (in-memory, no persistence) so the in-page flow (Section 10.2/10.3) can
  * be built, demoed, and later swapped for the real widget/API without
  * reworking the page.
- *
- * In-memory rate limiting only — replace with a shared store (e.g. Redis) in
- * a multi-instance deployment.
  */
 
-const submissions = new Map<string, number[]>();
-const RATE_LIMIT = 5;
-const WINDOW_MS = 60_000;
+// 5 submissions per minute per IP — per server instance; see lib/antiSpam.ts.
+const limiter = createRateLimiter(5, 60_000);
 
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const hits = (submissions.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
-  // Drop IPs with no recent activity instead of leaving them in the Map
-  // forever — this stub has no persistence/expiry, so without this a
-  // long-lived server process would accumulate one entry per unique caller
-  // for good.
-  for (const [key, timestamps] of submissions) {
-    if (key !== ip && timestamps.every((t) => now - t >= WINDOW_MS)) {
-      submissions.delete(key);
-    }
-  }
-  submissions.set(ip, hits);
-  return hits.length > RATE_LIMIT;
+function newConfirmationNumber() {
+  return `AK-${Date.now().toString(36).toUpperCase()}`;
 }
 
 // Deterministic "sold out" slots so the no-availability UX (Section 10.3/10.5)
@@ -50,7 +34,7 @@ function rateLimited(ip: string): boolean {
 const SOLD_OUT_TIMES = new Set(["19:00", "19:30", "20:00"]);
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for") ?? "local";
+  const ip = getClientIp(request);
 
   const body = await readJsonBody(request);
   if (!body) {
@@ -60,8 +44,19 @@ export async function POST(request: Request) {
 
   const t = apiMessages[resolveApiLocale(body.locale)];
 
-  if (rateLimited(ip)) {
+  if (limiter.hit(ip)) {
     return NextResponse.json({ error: t.tooManyRequests }, { status: 429 });
+  }
+
+  // Bot filled the hidden field: pretend it worked, do nothing.
+  if (isHoneypotTripped(body)) {
+    return NextResponse.json({
+      available: true,
+      confirmationNumber: newConfirmationNumber(),
+      date: typeof body.date === "string" ? body.date : "",
+      time: typeof body.time === "string" ? body.time : "",
+      partySize: typeof body.partySize === "number" ? body.partySize : 0,
+    });
   }
 
   const result = validateReservation(body, t);
@@ -114,7 +109,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const confirmationNumber = `AK-${Date.now().toString(36).toUpperCase()}`;
+  const confirmationNumber = newConfirmationNumber();
 
   // TODO(integration): persist + send transactional email/SMS confirmation
   // (Section 10.2 step 5, FR-007) once an email/SMS provider is wired up.

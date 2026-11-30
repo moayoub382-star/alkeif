@@ -1,5 +1,7 @@
 "use client";
 
+import { Honeypot } from "@/components/forms/Honeypot";
+import { HONEYPOT_FIELD } from "@/lib/antiSpam";
 import { LIMITS } from "@/lib/validation";
 import { Link } from "@/i18n/Link";
 import { useCallback, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -185,6 +187,7 @@ export function ReservationForm() {
       phone: String(formData.get("phone") || ""),
       email: String(formData.get("email") || ""),
       notes: String(formData.get("notes") || ""),
+      [HONEYPOT_FIELD]: String(formData.get(HONEYPOT_FIELD) || ""),
       locale,
     };
 
@@ -306,6 +309,7 @@ export function ReservationForm() {
         }}
         className="space-y-8"
       >
+        <Honeypot />
         {status === "error" && (
           <div
             ref={errorSummaryRef}

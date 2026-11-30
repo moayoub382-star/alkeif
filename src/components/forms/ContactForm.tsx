@@ -1,5 +1,7 @@
 "use client";
 
+import { Honeypot } from "@/components/forms/Honeypot";
+import { HONEYPOT_FIELD } from "@/lib/antiSpam";
 import { LIMITS } from "@/lib/validation";
 import { useId, useRef, useState } from "react";
 import { FormField as Field, inputClass } from "@/components/forms/FormField";
@@ -29,6 +31,7 @@ export function ContactForm() {
       phone: fd.get("phone"),
       subject: fd.get("subject"),
       message: fd.get("message"),
+      [HONEYPOT_FIELD]: fd.get(HONEYPOT_FIELD),
       locale,
     };
 
@@ -67,6 +70,7 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="space-y-5">
+      <Honeypot />
       {status === "error" && (
         <div role="alert" className="rounded-md border border-error bg-error/10 p-4 text-sm text-text-primary">
           {t.genericError(site.contact.email)}
