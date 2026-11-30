@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { site } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 
@@ -20,7 +21,12 @@ import type { Locale } from "@/i18n/config";
  */
 
 export const ogImageSize = { width: 1200, height: 630 };
-export const ogImageContentType = "image/png" as const;
+// JPEG, not ImageResponse's native PNG: the card is mostly a photograph, and
+// lossless PNG made it ~950KB — too heavy for WhatsApp/iMessage previews,
+// which want well under 300KB. Re-encoded as JPEG (q85) it is ~65KB with no
+// visible difference. See toJpegResponse below.
+export const ogImageContentType = "image/jpeg" as const;
+const OG_JPEG_QUALITY = 85;
 
 // Next's `alt` file-convention export must be a plain string evaluated
 // without request params, so it can't vary per `[locale]` the way the
@@ -69,7 +75,24 @@ function taglineLines(text: string): string[] {
   return [text];
 }
 
-export async function renderOgImage(locale: Locale) {
+/** Re-encodes ImageResponse's PNG as a progressive JPEG (see ogImageContentType). */
+async function toJpegResponse(png: ImageResponse): Promise<Response> {
+  const input = Buffer.from(await png.arrayBuffer());
+  const jpeg = await sharp(input).jpeg({ quality: OG_JPEG_QUALITY, mozjpeg: true, progressive: true }).toBuffer();
+  return new Response(new Uint8Array(jpeg), {
+    headers: {
+      "Content-Type": ogImageContentType,
+      // Same caching ImageResponse applies to its own output.
+      "Cache-Control": png.headers.get("Cache-Control") ?? "public, immutable, no-transform, max-age=31536000",
+    },
+  });
+}
+
+export async function renderOgImage(locale: Locale): Promise<Response> {
+  return toJpegResponse(await renderOgPng(locale));
+}
+
+async function renderOgPng(locale: Locale) {
   const { logo, background, font } = await loadAssets();
   const rtl = locale === "ar";
 
