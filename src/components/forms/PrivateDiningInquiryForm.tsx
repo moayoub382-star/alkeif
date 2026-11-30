@@ -83,7 +83,7 @@ export function PrivateDiningInquiryForm() {
       <Honeypot />
       {status === "error" && (
         <div role="alert" className="rounded-md border border-error bg-error/10 p-4 text-sm text-text-primary">
-          {t.genericError(site.contact.privateDiningEmail)}
+          {t.genericError(site.contact.phoneDisplay, site.contact.privateDiningEmail)}
         </div>
       )}
       {Object.keys(fieldErrors).length > 0 && (

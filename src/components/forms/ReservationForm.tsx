@@ -72,6 +72,8 @@ function buildIcs(opts: {
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "BEGIN:VEVENT",
+    // A web request is only a request until staff confirm it.
+    "STATUS:TENTATIVE",
     `UID:${opts.confirmationNumber}@${new URL(site.url).hostname}`,
     `DTSTAMP:${fmt(new Date())}`,
     `DTSTART:${fmt(start)}`,

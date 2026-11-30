@@ -73,7 +73,7 @@ export function ContactForm() {
       <Honeypot />
       {status === "error" && (
         <div role="alert" className="rounded-md border border-error bg-error/10 p-4 text-sm text-text-primary">
-          {t.genericError(site.contact.email)}
+          {t.genericError(site.contact.phoneDisplay, site.contact.email)}
         </div>
       )}
       {Object.keys(fieldErrors).length > 0 && (

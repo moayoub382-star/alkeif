@@ -19,6 +19,8 @@ export const apiMessages = {
     tooManyRequestsShort: "Too many requests. Please try again shortly.",
     invalidBody: "Invalid request body.",
     badRequest: "We couldn't process this request. Please check the form and try again, or call us directly.",
+    sendFailed: (phone: string) =>
+      `We couldn't send your request right now. Please call us at ${phone} — we're sorry for the trouble.`,
     dateRequired: "Please select a date.",
     timeRequired: "Please select a time.",
     partySizeRequired: "Please select a party size.",
@@ -44,6 +46,8 @@ export const apiMessages = {
     tooManyRequestsShort: "عدد كبير جدًا من المحاولات. يرجى المحاولة مرة أخرى بعد قليل.",
     invalidBody: "بيانات الطلب غير صالحة.",
     badRequest: "تعذّر معالجة هذا الطلب. يرجى مراجعة النموذج والمحاولة مرة أخرى، أو الاتصال بنا مباشرة.",
+    sendFailed: (phone: string) =>
+      `تعذّر إرسال طلبكم الآن. يرجى الاتصال بنا على ${phone} — نعتذر عن الإزعاج.`,
     dateRequired: "يرجى اختيار التاريخ.",
     timeRequired: "يرجى اختيار الوقت.",
     partySizeRequired: "يرجى اختيار عدد الضيوف.",

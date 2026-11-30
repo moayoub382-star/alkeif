@@ -6,19 +6,21 @@ import {
   isValidSlotForDate,
   isWithinBookingWindow,
   meetsLeadTime,
+  resolveReservationInstant,
 } from "@/lib/reservations";
+import { formatDateLong } from "@/lib/date";
+import { formatTime12 } from "@/lib/hours";
+import { logEmailFailure, sendNotification } from "@/lib/email";
 import { readJsonBody, validateReservation } from "@/lib/validation";
 import { createRateLimiter, getClientIp, isHoneypotTripped } from "@/lib/antiSpam";
 
 /**
- * Reservation stub endpoint.
- *
- * PRD Section 10.4 recommends embedding a third-party reservation platform
- * (OpenTable/Resy/Tock/SevenRooms) — the specific vendor is OQ-03 in Section
- * 40.2, unresolved. This route simulates that platform's availability/booking
- * API (in-memory, no persistence) so the in-page flow (Section 10.2/10.3) can
- * be built, demoed, and later swapped for the real widget/API without
- * reworking the page.
+ * Reservation *request* endpoint. Validates the request against the real
+ * hours/lead-time rules, then emails it to the restaurant (lib/email.ts).
+ * Nothing is booked automatically: staff confirm with the guest by phone or
+ * email, and the success copy says so. There is no availability inventory —
+ * swap this for a booking platform's API (OpenTable/Resy/…) if one is
+ * adopted later.
  */
 
 // 5 submissions per minute per IP — per server instance; see lib/antiSpam.ts.
@@ -88,9 +90,37 @@ export async function POST(request: Request) {
   }
 
   const confirmationNumber = newConfirmationNumber();
+  const { name, phone, email, notes } = result.data;
 
-  // TODO(integration): persist + send transactional email/SMS confirmation
-  // (Section 10.2 step 5, FR-007) once an email/SMS provider is wired up.
+  // A post-midnight slot (e.g. Monday's 00:30) is really the next morning —
+  // spell that out for staff so nobody reads it as the start of the day.
+  const instant = resolveReservationInstant(date, time);
+  const crossesMidnight = instant.getDate() !== Number(date.slice(8, 10));
+  const whenText = `${formatDateLong(date, "en")}, ${formatTime12(time, "en")}${
+    crossesMidnight ? " (after midnight — early next morning)" : ""
+  }`;
+
+  // The guest only sees success if the restaurant actually received it.
+  try {
+    await sendNotification({
+      subject: `Reservation request ${confirmationNumber}: ${whenText}, party of ${partySize} — ${name}`,
+      heading: "New reservation request (not yet confirmed)",
+      replyTo: email,
+      fields: [
+        { label: "Request #", value: confirmationNumber },
+        { label: "Date & time", value: whenText },
+        { label: "Party size", value: String(partySize) },
+        { label: "Name", value: name },
+        { label: "Phone", value: phone },
+        { label: "Email", value: email },
+        { label: "Notes", value: notes },
+        { label: "Site language", value: body.locale === "ar" ? "Arabic" : "English" },
+      ],
+    });
+  } catch (error) {
+    logEmailFailure("reservation", error);
+    return NextResponse.json({ error: t.sendFailed(site.contact.reservationsPhoneDisplay) }, { status: 500 });
+  }
 
   return NextResponse.json({
     available: true,

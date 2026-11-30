@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
 import { apiMessages, resolveApiLocale } from "@/lib/apiMessages";
 import { createRateLimiter, getClientIp, isHoneypotTripped } from "@/lib/antiSpam";
-import { readJsonBody, validatePrivateDining } from "@/lib/validation";
+import { FLEXIBLE_DATE, readJsonBody, validatePrivateDining } from "@/lib/validation";
+import { logEmailFailure, sendNotification } from "@/lib/email";
+import { formatDateLong } from "@/lib/date";
+import { site } from "@/content/site";
 
-/**
- * Private Dining / Events inquiry stub endpoint (PRD Section 11.3/11.4,
- * FR-008). Validates and echoes success — TODO(integration): forward to
- * staff notification email/CRM once an email provider is configured
- * (Section 23).
- */
+/** Private dining / events inquiry endpoint: validates, then emails it to the restaurant (lib/email.ts). */
 
 // 5 submissions per minute per IP — per server instance; see lib/antiSpam.ts.
 const limiter = createRateLimiter(5, 60_000);
@@ -45,5 +43,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ errors: result.errors }, { status: 422 });
   }
 
-  return NextResponse.json({ referenceNumber: newReferenceNumber() });
+  const d = result.data;
+  const referenceNumber = newReferenceNumber();
+  const when = d.preferredDate === FLEXIBLE_DATE ? "Flexible" : formatDateLong(d.preferredDate, "en");
+  try {
+    await sendNotification({
+      subject: `Private event inquiry ${referenceNumber}: ${d.eventType}, ${d.guestCount} guests, ${when} — ${d.name}`,
+      heading: "New private dining / event inquiry",
+      replyTo: d.email,
+      fields: [
+        { label: "Request #", value: referenceNumber },
+        { label: "Event type", value: d.eventType },
+        { label: "Preferred date", value: when },
+        { label: "Estimated guests", value: String(d.guestCount) },
+        { label: "Budget", value: d.budget },
+        { label: "Name", value: d.name },
+        { label: "Company", value: d.company },
+        { label: "Email", value: d.email },
+        { label: "Phone", value: d.phone },
+        { label: "Preferred contact method", value: d.contactMethod },
+        { label: "Details", value: d.details },
+        { label: "Site language", value: body.locale === "ar" ? "Arabic" : "English" },
+      ],
+    });
+  } catch (error) {
+    logEmailFailure("private-dining", error);
+    return NextResponse.json({ error: t.sendFailed(site.contact.phoneDisplay) }, { status: 500 });
+  }
+
+  return NextResponse.json({ referenceNumber });
 }
