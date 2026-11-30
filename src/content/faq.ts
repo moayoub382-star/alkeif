@@ -38,8 +38,8 @@ export const faqItems: FaqItem[] = [
       ar: "هل لديكم قاعات للضيافة الخاصة أو الفعاليات؟",
     },
     answer: {
-      en: "Yes — we offer a private room, a semi-private alcove, and full restaurant buyouts for groups from 8 to 150 guests.",
-      ar: "نعم — نوفر قاعة خاصة، وزاوية شبه خاصة، وخيار حجز المطعم بالكامل لمجموعات من 8 إلى 150 ضيفًا.",
+      en: "Yes — we host private events and group gatherings. Tell us about your plans through our private dining inquiry form and our team will follow up.",
+      ar: "نعم — نستضيف المناسبات الخاصة والتجمعات الجماعية. أخبرونا عن خططكم عبر نموذج استفسار الضيافة الخاصة وسيتواصل معكم فريقنا.",
     },
     href: "/private-dining",
     linkLabel: { en: "Explore private dining", ar: "استكشف الضيافة الخاصة" },

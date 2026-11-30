@@ -123,8 +123,7 @@ export const en = {
     // homepage no longer carries a Private Dining section.
     privateDining: {
       title: "Made for unforgettable gatherings.",
-      body: "Private dining at Al Keif brings together elevated Arabian cuisine, refined hospitality, and an atmosphere designed for memorable occasions.",
-      unit: "guests",
+      body: "Planning a birthday, a celebration or a group gathering? Tell us about it and our team will help you plan it.",
     },
     reserve: {
       eyebrow: "Reservations",
@@ -204,10 +203,7 @@ export const en = {
       title: "A room built for your occasion.",
       inquireTitle: "Inquire About Private Dining",
       cta: "Plan your event",
-      spacesEyebrow: "The Spaces",
-      spacesTitle: "Three rooms. One welcome.",
       inquireBody: "Tell us about your event and our team will follow up within 24 hours. Prefer to email? Write to",
-      seats: (min: number, max: number) => `Seats ${min}–${max}`,
     },
     events: {
       eyebrow: "The Calendar",
@@ -420,7 +416,7 @@ export const en = {
     },
     privateDining: {
       title: "Private Dining & Events",
-      description: (name: string) => `Host your next event at ${name}. Private rooms and full-buyout options for groups of 8–150 guests.`,
+      description: (name: string) => `Host your next celebration or group gathering at ${name}. Tell us about your event and our team will follow up.`,
     },
     events: {
       title: "Events",

@@ -123,8 +123,7 @@ export const ar: typeof en = {
     // homepage no longer carries a Private Dining section.
     privateDining: {
       title: "صُنعت للقاءات لا تُنسى.",
-      body: "تجمع الضيافة الخاصة في الكيف بين المطبخ العربي الراقي، والخدمة المصقولة، وأجواء صُمّمت لمناسبات لا تُنسى.",
-      unit: "ضيف",
+      body: "تخططون لعيد ميلاد أو احتفال أو تجمّع جماعي؟ أخبرونا عنه وسيساعدكم فريقنا في التخطيط له.",
     },
     reserve: {
       eyebrow: "الحجوزات",
@@ -204,10 +203,7 @@ export const ar: typeof en = {
       title: "مكان صُمم لمناسبتكم.",
       inquireTitle: "استفسر عن الضيافة الخاصة",
       cta: "خطّط لمناسبتك",
-      spacesEyebrow: "القاعات",
-      spacesTitle: "ثلاث قاعات. ترحيبٌ واحد.",
       inquireBody: "أخبرونا عن مناسبتكم وسيتواصل معكم فريقنا خلال 24 ساعة. تفضّلون المراسلة عبر البريد الإلكتروني؟ راسلونا على",
-      seats: (min: number, max: number) => `يتسع لـ ${min}–${max} ضيفًا`,
     },
     events: {
       eyebrow: "التقويم",
@@ -418,7 +414,7 @@ export const ar: typeof en = {
     },
     privateDining: {
       title: "الضيافة الخاصة والفعاليات",
-      description: (name: string) => `استضيفوا مناسبتكم القادمة في ${name}. قاعات خاصة وخيارات حجز كامل للمطعم لمجموعات من 8 إلى 150 ضيفًا.`,
+      description: (name: string) => `استضيفوا احتفالكم أو تجمّعكم القادم في ${name}. أخبرونا عن مناسبتكم وسيتواصل معكم فريقنا.`,
     },
     events: {
       title: "الفعاليات",
