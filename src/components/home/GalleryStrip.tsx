@@ -132,7 +132,9 @@ export function GalleryStrip() {
                     aspect={aspects[i]}
                     src={photo?.src}
                     objectPosition={photo?.position}
-                    alt={image.alt[locale]}
+                    // TODO(content): real photography pending — a slot with no
+                    // photo is a decorative tile, so it gets no alt text.
+                    alt={photo?.src ? image.alt[locale] : ""}
                     tone={image.tone}
                     sizes="(min-width: 1280px) 21vw, (min-width: 1024px) 25vw, (min-width: 640px) 40vw, 72vw"
                     className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"

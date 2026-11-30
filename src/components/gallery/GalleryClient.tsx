@@ -77,6 +77,8 @@ export function GalleryClient() {
 
   const active = openIndex !== null ? filtered[openIndex] : null;
   const activePhoto = active ? restaurant.gallery[active.id] : undefined;
+  // Same rule as the grid: no alt for a decorative placeholder tile.
+  const activeAlt = active && activePhoto?.src ? active.alt[locale] : "";
 
   return (
     <div>
@@ -112,6 +114,11 @@ export function GalleryClient() {
         {filtered.map((img, i) => {
           const photo = restaurant.gallery[img.id];
           const caption = img.caption[locale];
+          // TODO(content): real gallery photography is pending. Until a slot
+          // has a photo in src/content/media.ts it renders a decorative tile,
+          // so it gets no alt text (describing a picture that isn't there
+          // would mislead screen-reader users) and is labeled by its caption.
+          const alt = photo?.src ? img.alt[locale] : "";
           return (
             <Reveal key={img.id} variant="fade-up" delay={(i % 3) * 70} className={layout[i % layout.length].span}>
               <button
@@ -120,7 +127,7 @@ export function GalleryClient() {
                 }}
                 type="button"
                 onClick={() => setOpenIndex(i)}
-                aria-label={dict.gallery.openInFullView(img.alt[locale])}
+                aria-label={dict.gallery.openInFullView(alt || caption)}
                 className="group block w-full text-start"
               >
                 <div className="overflow-hidden">
@@ -128,7 +135,7 @@ export function GalleryClient() {
                     aspect={layout[i % layout.length].aspect}
                     src={photo?.src}
                     objectPosition={photo?.position}
-                    alt={img.alt[locale]}
+                    alt={alt}
                     tone={img.tone}
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
@@ -152,7 +159,7 @@ export function GalleryClient() {
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={active.alt[locale]}
+            aria-label={activeAlt || active.caption[locale]}
             className="on-dark fixed inset-0 z-50 flex flex-col bg-background animate-fade-in"
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0].clientX;
@@ -213,7 +220,7 @@ export function GalleryClient() {
                     fill
                     src={activePhoto?.src}
                     objectPosition={activePhoto?.position}
-                    alt={active.alt[locale]}
+                    alt={activeAlt}
                     tone={active.tone}
                     sizes="(min-width: 768px) 60vw, 100vw"
                   />
