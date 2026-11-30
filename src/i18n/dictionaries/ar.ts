@@ -316,8 +316,6 @@ export const ar: typeof en = {
       timeRequiredError: "يرجى اختيار الوقت.",
       correctFields: "يرجى تصحيح الحقول المُشار إليها أدناه.",
       genericError: (phone: string) => `حدث خطأ ما. يرجى المحاولة مرة أخرى، أو الاتصال بنا على ${phone}.`,
-      noAvailabilityTitle: "أصبح هذا الوقت غير متاح للتو. يرجى اختيار وقت آخر أدناه.",
-      orCall: "أو اتصلوا بنا على",
       largePartyBanner: (threshold: number) =>
         `يُفضَّل استضافة المجموعات من ${threshold} أشخاص فأكثر عبر خدمة الضيافة الخاصة، حيث نوفر مساحة مخصصة، وقائمة معدّة خصيصًا، وخدمة مميزة.`,
       largePartyLink: "استكشف الضيافة الخاصة",

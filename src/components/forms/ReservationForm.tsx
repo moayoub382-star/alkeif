@@ -86,7 +86,7 @@ function buildIcs(opts: {
   ].join("\r\n");
 }
 
-type Status = "idle" | "submitting" | "success" | "no-availability" | "error";
+type Status = "idle" | "submitting" | "success" | "error";
 
 interface Confirmation {
   confirmationNumber: string;
@@ -113,10 +113,8 @@ export function ReservationForm() {
   const formId = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [alternatives, setAlternatives] = useState<string[]>([]);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
-  // Shared by the field-errors summary, the "no availability" alert and the
-  // generic error alert — only one is ever mounted at a time, and focusing it
+  // Shared by the field-errors summary and the generic error alert — only one is ever mounted at a time, and focusing it
   // both announces it to a screen reader and scrolls it into view, which
   // matters because the guest is usually scrolled down at the submit button
   // when one of these appears.
@@ -163,10 +161,7 @@ export function ReservationForm() {
       delete rest.time;
       return rest;
     });
-    if (status === "no-availability" || status === "error") {
-      setStatus("idle");
-      setAlternatives([]);
-    }
+    if (status === "error") setStatus("idle");
   }
 
   function selectTime(value: string) {
@@ -174,14 +169,14 @@ export function ReservationForm() {
     setFieldErrors((prev) => (prev.time ? { ...prev, time: "" } : prev));
   }
 
-  async function submit(formData: FormData, overrideTime?: string) {
+  async function submit(formData: FormData) {
     setStatus("submitting");
     setFieldErrors({});
 
     const name = String(formData.get("name") || "");
     const payload = {
       date,
-      time: overrideTime ?? time,
+      time,
       partySize,
       name,
       phone: String(formData.get("phone") || ""),
@@ -212,13 +207,6 @@ export function ReservationForm() {
         requestAnimationFrame(() => errorSummaryRef.current?.focus());
         return;
       }
-      if (data.available === false) {
-        setAlternatives(data.alternatives ?? []);
-        setStatus("no-availability");
-        requestAnimationFrame(() => errorSummaryRef.current?.focus());
-        return;
-      }
-
       setConfirmation({
         confirmationNumber: data.confirmationNumber,
         name,
@@ -318,34 +306,6 @@ export function ReservationForm() {
             className="rounded-lg border border-error bg-error/10 p-4 text-sm text-text-primary"
           >
             {t.genericError(site.contact.reservationsPhoneDisplay)}
-          </div>
-        )}
-
-        {status === "no-availability" && (
-          <div ref={errorSummaryRef} tabIndex={-1} role="alert" className="rounded-lg border border-border bg-background p-5">
-            <p className="text-sm text-text-primary">{t.noAvailabilityTitle}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {alternatives.map((alt) => (
-                <button
-                  key={alt}
-                  type="button"
-                  onClick={(e) => {
-                    setTime(alt);
-                    const form = e.currentTarget.closest("form");
-                    if (form) submit(new FormData(form), alt);
-                  }}
-                  className="rounded-full border border-accent px-4 py-2 text-sm text-accent transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-accent-contrast active:scale-95"
-                >
-                  {formatTime12(alt, locale)}
-                </button>
-              ))}
-            </div>
-            <a
-              href={`tel:${site.contact.reservationsPhoneHref}`}
-              className="mt-4 inline-block text-sm underline underline-offset-4 decoration-border hover:text-accent"
-            >
-              {t.orCall} {site.contact.reservationsPhoneDisplay}
-            </a>
           </div>
         )}
 

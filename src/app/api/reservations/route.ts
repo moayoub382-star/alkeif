@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { site } from "@/content/site";
 import { apiMessages, resolveApiLocale } from "@/lib/apiMessages";
 import {
-  getBookableSlotsForDate,
   isRestaurantOpenOnDate,
   isValidSlotForDate,
   isWithinBookingWindow,
@@ -28,10 +27,6 @@ const limiter = createRateLimiter(5, 60_000);
 function newConfirmationNumber() {
   return `AK-${Date.now().toString(36).toUpperCase()}`;
 }
-
-// Deterministic "sold out" slots so the no-availability UX (Section 10.3/10.5)
-// is always reachable in a demo without real inventory.
-const SOLD_OUT_TIMES = new Set(["19:00", "19:30", "20:00"]);
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
@@ -89,23 +84,6 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { errors: { time: t.leadTime(site.reservations.leadTimeMinutesMinimum) } },
       { status: 422 }
-    );
-  }
-
-  if (SOLD_OUT_TIMES.has(time)) {
-    // Date- and lead-time-aware: only ever offers times that are open that
-    // day, still clear the lead-time window, and aren't themselves sold out
-    // — never a slot the guest couldn't actually book if they tapped it.
-    const alternatives = getBookableSlotsForDate(date)
-      .map((s) => s.value)
-      .filter((slotTime) => !SOLD_OUT_TIMES.has(slotTime));
-    return NextResponse.json(
-      {
-        available: false,
-        alternatives,
-        message: t.fullyBooked(time),
-      },
-      { status: 200 }
     );
   }
 

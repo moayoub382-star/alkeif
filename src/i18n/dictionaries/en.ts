@@ -317,8 +317,6 @@ export const en = {
       timeRequiredError: "Please select a time.",
       correctFields: "Please correct the highlighted fields below.",
       genericError: (phone: string) => `Something went wrong. Please try again, or call us at ${phone}.`,
-      noAvailabilityTitle: "That time just became unavailable. Please choose another time below.",
-      orCall: "Or call us at",
       largePartyBanner: (threshold: number) =>
         `Groups of ${threshold} or more are best hosted through Private Dining, where we can offer a dedicated space, a custom menu, and dedicated service.`,
       largePartyLink: "Explore Private Dining",

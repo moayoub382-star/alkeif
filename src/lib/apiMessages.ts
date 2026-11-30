@@ -35,7 +35,6 @@ export const apiMessages = {
     invalidTimeForDate: "Please select a valid time for that date.",
     leadTime: (minutes: number) =>
       `Reservations need at least ${formatLeadTime(minutes, "en")} notice — please choose a later time.`,
-    fullyBooked: (time: string) => `${time} is fully booked for that date.`,
     eventTypeRequired: "Please select an event type.",
     preferredDateRequired: "Please provide a preferred date, or select flexible.",
     guestCountRequired: "Estimated guest count is required.",
@@ -60,7 +59,6 @@ export const apiMessages = {
     invalidTimeForDate: "يرجى اختيار وقت صحيح لهذا التاريخ.",
     leadTime: (minutes: number) =>
       `يجب حجز الطاولة قبل ${formatLeadTime(minutes, "ar")} على الأقل من موعدها — يرجى اختيار وقت لاحق.`,
-    fullyBooked: (time: string) => `الوقت ${time} محجوز بالكامل في هذا التاريخ.`,
     eventTypeRequired: "يرجى اختيار نوع المناسبة.",
     preferredDateRequired: "يرجى تحديد تاريخ مفضّل، أو اختيار \"مرن بالمواعيد\".",
     guestCountRequired: "يرجى تقدير عدد الضيوف.",
