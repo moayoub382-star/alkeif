@@ -1,0 +1,86 @@
+"use client";
+
+import { Link } from "@/i18n/Link";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealText } from "@/components/ui/RevealText";
+import { menuCategories } from "@/content/menu";
+import { formatPrice } from "@/lib/price";
+import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
+
+// The first four dishes flagged `featured` in src/content/menu.ts (and still
+// available) — each links to its category on /menu.
+const dishes = menuCategories
+  .flatMap((category) =>
+    category.items
+      .filter((item) => item.featured && item.available !== false)
+      .map((item) => ({ item, categorySlug: category.slug }))
+  )
+  .slice(0, 4);
+
+/** The menu, told as typography: a headline, four signature dishes, one button. */
+export function MenuPreview() {
+  const dict = useDictionary();
+  const locale = useLocale();
+  const t = dict.home.cuisine;
+
+  return (
+    <section id="menu" className="relative scroll-mt-16 bg-background py-16 md:py-28">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <Reveal variant="fade">
+              <Eyebrow>{t.eyebrow}</Eyebrow>
+            </Reveal>
+            <h2 className="text-headline font-display text-text-primary">
+              <RevealText text={t.title} />
+            </h2>
+            <Reveal variant="fade-up" delay={200} className="mt-9 md:mt-11">
+              <ButtonLink href="/menu" arrow className="px-8 py-3.5">
+                {dict.common.viewMenu}
+              </ButtonLink>
+            </Reveal>
+          </div>
+
+          <ol className="lg:col-span-7">
+            {dishes.map(({ item, categorySlug }, i) => {
+              const name = item.name[locale];
+              const price = formatPrice(item.price);
+              return (
+                <Reveal
+                  as="li"
+                  key={item.slug}
+                  variant="fade-up"
+                  delay={i * 70}
+                  className="border-t border-border last:border-b"
+                >
+                  <Link
+                    href={`/menu#${categorySlug}`}
+                    aria-label={t.dishLabel(name, price)}
+                    className="group flex items-baseline justify-between gap-6 py-6 md:py-7"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-display text-2xl leading-snug text-text-primary transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-[1.75rem] rtl:group-hover:-translate-x-1.5">
+                        {name}
+                      </span>
+                      {item.description && (
+                        <span className="mt-2 block max-w-md text-[15px] leading-relaxed text-text-secondary">
+                          {item.description[locale]}
+                        </span>
+                      )}
+                    </span>
+                    <span dir="ltr" className="shrink-0 text-sm font-medium tabular-nums text-detail">
+                      {price}
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ol>
+        </div>
+      </Container>
+    </section>
+  );
+}

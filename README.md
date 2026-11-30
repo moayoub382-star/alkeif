@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ALKEIF Restaurant & Lounge — Las Vegas
 
-## Getting Started
+A bilingual (English + Arabic, real RTL), cinematic restaurant website built
+with Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4. No
+animation, i18n, or UI libraries — motion is IntersectionObserver +
+rAF-throttled transforms + CSS, and i18n is a small typed dictionary system.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000  (redirects to /en; /ar is Arabic)
+npm run build    # type-checked production build (all routes, both locales)
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What lives there |
+|---|---|
+| `src/app/[locale]/` | Every page. `/en/*` and `/ar/*`, prefixed by `src/proxy.ts` (cookie → `Accept-Language` → English). |
+| `src/components/home/` | The homepage chapters: Hero → Intro → Experience → Cuisine → Atmosphere → Story → Gallery → Private Dining → Las Vegas → Reservation. |
+| `src/components/ui/` | `Media`, `Reveal`, `RevealText`, `Parallax(Media)`, `PageHero`, `Button`, `TextLink`… |
+| `src/components/layout/` | Header (adapts to the chapter beneath it), full-screen mobile nav, Footer, sticky mobile reserve bar, language switcher. |
+| `src/content/` | All facts and copy as typed data: `site.ts` (NAP, hours), `menu.ts`, `gallery.ts`, `private-dining.ts`, `faq.ts`, `media.ts`. Translatable fields are `{ en, ar }`. |
+| `src/i18n/` | `dictionaries/en.ts` is the schema; `ar.ts` is typed `typeof en`, so a missing Arabic string is a build error. |
+| `src/lib/` | Hours/reservation logic (overnight and multi-service aware), metadata, JSON-LD, OG image. |
+| `src/app/api/` | `reservations`, `contact`, `private-dining` route handlers (validated, rate-limited, localized errors). |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding real photography (the one thing still pending)
 
-## Learn More
+Every picture on the site renders through `components/ui/Media`. A slot with
+no photograph shows an on-brand design plate at its final size, crop and
+motion, so photos drop in with **no layout or component changes**:
 
-To learn more about Next.js, take a look at the following resources:
+1. Put the file in `public/media/` (landscape ≥ 2400 px for wide slots,
+   ≥ 1600×2000 for tall ones — Next generates AVIF/WebP sizes).
+2. Set its path in `src/content/media.ts`, e.g.
+   `restaurant.cuisine["lamb-chops"] = { src: "/media/lamb-chops.jpg", position: "50% 40%" }`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Slots: `experience.*`, `cuisine[dishSlug]`, `atmosphere.*`, `privateDining.*`,
+`ourStory.*`, `gallery[imageId]`, `menuCategories[slug]`, `spaces[slug]`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The stills already in `public/media/` (`vegas-*.jpg`) come from the
+client-supplied Las Vegas aerial footage and are used only where the page is
+about the city (the Las Vegas chapter, the closing reservation scene, the
+private-dining hero, the share card) — never presented as the restaurant.
 
-## Deploy on Vercel
+## Hours model
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`site.hours[].periods` supports several services per day (Sunday: brunch +
+dinner) and closing times past midnight (a `close` earlier than its `open`
+means the next day, e.g. Mon–Thu `17:00 → 01:00`). Open/closed status,
+reservation slots, lead-time math, the calendar file and JSON-LD all derive
+from that one structure. The live "Open now" badge is evaluated on the client
+in Las Vegas time (pages are statically generated).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Media pipeline
+
+- Hero: `hero.mp4` (1080p) for large screens, `hero-720.mp4` (~5 MB) for
+  phones, chosen in `Hero.tsx`; never loaded under `prefers-reduced-motion`
+  or Data Saver — the poster frame stays.
+- `next.config.ts`: AVIF-first images, 30-day image cache, 1-day cache on
+  `/videos`, `/media`, `/brand`.
+
+## Placeholder content
+
+Everything under `src/content/` is sample data for the brand (fictional 555
+phone numbers, `.example` domain) until real facts replace it. Testimonials
+and events are intentionally empty — never fabricated.
+
+## Not built yet
+
+CMS/admin, real reservation platform integration (the API is an in-memory
+stub; swap the `fetch("/api/reservations")` call in `ReservationForm.tsx` for
+a vendor), transactional email/SMS, event RSVP pages.
