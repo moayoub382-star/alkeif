@@ -108,7 +108,7 @@ export const en = {
       eyebrow: "The Experience",
       statement: "Where Arabian hospitality meets the energy of Las Vegas.",
       atmosphere: { label: "Atmosphere", line: "A room that lowers its voice." },
-      cuisine: { label: "Cuisine", line: "Levantine roots, Gulf warmth." },
+      cuisine: { label: "Cuisine", line: "From burgers and pasta to sharing platters." },
       hospitality: { label: "Hospitality", line: "A welcome that never hurries." },
       cta: "Our story",
       imageAlt: "The Las Vegas Strip at night, with the Bellagio fountains and the Paris tower",
@@ -183,7 +183,7 @@ export const en = {
       title: "An old word for an unhurried evening.",
       philosophyTitle: "The philosophy",
       philosophyP1:
-        "ALKEIF takes its name from al-keif — an old Levantine word for pleasure taken slowly, without hurry. It started as a rejection of the rushed tasting menu and the loud dining room: food rooted in Levantine and Gulf tradition, served in a room built for staying rather than turning tables.",
+        "ALKEIF takes its name from al-keif — an Arabic word for pleasure taken slowly, without hurry. It started as a rejection of the rushed tasting menu and the loud dining room: good food, from burgers and pasta to sharing platters, served in a room built for staying rather than turning tables.",
       philosophyP2: "You'll find us at 3650 S Jones Blvd, Suite 10, Las Vegas.",
       closing: "Come see it for yourself.",
       diningRoomImageAlt: "Interior of the main dining room",
@@ -404,7 +404,7 @@ export const en = {
     },
     ourStory: {
       title: "Our Story",
-      description: (name: string) => `Discover the story, philosophy, and team behind ${name}, a contemporary Middle Eastern restaurant and lounge in Las Vegas.`,
+      description: (name: string) => `Discover the story and philosophy behind ${name}, a restaurant and hookah lounge in Las Vegas.`,
     },
     gallery: {
       title: "Gallery",

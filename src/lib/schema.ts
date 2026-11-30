@@ -27,7 +27,6 @@ export function restaurantJsonLd(locale: Locale) {
     url: `${site.url}/${locale}`,
     telephone: site.contact.phoneHref,
     priceRange: site.priceRange,
-    servesCuisine: site.cuisine[locale],
     acceptsReservations: true,
     address: {
       "@type": "PostalAddress",

@@ -32,10 +32,12 @@ export const site = {
     ar: "مطعم ولاونج شيشة في لاس فيغاس",
   } satisfies LocalizedText,
   shortDescription: {
-    en: "Levantine and Gulf flavors, unhurried hospitality, and a room built for the hours after dark.",
-    ar: "نكهات شامية وخليجية، وضيافة لا تعرف التسرع، في أجواء صُممت لساعات ما بعد الغروب.",
+    en: "Burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends — with Mazaya hookah and warm Arabian hospitality.",
+    ar: "برغر وباستا إيطالية وسلطات وأطباق للمشاركة وحلويات وقهوة مختصة وخلطات فواكه طازجة — مع شيشة مزايا وضيافة عربية دافئة.",
   } satisfies LocalizedText,
-  cuisine: { en: "Contemporary Middle Eastern", ar: "شرق أوسطي معاصر" } satisfies LocalizedText,
+  // No `cuisine` label on purpose: the menu (src/content/menu.ts) spans
+  // burgers, Italian, salads and more, so a single cuisine name would be
+  // inaccurate. JSON-LD omits servesCuisine until the client picks one.
   priceRange: "$$$$",
 
   // Canonical origin, no trailing slash, no www (www should redirect here at
