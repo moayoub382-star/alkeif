@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Don't advertise the framework/version in an `X-Powered-By` header.
+  poweredByHeader: false,
   images: {
     // AVIF first, WebP fallback — the cinematic stills are large, full-bleed
     // photographs where AVIF's savings are substantial.
@@ -23,6 +25,12 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+          // HTTPS only, for 2 years, subdomains included, eligible for the
+          // browser preload list. Once a browser has seen this, the site (and
+          // every subdomain) is unreachable over plain HTTP — make sure all
+          // subdomains serve HTTPS before going live. Browsers ignore it on
+          // http://localhost, so local dev is unaffected.
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
         ],
       },
       {
