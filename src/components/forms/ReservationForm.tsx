@@ -72,7 +72,7 @@ function buildIcs(opts: {
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "BEGIN:VEVENT",
-    `UID:${opts.confirmationNumber}@alkeiflv.example`,
+    `UID:${opts.confirmationNumber}@${new URL(site.url).hostname}`,
     `DTSTAMP:${fmt(new Date())}`,
     `DTSTART:${fmt(start)}`,
     `DTEND:${fmt(end)}`,

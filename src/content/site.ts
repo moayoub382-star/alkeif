@@ -3,21 +3,16 @@ import type { DayHours, LocalizedText } from "./types";
 /**
  * Single source of truth for restaurant facts (NAP, hours, socials, copy).
  *
- * STATUS: `contact.phoneDisplay`/`phoneHref` and every email below are the
- * client's real, confirmed contact details. Address, `url`, hours, and
- * socials are still placeholder demo content — rewritten to fit ALKEIF's
- * real brand (name/logo confirmed from the client-supplied wordmark) and
- * Middle Eastern lounge concept, but still fictional sample data (NAP uses
- * standard fictional-sample conventions — 555 exchange, .example domain —
- * so it is never mistaken for real data). Replace with real, client-approved
- * facts before launch.
+ * STATUS: phone, email, address, hours and `url` (alkeiflv.com) are the
+ * client's real, confirmed details. Anything still unconfirmed is tracked in
+ * CONTENT_TODO.md at the repo root — don't add facts here that aren't on
+ * that list as confirmed.
  *
  * There is only one real phone line and one real inbox on file so far — both
  * `contact.phone*` and `contact.reservationsPhone*` point at the same
- * number, and every `*Email` field points at the same address, rather than
- * mixing one real contact with several `.example` placeholders next to it.
- * Split them out once the client provides dedicated reservations/private
- * events/press lines.
+ * number, and every `*Email` field points at the same address. Split them
+ * out once the client provides dedicated reservations/private events/press
+ * lines.
  *
  * Bilingual fields: `name` is the only place the brand itself is
  * translated ("ALKEIF" / "الكيف") — everywhere prose *mentions* the
@@ -43,7 +38,10 @@ export const site = {
   cuisine: { en: "Contemporary Middle Eastern", ar: "شرق أوسطي معاصر" } satisfies LocalizedText,
   priceRange: "$$$$",
 
-  url: "https://www.alkeiflv.example",
+  // Canonical origin, no trailing slash, no www (www should redirect here at
+  // the host/DNS level). Feeds canonical URLs, hreflang, sitemap.xml,
+  // robots.txt, Open Graph and JSON-LD.
+  url: "https://alkeiflv.com",
 
   contact: {
     phoneDisplay: "(702) 640-9999",
