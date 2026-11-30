@@ -48,8 +48,18 @@ export function closeMinutesExtended(period: HoursPeriod): number {
   return closeMinutes <= openMinutes ? closeMinutes + MINUTES_PER_DAY : closeMinutes;
 }
 
-function dayNameFor(date: Date): string {
-  return date.toLocaleDateString("en-US", { weekday: "long", timeZone: TIMEZONE });
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+/**
+ * Weekday of a Date built by `nowInVegas()` (or derived from one). Its
+ * *local* getters already hold Vegas wall-clock values, so read them
+ * directly — formatting it again with `timeZone: TIMEZONE` would convert a
+ * second time and, in any process timezone east of Las Vegas, land on the
+ * previous day for the early-morning hours (e.g. 1:30 AM Tuesday read as
+ * Monday). Covered by hours.test.ts under several TZs (`npm run test:tz`).
+ */
+function dayNameFor(vegasWallClock: Date): string {
+  return WEEKDAYS[vegasWallClock.getDay()];
 }
 
 function hoursForDayName(dayName: string): DayHours | null {
@@ -63,8 +73,13 @@ function hoursForDayName(dayName: string): DayHours | null {
  * localize this specific comparison; only the *label* shown to guests is
  * locale-aware (see formatDayHours below).
  */
+/** Today's weekday in Las Vegas ("Monday"…), as the hours logic sees it. */
+export function vegasDayName(): string {
+  return dayNameFor(nowInVegas());
+}
+
 function todaysHours(): DayHours | null {
-  return hoursForDayName(dayNameFor(nowInVegas()));
+  return hoursForDayName(vegasDayName());
 }
 
 function yesterdaysHours(): DayHours | null {
