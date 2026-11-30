@@ -28,7 +28,14 @@ export const ogImageContentType = "image/png" as const;
 // this one secondary metadata field either way.
 export const ogImageAlt = `${site.name.en} — ${site.tagline.en}`;
 
-const asset = (...parts: string[]) => join(process.cwd(), ...parts);
+// Each asset is spelled out as a literal path. A variadic helper like
+// `join(process.cwd(), ...parts)` can't be resolved statically, so Turbopack
+// traced the *entire project* (public/ videos included) into the server
+// bundle. Literal paths let it include just these three files.
+const LOGO_PATH = join(process.cwd(), "public/brand/logo-white.png");
+const BACKGROUND_PATH = join(process.cwd(), "src/assets/og-background.jpg");
+const FONT_PATH = join(process.cwd(), "src/assets/fonts/Cairo-SemiBold.ttf");
+
 const dataUri = (mime: string, buf: Buffer) => `data:${mime};base64,${buf.toString("base64")}`;
 
 type Assets = { logo: string; background: string; font: ArrayBuffer };
@@ -39,9 +46,9 @@ function loadAssets(): Promise<Assets> {
   // development so swapping an asset doesn't need a restart.
   if (!assetsPromise || process.env.NODE_ENV !== "production") {
     assetsPromise = Promise.all([
-      readFile(asset("public/brand/logo-white.png")),
-      readFile(asset("src/assets/og-background.jpg")),
-      readFile(asset("src/assets/fonts/Cairo-SemiBold.ttf")),
+      readFile(LOGO_PATH),
+      readFile(BACKGROUND_PATH),
+      readFile(FONT_PATH),
     ]).then(([logo, background, font]) => ({
       logo: dataUri("image/png", logo),
       background: dataUri("image/jpeg", background),
