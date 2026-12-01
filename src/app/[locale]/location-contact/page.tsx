@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
-import { MapPreview } from "@/components/shared/MapPreview";
+import { MapEmbed } from "@/components/shared/MapEmbed";
+import { AddressLink } from "@/components/shared/AddressLink";
+import { SocialLinks } from "@/components/shared/SocialLinks";
 import { OpenStatus } from "@/components/shared/OpenStatus";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -53,38 +55,12 @@ export default async function LocationContactPage({ params }: { params: Promise<
           <div className="min-w-0 space-y-14">
             <div>
               <h2 className={sectionHeading}>{t.addressTitle}</h2>
-              <address
-                className="mt-4 space-y-1 font-display text-2xl not-italic leading-snug text-text-primary md:text-3xl"
-                itemScope
-                itemType="https://schema.org/PostalAddress"
-              >
-                <p itemProp="streetAddress">
-                  <bdi>{site.address.line1}</bdi>
-                  {site.address.line2 && (
-                    <>
-                      <br />
-                      <bdi>{site.address.line2}</bdi>
-                    </>
-                  )}
-                </p>
-                <p>
-                  <bdi>
-                    <span itemProp="addressLocality">{site.address.city}</span>,{" "}
-                    <span itemProp="addressRegion">{site.address.state}</span>{" "}
-                    <span itemProp="postalCode">{site.address.zip}</span>
-                  </bdi>
-                </p>
-              </address>
+              <AddressLink
+                ariaLabel={dict.common.addressAria}
+                className="mt-4 font-display text-2xl leading-snug text-text-primary md:text-3xl"
+                pinClassName="mt-1.5 size-6"
+              />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-secondary">{site.address.landmark[locale]}</p>
-              <ButtonLink
-                href={site.address.mapsUrl}
-                variant="secondary"
-                arrow
-                className="mt-6"
-                ariaLabel={dict.locationHours.mapAria(site.name[locale])}
-              >
-                {dict.common.getDirections}
-              </ButtonLink>
             </div>
 
             <div>
@@ -93,7 +69,7 @@ export default async function LocationContactPage({ params }: { params: Promise<
                 <div className="flex gap-4">
                   <dt className="w-32 shrink-0 text-text-muted">{t.general}</dt>
                   <dd className="min-w-0 break-words">
-                    <a href={`tel:${site.contact.phoneHref}`} dir="ltr" className="hover:text-accent" itemProp="telephone">
+                    <a href={`tel:${site.contact.phoneHref}`} dir="ltr" className="hover:text-accent">
                       {site.contact.phoneDisplay}
                     </a>
                   </dd>
@@ -115,12 +91,25 @@ export default async function LocationContactPage({ params }: { params: Promise<
                   </dd>
                 </div>
               </dl>
+              <SocialLinks className="mt-8" />
             </div>
 
           </div>
 
           <div className="flex min-w-0 flex-col gap-12">
-            <MapPreview locale={locale} className="min-h-[300px]" />
+            <div>
+              <MapEmbed locale={locale} title={dict.common.mapTitle} />
+              <ButtonLink
+                href={site.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                arrow
+                className="mt-6 w-full px-8 py-3.5 sm:w-auto"
+                ariaLabel={dict.locationHours.mapAria(site.name[locale])}
+              >
+                {dict.common.getDirections}
+              </ButtonLink>
+            </div>
 
             <div>
               <h2 className={sectionHeading}>{t.hoursTitle}</h2>

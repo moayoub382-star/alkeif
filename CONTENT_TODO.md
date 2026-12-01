@@ -16,7 +16,7 @@
 | A2 | **سنة الافتتاح** | تحت صورة صالة الطعام بصفحة "قصتنا" | "Opened 2024" / "افتتح عام 2024" | سنة الافتتاح الحقيقية، أو نتركها محذوفة |
 | A3 | **المواقف** | [src/content/site.ts:87](src/content/site.ts#L87) + قسم بصفحة الموقع + سؤال بالأسئلة الشائعة | مواقف "بالمبنى المجاور" مختومة 3 ساعات، فاليه بـ 18$، رصيف "North Promenade" (من عنوان وهمي قديم) | هل في مواقف؟ مجانية ولا مدفوعة؟ في فاليه؟ وين أفضل مكان ينزل فيه الزبون من أوبر/ليفت؟ |
 | A4 | **قاعات المناسبات الخاصة** | [src/app/[locale]/private-dining/page.tsx:57](src/app/[locale]/private-dining/page.tsx#L57) (مكانه معلّم بـ TODO) | "The Majlis Room" لـ 15–40، "The Alcove" لـ 8–14، حجز كامل لـ 41–150، شاشة عرض، "Wine pairing" | شو الأماكن الحقيقية للمناسبات؟ (أسماء، عدد الضيوف، شو بتقدّموا). **هل المطعم بيقدّم كحول وعنده ترخيص؟** |
-| A5 | **حسابات السوشال ميديا** | [src/content/site.ts:131](src/content/site.ts#L131) | `instagram.com/alkeiflv`، `facebook.com/alkeiflv`، `tiktok.com/@alkeiflv` (ما تأكدنا إنها إلكم) | الروابط الكاملة لحسابات المطعم الحقيقية |
+| A5 | ✅ **حسابات السوشال ميديا** | `social` بـ [src/content/site.ts](src/content/site.ts) | انضافت الروابط الحقيقية (TikTok, Instagram, Facebook, WhatsApp, Google Maps) | **بس جرّب رابط فيسبوك** `facebook.com/share/1HBRTUiy1i/` من متصفحك: فيسبوك ما بيسمح بفحصه آلياً |
 | A6 | **نوع المطبخ** (لجوجل) | [src/content/site.ts:38](src/content/site.ts#L38) و`servesCuisine` بـ [src/lib/schema.ts](src/lib/schema.ts) | "Contemporary Middle Eastern" / "شرق أوسطي معاصر" | كيف بتوصف مطبخكم بكلمتين؟ (مثلاً "American, Italian" أو "Café") أو نتركه فاضي |
 
 ---
@@ -34,6 +34,7 @@
 | B7 | **قصة المطعم** | [src/i18n/dictionaries/en.ts:186](src/i18n/dictionaries/en.ts#L186) | "It started as a rejection of the rushed tasting menu and the loud dining room…" | هل هاي قصتكم الحقيقية؟ إذا لأ، احكيلي قصة المطعم بكلماتك |
 | B8 | **الاسم القانوني للشركة** | [src/content/site.ts:29](src/content/site.ts#L29) | "ALKEIF Restaurant & Lounge LLC" (بيظهر بالفوتر وسياسة الخصوصية والشروط) | الاسم المسجّل الرسمي للشركة بالضبط |
 | B9 | **ملاحظة الوصول** | [src/content/site.ts:81](src/content/site.ts#L81) | "Look for the ALKEIF signage at the entrance." | وصف حقيقي للمدخل (مثلاً: "بجانب …، Suite 10") أو نشيله |
+| B15 | **رقم الـ Suite تغيّر لـ 11** | [src/content/site.ts](src/content/site.ts) | الموقع صار `Suite 11` (وقائمة Google Maps كمان بتقول #11) | حدّث العنوان بكل مكان تاني كان فيه **Suite 10**: طلب ChatGPT Business Hub، و Google Business Profile، و Yelp، إلخ |
 | B10 | **إحداثيات الخريطة** | [src/content/site.ts:76-77](src/content/site.ts#L76-L77) | 36.1231, -115.2242 | افتحها بخرائط جوجل وتأكد إن الدبوس على باب المطعم |
 | B11 | **عناوين المعرض** | [src/content/gallery.ts](src/content/gallery.ts) (الأسطر 11–121) | "The Chef's Table"، "Chef's Table Dinner"، "The Open Kitchen"، "Skyline Terrace"، "Private Room"، "The Lounge Bar"… | صور حقيقية للمطعم، ومع كل صورة شو بتوريجي. (هالأماكن موجودة فعلاً؟ طاولة شيف؟ مطبخ مفتوح؟ تراس؟) |
 | B12 | **صور لاس فيغاس والفيديو** | [src/content/media.ts:29-34](src/content/media.ts#L29-L34) و [public/videos/](public/videos/) | صور للـ Strip (نوافير بيلاجيو، برج باريس) | 1) عندك ترخيص لهالصور والفيديو؟ 2) بما إن المطعم مش على الـ Strip، بتحب نستبدلها بصور حقيقية للمطعم؟ |
@@ -46,7 +47,7 @@
 
 | # | البند | الملفات | الوضع الحالي |
 |---|---|---|---|
-| C1 | **سياسة الخصوصية** | [src/app/[locale]/legal/privacy-policy/page.tsx](src/app/[locale]/legal/privacy-policy/page.tsx) | نص مبدئي + إشعار "Placeholder — pending final review by legal counsel" ظاهر للزوار. الموقع بيجمع أسماء وهواتف وإيميلات، وقانون نيفادا (NRS 603A) بيطلب إشعار خصوصية. |
+| C1 | **سياسة الخصوصية** | [src/app/[locale]/legal/privacy-policy/page.tsx](src/app/[locale]/legal/privacy-policy/page.tsx) | نص مبدئي + إشعار "Placeholder — pending final review by legal counsel" ظاهر للزوار. الموقع بيجمع أسماء وهواتف وإيميلات، وقانون نيفادا (NRS 603A) بيطلب إشعار خصوصية. **وكمان:** الموقع صار فيه خريطة Google مضمّنة (iframe) بتحمّل من Google وممكن تحط cookies، فلازم تنذكر بالسياسة. |
 | C2 | **شروط الاستخدام** | [src/app/[locale]/legal/terms/page.tsx](src/app/[locale]/legal/terms/page.tsx) | نفس الشي |
 | C3 | **بيان إمكانية الوصول** | [src/app/[locale]/legal/accessibility/page.tsx](src/app/[locale]/legal/accessibility/page.tsx) | نفس الشي، ومرتبط بـ B1 |
 

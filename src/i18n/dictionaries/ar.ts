@@ -13,6 +13,16 @@ export const ar: typeof en = {
     callAria: (name: string, phone: string) => `اتصل بـ${name} على ${phone}`,
     viewMenu: "القائمة",
     getDirections: "احصل على الاتجاهات",
+    addressAria: "افتح عنواننا في خرائط Google (يفتح في نافذة جديدة)",
+    mapTitle: "موقعنا على خرائط Google",
+    social: {
+      heading: "تابعونا",
+      tiktok: "تابعونا على تيك توك",
+      instagram: "تابعونا على إنستغرام",
+      facebook: "تابعونا على فيسبوك",
+      whatsapp: "تواصلوا معنا عبر واتساب",
+      googleMaps: "تجدوننا على خرائط Google",
+    },
     close: "إغلاق",
     loading: "جارٍ التحميل…",
     days: {
@@ -184,7 +194,7 @@ export const ar: typeof en = {
       philosophyTitle: "الفلسفة",
       philosophyP1:
         "يستمد ALKEIF اسمه من الكيف — كلمة عربية تعني المتعة التي تُؤخذ ببطء، دون استعجال. بدأت الفكرة كرفضٍ لقائمة التذوق المتسرعة وصالة الطعام الصاخبة: طعام طيّب، من البرغر والباستا إلى أطباق المشاركة، يُقدَّم في مكان صُمم ليبقى فيه الضيف لا ليُخلي طاولته سريعًا.",
-      philosophyP2: "تجدوننا في 3650 S Jones Blvd, Suite 10، لاس فيغاس.",
+      philosophyP2: "تجدوننا في 3650 S Jones Blvd, Suite 11، لاس فيغاس.",
       closing: "تعالوا واكتشفوا بأنفسكم.",
       diningRoomImageAlt: "الجزء الداخلي من صالة الطعام الرئيسية",
     },
@@ -426,7 +436,7 @@ export const ar: typeof en = {
     },
     locationContact: {
       title: "الموقع وساعات العمل",
-      description: (name: string) => `الاتجاهات والخريطة وساعات العمل لـ ${name} في 3650 S Jones Blvd, Suite 10، لاس فيغاس.`,
+      description: (name: string) => `الاتجاهات والخريطة وساعات العمل لـ ${name} في 3650 S Jones Blvd, Suite 11، لاس فيغاس.`,
     },
     privacyPolicy: {
       title: "سياسة الخصوصية",

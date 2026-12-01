@@ -13,6 +13,16 @@ export const en = {
     callAria: (name: string, phone: string) => `Call ${name} at ${phone}`,
     viewMenu: "View Menu",
     getDirections: "Get Directions",
+    addressAria: "Open our address in Google Maps (opens in a new tab)",
+    mapTitle: "Our location on Google Maps",
+    social: {
+      heading: "Follow us",
+      tiktok: "Follow us on TikTok",
+      instagram: "Follow us on Instagram",
+      facebook: "Follow us on Facebook",
+      whatsapp: "Chat with us on WhatsApp",
+      googleMaps: "Find us on Google Maps",
+    },
     close: "Close",
     loading: "Loading…",
     days: {
@@ -184,7 +194,7 @@ export const en = {
       philosophyTitle: "The philosophy",
       philosophyP1:
         "ALKEIF takes its name from al-keif — an Arabic word for pleasure taken slowly, without hurry. It started as a rejection of the rushed tasting menu and the loud dining room: good food, from burgers and pasta to sharing platters, served in a room built for staying rather than turning tables.",
-      philosophyP2: "You'll find us at 3650 S Jones Blvd, Suite 10, Las Vegas.",
+      philosophyP2: "You'll find us at 3650 S Jones Blvd, Suite 11, Las Vegas.",
       closing: "Come see it for yourself.",
       diningRoomImageAlt: "Interior of the main dining room",
     },
@@ -428,7 +438,7 @@ export const en = {
     },
     locationContact: {
       title: "Location & Hours",
-      description: (name: string) => `Directions, map, and hours for ${name} at 3650 S Jones Blvd, Suite 10, Las Vegas.`,
+      description: (name: string) => `Directions, map, and hours for ${name} at 3650 S Jones Blvd, Suite 11, Las Vegas.`,
     },
     privacyPolicy: {
       title: "Privacy Policy",

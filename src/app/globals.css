@@ -488,6 +488,106 @@ body:has(#mobile-nav[data-open="true"]) .sticky-reserve-bar {
   display: none;
 }
 
+/* ── Social brand buttons (components/shared/SocialLinks.tsx) ─────────────
+   Neutral at rest (inherit the section's tokens, light or .on-dark); on
+   hover/keyboard focus they scale up and take the brand's own colors. */
+.social-btn {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.social-btn:hover,
+.social-btn:focus-visible {
+  transform: scale(1.1);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+.social-btn[data-brand="instagram"]:hover,
+.social-btn[data-brand="instagram"]:focus-visible {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.social-btn[data-brand="tiktok"]:hover,
+.social-btn[data-brand="tiktok"]:focus-visible {
+  background: #000;
+}
+.social-btn[data-brand="tiktok"]:hover svg,
+.social-btn[data-brand="tiktok"]:focus-visible svg {
+  /* TikTok's cyan/pink offset accent. */
+  filter: drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55);
+}
+.social-btn[data-brand="facebook"]:hover,
+.social-btn[data-brand="facebook"]:focus-visible {
+  background: #1877f2;
+}
+.social-btn[data-brand="whatsapp"]:hover,
+.social-btn[data-brand="whatsapp"]:focus-visible {
+  background: #25d366;
+}
+.social-btn[data-brand="googleMaps"]:hover,
+.social-btn[data-brand="googleMaps"]:focus-visible {
+  background: #ea4335;
+}
+
+/* ── Floating WhatsApp button (components/layout/WhatsAppButton.tsx) ──────
+   Bottom-right with the iOS safe area respected. Below `lg` it rises above
+   the mobile Reserve/Call bar whenever that bar is showing, and hides while
+   the mobile menu is open. */
+.whatsapp-fab {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  transition:
+    bottom 0.55s var(--ease-out-expo),
+    transform 0.25s ease;
+}
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
+  transform: scale(1.08);
+}
+.whatsapp-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  z-index: -1;
+  animation: whatsapp-pulse 2.6s ease-out infinite;
+}
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+@media (max-width: 1023.98px) {
+  body:has(.sticky-reserve-bar[data-hidden="false"]) .whatsapp-fab {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+body:has(#mobile-nav[data-open="true"]) .whatsapp-fab {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-btn:hover,
+  .social-btn:focus-visible,
+  .whatsapp-fab:hover,
+  .whatsapp-fab:focus-visible {
+    transform: none;
+  }
+  .whatsapp-fab::before {
+    animation: none;
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

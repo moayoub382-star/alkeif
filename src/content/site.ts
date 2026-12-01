@@ -67,12 +67,20 @@ export const site = {
   // real arrival note once the client provides one.
   address: {
     line1: "3650 S Jones Blvd",
-    line2: "Suite 10",
+    line2: "Suite 11",
     city: "Las Vegas",
     state: "NV",
     zip: "89103",
     country: "US",
-    mapsUrl: "https://maps.google.com/?q=3650+S+Jones+Blvd+Suite+10+Las+Vegas+NV+89103",
+    // Shown as the last line of the address in both locales (the address is
+    // intentionally untranslated — see above).
+    countryName: "United States",
+    // The client's own Google Maps place link — every "Get Directions" and
+    // clickable address opens this in a new tab.
+    mapsUrl: "https://maps.app.goo.gl/HFZ8TcefY5WuKbrQ6",
+    // Short maps.app.goo.gl links can't be framed, so the embedded map uses a
+    // query URL for the same address (see components/shared/MapEmbed.tsx).
+    mapEmbedUrl: "https://www.google.com/maps?q=3650+S+Jones+Blvd+Suite+11,+Las+Vegas,+NV+89103&output=embed",
     lat: 36.1231,
     lng: -115.2242,
     // Shown directly under the address block, which already states the
@@ -128,11 +136,16 @@ export const site = {
     ar: "يُنصح بالحجز المسبق، خصوصًا من الخميس إلى الأحد. الحضور المباشر مُرحَّب به عند البار حسب توفر المساحة.",
   } satisfies LocalizedText,
 
-  // Official social profiles. Empty until the client confirms the real
-  // accounts (the previous @alkeiflv handles were unverified placeholders) —
-  // see CONTENT_TODO.md. Add a full URL to a key to show it in the footer and
-  // in the JSON-LD `sameAs`; anything left out simply isn't rendered.
-  social: {} as { instagram?: string; facebook?: string; tiktok?: string },
+  // Official profiles, as supplied by the client. Rendered as brand icons by
+  // components/shared/SocialLinks.tsx (footer, home Contact section, Location
+  // page) and listed in the JSON-LD `sameAs`. Remove a key to hide it.
+  social: {
+    tiktok: "https://www.tiktok.com/@alkeiflv",
+    instagram: "https://www.instagram.com/alkeiflv",
+    facebook: "https://www.facebook.com/share/1HBRTUiy1i/",
+    whatsapp: "https://wa.me/17026409999",
+    googleMaps: "https://maps.app.goo.gl/HFZ8TcefY5WuKbrQ6",
+  } as { tiktok?: string; instagram?: string; facebook?: string; whatsapp?: string; googleMaps?: string },
 
   reservations: {
     // PRD Section 10.4 — target architecture is an embedded third-party

@@ -5,6 +5,7 @@ import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyReserveBar } from "@/components/layout/StickyReserveBar";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { DictionaryProvider } from "@/i18n/DictionaryProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { dirFor, isLocale, locales, type Locale } from "@/i18n/config";
@@ -124,6 +125,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           </main>
           <Footer />
           <StickyReserveBar />
+          <WhatsAppButton />
         </DictionaryProvider>
       </body>
     </html>

@@ -8,6 +8,9 @@ import { RevealText } from "@/components/ui/RevealText";
 import { TextLink } from "@/components/ui/TextLink";
 import { HoursSummary } from "@/components/shared/HoursSummary";
 import { OpenStatus } from "@/components/shared/OpenStatus";
+import { AddressLink } from "@/components/shared/AddressLink";
+import { MapEmbed } from "@/components/shared/MapEmbed";
+import { SocialLinks } from "@/components/shared/SocialLinks";
 import { site } from "@/content/site";
 import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
 
@@ -26,52 +29,21 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-16 bg-background py-16 md:py-28">
       <Container>
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Reveal variant="fade">
-              <Eyebrow>{t.eyebrow}</Eyebrow>
-            </Reveal>
-            <h2 className="text-headline font-display text-text-primary">
-              <RevealText text={t.title} />
-            </h2>
-          </div>
-          <Reveal variant="fade-up" delay={200}>
-            <ButtonLink
-              href={site.address.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              arrow
-              className="px-8 py-3.5"
-              ariaLabel={dict.locationHours.mapAria(site.name[locale])}
-            >
-              {dict.common.getDirections}
-            </ButtonLink>
+        <div>
+          <Reveal variant="fade">
+            <Eyebrow>{t.eyebrow}</Eyebrow>
           </Reveal>
+          <h2 className="text-headline font-display text-text-primary">
+            <RevealText text={t.title} />
+          </h2>
         </div>
 
-        <Reveal
-          variant="fade-up"
-          delay={100}
-          className="mt-12 grid gap-10 border-t border-border pt-10 sm:grid-cols-2 md:mt-16 md:pt-12 lg:grid-cols-3 lg:gap-16"
-        >
+        {/* Two columns on desktop (details | map), stacked on mobile. */}
+        <div className="mt-12 grid gap-12 border-t border-border pt-10 md:mt-16 md:pt-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal variant="fade-up" delay={100} className="grid content-start gap-10 sm:grid-cols-2">
           <div>
             <h3 className={label}>{dict.footer.visit}</h3>
-            <address className="mt-4 space-y-1 text-base not-italic text-text-primary">
-              <p>
-                <bdi>{site.address.line1}</bdi>
-              </p>
-              {site.address.line2 && (
-                <p>
-                  <bdi>{site.address.line2}</bdi>
-                </p>
-              )}
-              <p>
-                <bdi>
-                  {site.address.city}, {site.address.state} {site.address.zip}
-                </bdi>
-              </p>
-            </address>
+            <AddressLink ariaLabel={dict.common.addressAria} className="mt-4 text-base leading-relaxed text-text-primary" />
           </div>
 
           <div>
@@ -93,12 +65,32 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div>
             <h3 className={label}>{dict.footer.hours}</h3>
             <OpenStatus showHours={false} className="mt-4 text-sm text-text-primary" />
             <HoursSummary className="mt-4" />
           </div>
-        </Reveal>
+
+          <div>
+            <h3 className={label}>{dict.common.social.heading}</h3>
+            <SocialLinks className="mt-4" compact />
+          </div>
+          </Reveal>
+
+          <Reveal variant="fade-up" delay={200} className="min-w-0">
+            <MapEmbed locale={locale} title={dict.common.mapTitle} />
+            <ButtonLink
+              href={site.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              arrow
+              className="mt-6 w-full px-8 py-3.5 sm:w-auto"
+              ariaLabel={dict.locationHours.mapAria(site.name[locale])}
+            >
+              {dict.common.getDirections}
+            </ButtonLink>
+          </Reveal>
+        </div>
 
         <Reveal variant="fade" delay={200} className="mt-12">
           <TextLink href="/location-contact">{t.more}</TextLink>

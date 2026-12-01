@@ -11,9 +11,15 @@ import type { Locale } from "@/i18n/config";
 // embedded in, instead of silently staying English on the Arabic pages.
 
 export function restaurantJsonLd(locale: Locale) {
-  const sameAs = [site.social.instagram, site.social.facebook, site.social.tiktok].filter(
-    (url): url is string => Boolean(url)
-  );
+  // Every official profile/link the client supplied (Restaurant is a
+  // schema.org LocalBusiness subtype, so this is the LocalBusiness `sameAs`).
+  const sameAs = [
+    site.social.instagram,
+    site.social.facebook,
+    site.social.tiktok,
+    site.social.whatsapp,
+    site.social.googleMaps,
+  ].filter((url): url is string => Boolean(url));
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",

@@ -9,19 +9,14 @@ import { navLinks, moreLinks } from "./nav-links";
 import { Container } from "@/components/ui/Container";
 import { HoursSummary } from "@/components/shared/HoursSummary";
 import { OpenStatus } from "@/components/shared/OpenStatus";
+import { SocialLinks } from "@/components/shared/SocialLinks";
+import { AddressLink } from "@/components/shared/AddressLink";
 
 const legalLinks = [
   { href: "/legal/privacy-policy", key: "privacyPolicy" },
   { href: "/legal/terms", key: "termsOfUse" },
   { href: "/legal/accessibility", key: "accessibilityStatement" },
 ] as const;
-
-// Only profiles that are actually configured in site.social are shown.
-const socials = [
-  { href: site.social.instagram, label: "Instagram" },
-  { href: site.social.facebook, label: "Facebook" },
-  { href: site.social.tiktok, label: "TikTok" },
-].filter((s): s is { href: string; label: string } => Boolean(s.href));
 
 // "Home" is the logo; every other primary and secondary destination is listed.
 const exploreLinks = [...navLinks.filter((l) => l.href !== "/"), ...moreLinks];
@@ -60,22 +55,7 @@ export function Footer() {
             <p className="mt-6 max-w-sm font-display text-xl leading-snug text-text-primary md:text-2xl">
               {dict.footer.statement}
             </p>
-            {socials.length > 0 && (
-              <ul className="mt-6 flex gap-6">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block py-1 text-sm text-text-secondary transition-colors hover:text-accent"
-                    >
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <SocialLinks className="mt-7" />
           </div>
 
           <div
@@ -100,20 +80,8 @@ export function Footer() {
               <>
                 <div className="min-w-0">
                   <h2 className={columnHeading}>{dict.footer.visit}</h2>
-                  <address className="space-y-1 break-words text-sm not-italic text-text-secondary">
-                    <p>
-                      <bdi>{site.address.line1}</bdi>
-                    </p>
-                    {site.address.line2 && (
-                      <p>
-                        <bdi>{site.address.line2}</bdi>
-                      </p>
-                    )}
-                    <p>
-                      <bdi>
-                        {site.address.city}, {site.address.state} {site.address.zip}
-                      </bdi>
-                    </p>
+                  <div className="space-y-1 break-words text-sm text-text-secondary">
+                    <AddressLink ariaLabel={dict.common.addressAria} className="leading-relaxed" />
                     <p className="pt-3">
                       <a href={`tel:${site.contact.phoneHref}`} dir="ltr" className="transition-colors hover:text-accent">
                         {site.contact.phoneDisplay}
@@ -134,7 +102,7 @@ export function Footer() {
                         {dict.common.getDirections}
                       </a>
                     </p>
-                  </address>
+                  </div>
                 </div>
 
                 <div className="col-span-2 min-w-0 sm:col-span-1">
@@ -147,7 +115,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/10 py-7 sm:flex-row sm:items-center md:mt-16">
+        {/* Physical right padding (in both LTR and RTL) keeps this last row
+            clear of the floating WhatsApp button, which sits bottom-right. */}
+        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/10 py-7 pr-20 sm:flex-row sm:items-center md:mt-16 md:pr-24">
           <p className="text-xs text-text-muted">
             © {new Date().getFullYear()} {site.legalName}. {dict.footer.allRightsReserved}
           </p>
