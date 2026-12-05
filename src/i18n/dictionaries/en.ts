@@ -101,9 +101,10 @@ export const en = {
   },
 
   hero: {
-    eyebrow: "Arabian Restaurant & Lounge · Las Vegas",
-    title: "An Arabian Experience\nin Las Vegas.",
-    description: "Burgers, pasta, sharing platters and Mazaya hookah, with warm Arabian hospitality.",
+    eyebrow: "International Cuisine & Premium Hookah",
+    title: "Discover the Best Hookah Experience in Las Vegas",
+    description:
+      "International cuisine, authentic Arabic and Mediterranean dishes, premium shisha, signature mocktails, and luxury vibes near the Las Vegas Strip.",
     scroll: "Scroll",
     posterAlt: "The Las Vegas Strip glowing at night, seen from above",
   },
@@ -404,9 +405,9 @@ export const en = {
   },
 
   meta: {
-    siteTitleDefault: (name: string) => `${name} — Restaurant & Hookah Lounge in Las Vegas`,
+    siteTitleDefault: (name: string) => `${name} — Discover the Best Hookah Experience in Las Vegas`,
     siteDescription: (name: string) =>
-      `${name} is a restaurant and hookah lounge at 3650 S Jones Blvd, Las Vegas, serving burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends, with Mazaya hookah. Reserve your table online.`,
+      `${name}: international cuisine, authentic Arabic and Mediterranean dishes, premium shisha, signature mocktails, and luxury vibes near the Las Vegas Strip.`,
     menu: {
       title: "Menu",
       description:

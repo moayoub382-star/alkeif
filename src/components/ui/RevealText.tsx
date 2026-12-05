@@ -5,8 +5,7 @@ import { useReveal } from "@/lib/useReveal";
 
 /**
  * Headline that resolves word by word (rise + blur-to-sharp). Splits on
- * words, never letters, so Arabic's joined letterforms are never broken;
- * "\n" in `text` forces a line break (both languages).
+ * words, never letters; "\n" in `text` forces a line break.
  *
  * `trigger="load"` is pure CSS (plays on first paint, no hydration wait — use
  * it for the above-the-fold headline); `trigger="view"` waits until the

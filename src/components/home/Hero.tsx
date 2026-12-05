@@ -81,6 +81,9 @@ export function Hero() {
       {/* Cinematic grade: a floor for the headline, a soft crown for the
           header, and a vignette so the eye settles on the centre. */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background via-background/40 to-background/5" />
+      {/* Left-side shade behind the headline/subheading, so the longer copy
+          stays readable over the bright skyline. */}
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-background/80 via-background/45 via-45% to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-background/70 to-transparent" />
       <div
         className="pointer-events-none absolute inset-0"
@@ -101,17 +104,22 @@ export function Hero() {
           {t.eyebrow}
         </p>
 
-        <h1 id="hero-title" className="max-w-[16ch] text-mega font-display text-text-primary md:max-w-[18ch]">
+        {/* Longer headline than the original two-word lines, so it's set a
+            little smaller than `text-mega` and balanced across two lines on
+            desktop ("Discover the Best Hookah / Experience in Las Vegas"). */}
+        <h1
+          id="hero-title"
+          className="max-w-[900px] font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.025em] text-balance text-text-primary"
+        >
           <RevealText text={t.title} trigger="load" delay={350} />
         </h1>
 
-        <p className="mt-7 max-w-md text-base leading-relaxed text-text-secondary md:mt-9 md:max-w-lg md:text-subhead motion-safe:animate-fade-up [animation-delay:1100ms]">
+        <p className="mt-7 max-w-[600px] text-base leading-relaxed text-text-secondary md:mt-9 md:max-w-[660px] md:text-subhead motion-safe:animate-fade-up [animation-delay:1100ms]">
           {t.description}
         </p>
 
         {/*
-         * Reserve first, Menu second — in Arabic the row mirrors, so the
-         * primary action still leads. Side by side from ~330px up (each
+         * Reserve first, Menu second. Side by side from ~330px up (each
          * button grows to share the row); on narrower phones flex-wrap
          * stacks them full-width instead of squeezing the labels.
          */}
@@ -132,7 +140,8 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <div className="mt-14 grid grid-cols-3 items-end gap-4 border-t border-white/15 pt-5 text-xs text-text-secondary motion-safe:animate-fade-in [animation-delay:1800ms] md:mt-20">
+        {/* md:pr-20 keeps the open/closed status clear of the floating WhatsApp button. */}
+        <div className="mt-14 grid grid-cols-3 items-end gap-4 border-t border-white/15 pt-5 text-xs text-text-secondary motion-safe:animate-fade-in [animation-delay:1800ms] md:mt-20 md:pr-20">
           <p className="hidden md:block">
             <bdi>
               {site.address.line1} · {site.address.city}, {site.address.state}
