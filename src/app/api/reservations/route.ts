@@ -114,7 +114,6 @@ export async function POST(request: Request) {
         { label: "Phone", value: phone },
         { label: "Email", value: email },
         { label: "Notes", value: notes },
-        { label: "Site language", value: body.locale === "ar" ? "Arabic" : "English" },
       ],
     });
   } catch (error) {

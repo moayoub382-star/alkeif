@@ -62,7 +62,7 @@ export function MenuPreview() {
                     className="group flex items-baseline justify-between gap-6 py-6 md:py-7"
                   >
                     <span className="min-w-0">
-                      <span className="block font-display text-2xl leading-snug text-text-primary transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-[1.75rem] rtl:group-hover:-translate-x-1.5">
+                      <span className="block font-display text-2xl leading-snug text-text-primary transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-[1.75rem]">
                         {name}
                       </span>
                       {item.description && (

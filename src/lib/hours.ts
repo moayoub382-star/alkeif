@@ -93,12 +93,8 @@ export function formatTime12(hhmm: string, locale: Locale): string {
   const isPm = h >= 12;
   const hour12 = h % 12 === 0 ? 12 : h % 12;
   const minute = m.toString().padStart(2, "0");
-  // Western numerals in both locales — deliberate: prices, phone numbers,
-  // and the street address stay Latin-script/Western-numeral regardless of
-  // locale (see site.ts), so mixing in Arabic-Indic digits here would read
-  // as inconsistent rather than more "native". Only the AM/PM marker and
-  // surrounding copy are actually translated.
-  const period = locale === "ar" ? (isPm ? "م" : "ص") : isPm ? "PM" : "AM";
+  void locale; // English-only; kept for a stable signature.
+  const period = isPm ? "PM" : "AM";
   return `${hour12}:${minute} ${period}`;
 }
 
@@ -107,7 +103,7 @@ function formatPeriodRange(period: HoursPeriod, locale: Locale): string {
   return period.label ? `${period.label[locale]}: ${range}` : range;
 }
 
-/** Formats one day's hours ("5:00 PM – 1:00 AM" / "5:00 م – 1:00 ص"), joining
+/** Formats one day's hours ("6:00 PM – 1:00 AM"), joining
  *  multiple same-day services with " · " (e.g. Sunday's labeled brunch and
  *  dinner), or `closedLabel` if the day has no periods at all — derived
  *  fresh from the 24h open/close source of truth every time, so the two

@@ -14,10 +14,7 @@ import type { Locale } from "@/i18n/config";
  *
  * The card is built from the client's own aerial Las Vegas footage (a still
  * from lass.mp4, darkened into a navy grade), the white ALKEIF wordmark, and
- * the site's tagline. Locale-aware: the Arabic card is right-aligned and set
- * in a bundled Arabic font — ImageResponse's default font has no Arabic
- * glyphs and its shaper throws on Arabic text, which used to make
- * /ar/opengraph-image a 500.
+ * the site's tagline, set in the bundled Cairo SemiBold font.
  */
 
 export const ogImageSize = { width: 1200, height: 630 };
@@ -64,12 +61,8 @@ function loadAssets(): Promise<Assets> {
   return assetsPromise;
 }
 
-/** Breaks the tagline into two deliberate lines. Left to wrap on its own, the
- *  renderer lays wrapped Arabic lines out left-to-right; explicit single
- *  lines render correctly in both languages. */
+/** Breaks a long tagline into two deliberate lines at " on the ", if present. */
 function taglineLines(text: string): string[] {
-  const comma = text.indexOf("،");
-  if (comma > 0) return [text.slice(0, comma + 1), text.slice(comma + 1).trim()];
   const on = text.indexOf(" on the ");
   if (on > 0) return [text.slice(0, on), text.slice(on + 1)];
   return [text];
@@ -94,7 +87,6 @@ export async function renderOgImage(locale: Locale): Promise<Response> {
 
 async function renderOgPng(locale: Locale) {
   const { logo, background, font } = await loadAssets();
-  const rtl = locale === "ar";
 
   return new ImageResponse(
     (
@@ -124,9 +116,7 @@ async function renderOgPng(locale: Locale) {
             width: 1200,
             height: 630,
             display: "flex",
-            backgroundImage: rtl
-              ? "linear-gradient(270deg, rgba(10,15,30,0.94) 0%, rgba(10,15,30,0.7) 50%, rgba(10,15,30,0.3) 100%)"
-              : "linear-gradient(90deg, rgba(10,15,30,0.94) 0%, rgba(10,15,30,0.7) 50%, rgba(10,15,30,0.3) 100%)",
+            backgroundImage: "linear-gradient(90deg, rgba(10,15,30,0.94) 0%, rgba(10,15,30,0.7) 50%, rgba(10,15,30,0.3) 100%)",
           }}
         />
         <div
@@ -137,7 +127,7 @@ async function renderOgPng(locale: Locale) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "flex-end",
-            alignItems: rtl ? "flex-end" : "flex-start",
+            alignItems: "flex-start",
             padding: "72px 80px",
           }}
         >
@@ -149,31 +139,17 @@ async function renderOgPng(locale: Locale) {
               marginTop: 26,
               display: "flex",
               flexDirection: "column",
-              alignItems: rtl ? "flex-end" : "flex-start",
+              alignItems: "flex-start",
               fontSize: 38,
               lineHeight: 1.4,
               color: "#eaf1fb",
-              direction: rtl ? "rtl" : "ltr",
             }}
           >
-            {taglineLines(site.tagline[locale]).map((line) =>
-              rtl ? (
-                // The renderer shapes each Arabic word correctly but lays a
-                // run of words out left-to-right, so set the words in a
-                // reversed flex row to get true right-to-left order.
-                <div key={line} style={{ display: "flex", flexDirection: "row-reverse", columnGap: 14 }}>
-                  {line.split(" ").map((word, i) => (
-                    <div key={i} style={{ display: "flex" }}>
-                      {word}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div key={line} style={{ display: "flex" }}>
-                  {line}
-                </div>
-              )
-            )}
+            {taglineLines(site.tagline[locale]).map((line) => (
+              <div key={line} style={{ display: "flex" }}>
+                {line}
+              </div>
+            ))}
           </div>
         </div>
       </div>

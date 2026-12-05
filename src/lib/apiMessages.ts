@@ -9,8 +9,11 @@ import { formatLeadTime } from "@/lib/reservations";
  * these are the only strings the three form API routes ever return.
  */
 
-export function resolveApiLocale(value: unknown): Locale {
-  return value === "ar" ? "ar" : "en";
+/** English-only site: every API response is in English. Kept as a function
+ *  so the route handlers stay locale-agnostic. */
+export function resolveApiLocale(_value: unknown): Locale {
+  void _value;
+  return "en";
 }
 
 export const apiMessages = {
@@ -40,31 +43,5 @@ export const apiMessages = {
     eventTypeRequired: "Please select an event type.",
     preferredDateRequired: "Please provide a preferred date, or select flexible.",
     guestCountRequired: "Estimated guest count is required.",
-  },
-  ar: {
-    tooManyRequests: "عدد كبير جدًا من المحاولات. يرجى المحاولة بعد دقيقة أو التواصل معنا هاتفيًا مباشرة.",
-    tooManyRequestsShort: "عدد كبير جدًا من المحاولات. يرجى المحاولة مرة أخرى بعد قليل.",
-    invalidBody: "بيانات الطلب غير صالحة.",
-    badRequest: "تعذّر معالجة هذا الطلب. يرجى مراجعة النموذج والمحاولة مرة أخرى، أو الاتصال بنا مباشرة.",
-    sendFailed: (phone: string) =>
-      `تعذّر إرسال طلبكم الآن. يرجى الاتصال بنا على ${phone} — نعتذر عن الإزعاج.`,
-    dateRequired: "يرجى اختيار التاريخ.",
-    timeRequired: "يرجى اختيار الوقت.",
-    partySizeRequired: "يرجى اختيار عدد الضيوف.",
-    nameRequired: "الاسم مطلوب.",
-    fullNameRequired: "الاسم الكامل مطلوب.",
-    phoneRequired: "رقم الهاتف مطلوب.",
-    emailRequired: "يرجى إدخال بريد إلكتروني صحيح.",
-    subjectRequired: "يرجى اختيار الموضوع.",
-    messageRequired: "الرسالة مطلوبة.",
-    dateInvalid: "يرجى اختيار تاريخ صحيح.",
-    closedThatDay: "المطعم مغلق في هذا اليوم. يرجى اختيار تاريخ آخر.",
-    dateTooFar: (days: number) => `نستقبل الحجوزات قبل ${days} يومًا كحد أقصى. يرجى اختيار تاريخ أقرب.`,
-    invalidTimeForDate: "يرجى اختيار وقت صحيح لهذا التاريخ.",
-    leadTime: (minutes: number) =>
-      `يجب حجز الطاولة قبل ${formatLeadTime(minutes, "ar")} على الأقل من موعدها — يرجى اختيار وقت لاحق.`,
-    eventTypeRequired: "يرجى اختيار نوع المناسبة.",
-    preferredDateRequired: "يرجى تحديد تاريخ مفضّل، أو اختيار \"مرن بالمواعيد\".",
-    guestCountRequired: "يرجى تقدير عدد الضيوف.",
   },
 } as const;

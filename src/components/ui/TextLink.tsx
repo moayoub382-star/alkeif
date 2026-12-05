@@ -25,10 +25,10 @@ export function TextLink({
         {children}
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-px origin-left bg-current opacity-40 transition-opacity duration-500 group-hover:opacity-100 rtl:origin-right"
+          className="absolute inset-x-0 bottom-0 h-px origin-left bg-current opacity-40 transition-opacity duration-500 group-hover:opacity-100"
         />
       </span>
-      <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+      <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-1" />
     </Link>
   );
 }

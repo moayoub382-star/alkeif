@@ -9,7 +9,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { navLinks } from "./nav-links";
 import { MobileNav } from "./MobileNav";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const pathname = useLocalizedPathname();
@@ -136,7 +135,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4 xl:gap-6">
-            <LanguageSwitcher className="hidden md:flex" />
             <div className="hidden md:block" inert={mobileOpen}>
               <ButtonLink href="/reservations" className="px-6 py-2.5">
                 {dict.nav.reserve}

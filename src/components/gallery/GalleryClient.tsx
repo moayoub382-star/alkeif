@@ -59,13 +59,8 @@ export function GalleryClient() {
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
-      // Arrow keys track the mirrored button positions, not fixed semantics:
-      // in RTL the "previous" control sits on the physical right, so the
-      // physical-right key should trigger it too.
-      const forwardKey = locale === "ar" ? "ArrowLeft" : "ArrowRight";
-      const backKey = locale === "ar" ? "ArrowRight" : "ArrowLeft";
-      if (e.key === forwardKey) next();
-      if (e.key === backKey) prev();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -196,14 +191,14 @@ export function GalleryClient() {
                   mobile, where there's less surrounding space than on
                   desktop. Swipe still works alongside these. Positioned with
                   logical start/end (not left/right) and the glyph mirrored
-                  via rtl:scale-x so "previous" reads correctly in RTL. */}
+                  via so "previous" reads correctly in RTL. */}
               <button
                 type="button"
                 onClick={prev}
                 aria-label={dict.gallery.previousImage}
                 className="absolute start-2 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/70 text-text-primary backdrop-blur-sm transition-colors hover:border-accent hover:text-accent md:start-8 md:bg-transparent md:backdrop-blur-none"
               >
-                <span className="inline-block text-xl rtl:-scale-x-100" aria-hidden="true">
+                <span className="inline-block text-xl" aria-hidden="true">
                   ‹
                 </span>
               </button>
@@ -240,7 +235,7 @@ export function GalleryClient() {
                 aria-label={dict.gallery.nextImage}
                 className="absolute end-2 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/70 text-text-primary backdrop-blur-sm transition-colors hover:border-accent hover:text-accent md:end-8 md:bg-transparent md:backdrop-blur-none"
               >
-                <span className="inline-block text-xl rtl:-scale-x-100" aria-hidden="true">
+                <span className="inline-block text-xl" aria-hidden="true">
                   ›
                 </span>
               </button>

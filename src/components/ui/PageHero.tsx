@@ -54,7 +54,7 @@ export function PageHero({
       ) : (
         <div
           aria-hidden="true"
-          className="pattern-star-navy pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [mask-image:radial-gradient(50%_90%_at_95%_0%,black,transparent)] rtl:[mask-image:radial-gradient(50%_90%_at_5%_0%,black,transparent)]"
+          className="pattern-star-navy pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [mask-image:radial-gradient(50%_90%_at_95%_0%,black,transparent)]"
         />
       )}
       <Container>

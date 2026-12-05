@@ -61,7 +61,7 @@ export function ButtonLink({
     >
       {children}
       {arrow && (
-        <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+        <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-1" />
       )}
     </Link>
   );

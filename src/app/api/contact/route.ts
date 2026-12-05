@@ -50,7 +50,6 @@ export async function POST(request: Request) {
         { label: "Email", value: email },
         { label: "Phone", value: phone },
         { label: "Message", value: message },
-        { label: "Site language", value: body.locale === "ar" ? "Arabic" : "English" },
       ],
     });
   } catch (error) {

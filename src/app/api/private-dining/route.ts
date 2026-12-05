@@ -63,7 +63,6 @@ export async function POST(request: Request) {
         { label: "Phone", value: d.phone },
         { label: "Preferred contact method", value: d.contactMethod },
         { label: "Details", value: d.details },
-        { label: "Site language", value: body.locale === "ar" ? "Arabic" : "English" },
       ],
     });
   } catch (error) {

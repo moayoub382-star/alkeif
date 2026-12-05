@@ -38,7 +38,7 @@ export function Footer() {
     <footer className="on-dark relative overflow-hidden bg-background">
       <div
         aria-hidden="true"
-        className="pattern-star pointer-events-none absolute inset-0 opacity-[0.03] [mask-image:radial-gradient(60%_60%_at_100%_0%,black,transparent)] rtl:[mask-image:radial-gradient(60%_60%_at_0%_0%,black,transparent)]"
+        className="pattern-star pointer-events-none absolute inset-0 opacity-[0.03] [mask-image:radial-gradient(60%_60%_at_100%_0%,black,transparent)]"
       />
       <Container className="relative pt-14 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">

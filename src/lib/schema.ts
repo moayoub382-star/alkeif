@@ -6,9 +6,8 @@ import type { Locale } from "@/i18n/config";
 // Structured data builders — PRD Section 14.7 / 26.
 // Kept centralized so NAP/menu facts can never drift between the visible
 // page content and the schema markup (the "Consistent Facts Everywhere"
-// requirement in Section 26). Every builder takes the active `locale` so
-// the structured data always matches the language of the page it's
-// embedded in, instead of silently staying English on the Arabic pages.
+// requirement in Section 26). Builders take `locale` for a stable
+// signature; the site is English-only.
 
 export function restaurantJsonLd(locale: Locale) {
   // Every official profile/link the client supplied (Restaurant is a

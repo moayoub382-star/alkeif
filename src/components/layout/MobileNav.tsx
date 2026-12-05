@@ -7,7 +7,6 @@ import { OpenStatus } from "@/components/shared/OpenStatus";
 import { site } from "@/content/site";
 import { navLinks } from "./nav-links";
 import { useFocusTrap } from "@/lib/useFocusTrap";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const items = [...navLinks, { href: "/reservations", key: "reserve" }] as const;
 
@@ -54,7 +53,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
     >
       <div
         aria-hidden="true"
-        className="pattern-star pointer-events-none absolute inset-0 opacity-[0.04] [mask-image:radial-gradient(70%_50%_at_100%_0%,black,transparent)] rtl:[mask-image:radial-gradient(70%_50%_at_0%_0%,black,transparent)]"
+        className="pattern-star pointer-events-none absolute inset-0 opacity-[0.04] [mask-image:radial-gradient(70%_50%_at_100%_0%,black,transparent)]"
       />
       <div className="grain-overlay" />
 
@@ -77,7 +76,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                   <span aria-hidden="true" className="w-6 shrink-0 font-sans text-xs tabular-nums tracking-widest text-text-muted">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="transition-transform duration-500 ease-out group-hover:translate-x-2 rtl:group-hover:-translate-x-2">
+                  <span className="transition-transform duration-500 ease-out group-hover:translate-x-2">
                     {dict.nav[link.key]}
                   </span>
                 </Link>
@@ -87,7 +86,6 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         </nav>
 
         <div className="mn-item mt-10 space-y-5" style={{ "--i": items.length + 1 } as CSSProperties}>
-          <LanguageSwitcher className="text-sm" />
           <div className="space-y-1 text-sm text-text-secondary">
             <p>
               <a href={`tel:${site.contact.phoneHref}`} dir="ltr" className="hover:text-accent">

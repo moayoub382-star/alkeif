@@ -92,7 +92,7 @@ async function post(base, path, body) {
 
 const nextWeek = new Date(Date.now() + 7 * 86400_000).toISOString().slice(0, 10);
 const reservation = { date: nextWeek, time: "21:00", partySize: 4, name: `Sam ${XSS}`, phone: "+1 702 555 0100", email: GUEST, notes: `Window seat please\n${XSS}`, locale: "en" };
-const contact = { name: "Lina", email: GUEST, phone: "", subject: "General", message: `Hello!\n${XSS}`, locale: "ar" };
+const contact = { name: "Lina", email: GUEST, phone: "", subject: "General", message: `Hello!\n${XSS}`, locale: "en" };
 const privateDining = { name: "Omar", company: "Acme", email: GUEST, phone: "7025550101", eventType: "Birthday", preferredDate: "Flexible", guestCount: "20", budget: "", details: XSS, contactMethod: "Email", locale: "en" };
 
 const smtpEnv = {
@@ -144,7 +144,6 @@ try {
   await new Promise((r) => smtp.close(r));
   const down = await post(A, "/api/contact", contact);
   check(down.status === 500, `contact with SMTP down → 500 (got ${down.status})`);
-  // `contact` is sent with locale "ar", so the message is Arabic — check for the phone number.
   check((down.json?.error ?? "").includes("(702) 640-9999"), "error message gives the guest the phone number to call");
   await sleep(300);
   check(/\[email\] contact: NOT SENT — SMTP error/.test(serverA.getLog()), "server log records the SMTP failure");

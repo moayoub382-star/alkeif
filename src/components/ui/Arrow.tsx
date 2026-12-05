@@ -10,7 +10,7 @@ export function Arrow({ className = "" }: { className?: string }) {
       viewBox="0 0 20 12"
       fill="none"
       aria-hidden="true"
-      className={`shrink-0 rtl:-scale-x-100 ${className}`}
+      className={`shrink-0 ${className}`}
     >
       <path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>

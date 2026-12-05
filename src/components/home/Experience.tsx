@@ -33,7 +33,7 @@ export function Experience() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-background/60" />
-        <div className="absolute inset-0 bg-linear-to-r from-background/85 via-background/45 to-background/10 rtl:bg-linear-to-l" />
+        <div className="absolute inset-0 bg-linear-to-r from-background/85 via-background/45 to-background/10" />
         <div className="absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-background to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-background to-transparent" />
         <div className="grain-overlay" />

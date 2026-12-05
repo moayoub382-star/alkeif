@@ -1,11 +1,8 @@
-/** A piece of copy that must be authored in both supported languages —
- *  used for every translatable field in the content files below (dish
- *  names/descriptions, captions, FAQ copy, etc.), as opposed to
- *  locale-agnostic data (slugs, prices in shared Western-numeral format,
- *  capacities, dates). */
+/** A piece of user-facing copy, keyed by locale. The site is English-only,
+ *  so `en` is the only key; the shape is kept so content files and
+ *  components read copy the same way everywhere (`text[locale]`). */
 export interface LocalizedText {
   en: string;
-  ar: string;
 }
 
 export type DietaryTag = "V" | "VG" | "GF" | "Nuts" | "Spicy";

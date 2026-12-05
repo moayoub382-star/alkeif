@@ -21,10 +21,6 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: {
-        en: `${site.url}/en${path}`,
-        ar: `${site.url}/ar${path}`,
-      },
     },
     openGraph: {
       title: `${title} — ${name}`,
@@ -32,7 +28,7 @@ export function pageMetadata({
       url,
       siteName: name,
       type: "website",
-      locale: locale === "ar" ? "ar_SA" : "en_US",
+      locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",

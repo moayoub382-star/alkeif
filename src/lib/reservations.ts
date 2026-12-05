@@ -47,9 +47,8 @@ function labelOf(extendedMinutes: number, locale: Locale): string {
   const isPm = h24 >= 12;
   const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
   const minuteStr = m.toString().padStart(2, "0");
-  // Western numerals in both locales, only the AM/PM marker is translated —
-  // see the matching note in lib/hours.ts's formatTime12.
-  return `${h12}:${minuteStr} ${locale === "ar" ? (isPm ? "م" : "ص") : isPm ? "PM" : "AM"}`;
+  void locale; // English-only; kept for a stable signature.
+  return `${h12}:${minuteStr} ${isPm ? "PM" : "AM"}`;
 }
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -215,23 +214,12 @@ export function meetsLeadTime(dateStr: string, time: string): boolean {
   return minutesUntil(dateStr, time) >= site.reservations.leadTimeMinutesMinimum;
 }
 
-/** e.g. "90 minutes" / "2 hours" / "ساعتين" — for user-facing copy (the
- *  caller's sentence supplies the surrounding grammar, e.g. "at least {this}
- *  notice"). */
+/** e.g. "90 minutes" / "2 hours" — for user-facing copy (the caller's
+ *  sentence supplies the surrounding grammar, e.g. "at least {this} notice"). */
 export function formatLeadTime(minutes: number, locale: Locale): string {
+  void locale; // English-only; kept for a stable signature.
   const isHours = minutes % 60 === 0 && minutes >= 60;
   const value = isHours ? minutes / 60 : minutes;
-
-  if (locale === "ar") {
-    if (isHours) {
-      if (value === 1) return "ساعة واحدة";
-      if (value === 2) return "ساعتين";
-      return `${value} ساعات`;
-    }
-    if (value === 1) return "دقيقة واحدة";
-    if (value === 2) return "دقيقتين";
-    return `${value} دقيقة`;
-  }
 
   if (isHours) return `${value} hour${value === 1 ? "" : "s"}`;
   return `${value} minute${value === 1 ? "" : "s"}`;

@@ -9,15 +9,14 @@ import { site } from "@/content/site";
  *
  * This replaces the whole document, so it ships its own <html>/<body> and
  * inline styles (globals.css, fonts and the dictionary provider all live in
- * the layout that just failed). The locale isn't reliably known here, so the
- * message is shown in both English and Arabic. No error details are shown.
+ * the layout that just failed). No error details are shown.
  */
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
   const phone = site.contact.phoneDisplay;
   const tel = `tel:${site.contact.phoneHref}`;
 
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr">
       <body
         style={{
           margin: 0,
@@ -45,19 +44,6 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
             </p>
           </section>
 
-          <hr style={{ border: 0, borderTop: "1px solid #24304d", margin: "28px auto", width: 96 }} />
-
-          <section lang="ar" dir="rtl">
-            <h2 style={{ fontSize: 26, fontWeight: 600, margin: "0 0 12px" }}>حدث خطأ ما.</h2>
-            <p style={{ margin: 0, lineHeight: 1.8, color: "#b9c6dc" }}>
-              يرجى المحاولة مرة أخرى، أو الاتصال بنا على{" "}
-              <a href={tel} style={{ color: "#6fb3e8" }} dir="ltr">
-                {phone}
-              </a>
-              .
-            </p>
-          </section>
-
           <button
             type="button"
             onClick={() => retry()}
@@ -73,7 +59,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
               cursor: "pointer",
             }}
           >
-            Try again · حاول مرة أخرى
+            Try again
           </button>
         </main>
       </body>

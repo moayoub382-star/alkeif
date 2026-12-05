@@ -54,8 +54,7 @@ export function GalleryStrip() {
   const page = (direction: 1 | -1) => {
     const el = track.current;
     if (!el) return;
-    const rtl = getComputedStyle(el).direction === "rtl";
-    el.scrollBy({ left: direction * (rtl ? -1 : 1) * el.clientWidth * 0.8, behavior: "smooth" });
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -157,7 +156,7 @@ export function GalleryStrip() {
           <div aria-hidden="true" className="relative h-px flex-1 bg-border">
             <span
               ref={bar}
-              className="absolute inset-0 origin-left bg-accent transition-transform duration-300 ease-out rtl:origin-right"
+              className="absolute inset-0 origin-left bg-accent transition-transform duration-300 ease-out"
               style={{ transform: "scaleX(0.06)" }}
             />
           </div>
@@ -168,7 +167,7 @@ export function GalleryStrip() {
               aria-label={dict.gallery.previousImage}
               className="flex h-12 w-12 items-center justify-center rounded-full border border-border text-text-primary transition-colors hover:border-accent hover:text-accent"
             >
-              <svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" className="rotate-180 rtl:rotate-0">
+              <svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" className="rotate-180">
                 <path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
@@ -178,7 +177,7 @@ export function GalleryStrip() {
               aria-label={dict.gallery.nextImage}
               className="flex h-12 w-12 items-center justify-center rounded-full border border-border text-text-primary transition-colors hover:border-accent hover:text-accent"
             >
-              <svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" className="rtl:rotate-180">
+              <svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">
                 <path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>

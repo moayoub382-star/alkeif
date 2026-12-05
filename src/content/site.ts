@@ -14,26 +14,19 @@ import type { DayHours, LocalizedText } from "./types";
  * out once the client provides dedicated reservations/private events/press
  * lines.
  *
- * Bilingual fields: `name` is the only place the brand itself is
- * translated ("ALKEIF" / "الكيف") — everywhere prose *mentions* the
- * restaurant, use `site.name[locale]`. The logo *image*'s alt text stays
- * the literal Latin wordmark "ALKEIF" in both locales (it's describing a
- * fixed graphic, not translating a sentence), and `legalName` (a
- * registered-entity name) and the street address are intentionally left
- * untranslated in both locales too, same as any real bilingual
- * hospitality site would keep them.
+ * The site is English-only. Copy fields keep the `{ en: "…" }` shape
+ * (LocalizedText) so components read them uniformly as `field[locale]`;
+ * wherever prose *mentions* the restaurant, use `site.name[locale]`.
  */
 
 export const site = {
-  name: { en: "ALKEIF", ar: "الكيف" } satisfies LocalizedText,
+  name: { en: "ALKEIF" } satisfies LocalizedText,
   legalName: "ALKEIF Restaurant & Lounge LLC",
   tagline: {
     en: "Restaurant & hookah lounge in Las Vegas",
-    ar: "مطعم ولاونج شيشة في لاس فيغاس",
   } satisfies LocalizedText,
   shortDescription: {
     en: "Burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends — with Mazaya hookah and warm Arabian hospitality.",
-    ar: "برغر وباستا إيطالية وسلطات وأطباق للمشاركة وحلويات وقهوة مختصة وخلطات فواكه طازجة — مع شيشة مزايا وضيافة عربية دافئة.",
   } satisfies LocalizedText,
   // No `cuisine` label on purpose: the menu (src/content/menu.ts) spans
   // burgers, Italian, salads and more, so a single cuisine name would be
@@ -88,7 +81,6 @@ export const site = {
     // of it.
     landmark: {
       en: "Look for the ALKEIF signage at the entrance.",
-      ar: "يرجى البحث عن لافتة الكيف عند المدخل.",
     } satisfies LocalizedText,
   },
 
@@ -121,8 +113,8 @@ export const site = {
     {
       day: "Sunday",
       periods: [
-        { open: "10:00", close: "13:00", label: { en: "Brunch", ar: "برانش" } },
-        { open: "17:00", close: "00:00", label: { en: "Dinner", ar: "عشاء" } },
+        { open: "10:00", close: "13:00", label: { en: "Brunch" } },
+        { open: "17:00", close: "00:00", label: { en: "Dinner" } },
       ],
     },
   ] satisfies DayHours[],
@@ -133,7 +125,6 @@ export const site = {
 
   walkInPolicy: {
     en: "Reservations recommended, especially Thursday–Sunday. Walk-ins welcome at the bar as space allows.",
-    ar: "يُنصح بالحجز المسبق، خصوصًا من الخميس إلى الأحد. الحضور المباشر مُرحَّب به عند البار حسب توفر المساحة.",
   } satisfies LocalizedText,
 
   // Official profiles, as supplied by the client. Rendered as brand icons by
