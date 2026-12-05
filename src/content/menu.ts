@@ -219,8 +219,6 @@ export const menuCategories: MenuCategory[] = [
     name: { en: "Hookah by Mazaya" },
     items: [
       { slug: "mazaya-hookah", name: { en: "Mazaya Hookah" }, price: 39.99 },
-      { slug: "alkeif-mix", name: { en: "Alkeif Mix" }, price: 59.99 },
-      { slug: "vip-mix", name: { en: "VIP Mix" }, price: 79.99 },
     ],
     list: {
       title: { en: "Mazaya Flavors" },
