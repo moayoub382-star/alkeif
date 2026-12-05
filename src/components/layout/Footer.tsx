@@ -52,7 +52,7 @@ export function Footer() {
                 className="h-16 w-auto brightness-0 invert md:h-20"
               />
             </Link>
-            <p className="mt-6 max-w-sm font-display text-xl leading-snug text-text-primary md:text-2xl">
+            <p className="mt-6 max-w-sm font-display text-xl leading-snug text-balance text-text-primary md:text-2xl">
               {dict.footer.statement}
             </p>
             <SocialLinks className="mt-7" />

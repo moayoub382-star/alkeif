@@ -3,6 +3,11 @@
 import { type CSSProperties, type ElementType, type Ref } from "react";
 import { useReveal } from "@/lib/useReveal";
 
+// Whitespace that separates animated words — every kind except the
+// non-breaking space (U+00A0), so copy like "Las Vegas" stays one
+// unbreakable unit on a single line.
+const WORD_GAP = /[^\S ]+/;
+
 /**
  * Headline that resolves word by word (rise + blur-to-sharp). Splits on
  * words, never letters; "\n" in `text` forces a line break.
@@ -29,7 +34,7 @@ export function RevealText({
 }) {
   const { ref, inView } = useReveal<HTMLElement>({ rootMargin: "0px 0px -8% 0px" });
   const lines = text.split("\n");
-  const totalWords = text.split(/\s+/).filter(Boolean).length;
+  const totalWords = text.split(WORD_GAP).filter(Boolean).length;
   // Per-word stagger shrinks for long text so a whole paragraph still
   // resolves in roughly 1.4s instead of dragging on word by word.
   const step = Math.max(14, Math.min(65, Math.floor(1400 / Math.max(totalWords, 1))));
@@ -46,7 +51,7 @@ export function RevealText({
     >
       {lines.map((line, li) => (
         <span key={li} className="block">
-          {line.split(/\s+/).filter(Boolean).map((word, wi, arr) => {
+          {line.split(WORD_GAP).filter(Boolean).map((word, wi, arr) => {
             const i = wordIndex++;
             return (
               <span key={wi}>

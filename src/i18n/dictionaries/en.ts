@@ -93,7 +93,7 @@ export const en = {
     hours: "Hours",
     connect: "Connect",
     navLabel: "Footer",
-    statement: "Arabian hospitality, after dark, in Las Vegas.",
+    statement: "Las Vegas’ Premier Hookah Lounge & International Dining Experience.",
     allRightsReserved: "All rights reserved.",
     privacyPolicy: "Privacy Policy",
     termsOfUse: "Terms of Use",
@@ -117,10 +117,20 @@ export const en = {
     },
     experience: {
       eyebrow: "The Experience",
-      statement: "Where Arabian hospitality meets the energy of Las Vegas.",
-      atmosphere: { label: "Atmosphere", line: "A room that lowers its voice." },
-      cuisine: { label: "Cuisine", line: "From burgers and pasta to sharing platters." },
-      hospitality: { label: "Hospitality", line: "A welcome that never hurries." },
+      statement: "Where Premium Hookah, International Cuisine, and Las Vegas Nightlife Come Together.",
+      atmosphere: { label: "Atmosphere", line: "A Luxury Lounge Experience Near the Las Vegas Strip." },
+      cuisine: {
+        label: "Cuisine",
+        line: "Discover International Cuisine, Mediterranean Specialties, Gourmet Burgers, Pasta, and Signature Dishes.",
+      },
+      hookah: {
+        label: "Hookah",
+        line: "Experience Premium Hookah, Exclusive Shisha Flavors, and Exceptional Service.",
+      },
+      hospitality: {
+        label: "Hospitality",
+        line: "Unforgettable Nights, Exceptional Dining, and World-Class Hospitality.",
+      },
       cta: "Our story",
       imageAlt: "The Las Vegas Strip at night, with the Bellagio fountains and the Paris tower",
     },

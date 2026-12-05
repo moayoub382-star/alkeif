@@ -9,12 +9,12 @@ import { TextLink } from "@/components/ui/TextLink";
 import { vegas } from "@/content/media";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
-const pillars = ["atmosphere", "cuisine", "hospitality"] as const;
+const pillars = ["atmosphere", "cuisine", "hookah", "hospitality"] as const;
 
 /**
  * The whole restaurant experience in one screen: a single statement over the
  * Las Vegas night (real footage stills — the city, never presented as the
- * room) and three one-line pillars.
+ * room) and four numbered pillars.
  */
 export function Experience() {
   const t = useDictionary().home.experience;
@@ -22,7 +22,9 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="on-dark relative isolate scroll-mt-16 overflow-hidden bg-background py-20 md:py-36"
+      // Extra bottom padding on mobile so the floating WhatsApp button and the
+      // sticky Reserve bar never sit over the last pillar / link.
+      className="on-dark relative isolate scroll-mt-16 overflow-hidden bg-background pt-20 pb-32 md:py-36"
     >
       <div className="absolute inset-0 -z-10">
         <Media
@@ -43,11 +45,12 @@ export function Experience() {
         <Reveal variant="fade">
           <Eyebrow>{t.eyebrow}</Eyebrow>
         </Reveal>
-        <h2 className="max-w-[20ch] text-statement font-display text-text-primary">
+        <h2 className="max-w-[24ch] font-display text-[clamp(1.75rem,4.6vw,4rem)] leading-[1.1] tracking-[-0.02em] text-balance text-text-primary">
           <RevealText text={t.statement} />
         </h2>
 
-        <ol className="mt-14 grid gap-10 border-t border-border pt-10 md:mt-20 md:grid-cols-3 md:gap-12 md:pt-12">
+        {/* 2×2 on tablet/desktop (the lines are long), stacked on mobile. */}
+        <ol className="mt-14 grid gap-10 border-t border-border pt-10 md:mt-20 md:grid-cols-2 md:gap-x-16 md:gap-y-14 md:pt-12">
           {pillars.map((key, i) => (
             <Reveal as="li" key={key} variant="fade-up" delay={i * 100}>
               <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-accent">
@@ -56,7 +59,7 @@ export function Experience() {
                 </span>
                 {t[key].label}
               </p>
-              <p className="mt-4 max-w-[18ch] font-display text-2xl leading-snug text-text-primary md:text-[1.75rem]">
+              <p className="mt-4 max-w-[30ch] font-display text-[clamp(1.25rem,3.5vw,2rem)] leading-[1.3] text-balance text-text-primary">
                 {t[key].line}
               </p>
             </Reveal>
