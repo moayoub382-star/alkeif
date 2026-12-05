@@ -120,23 +120,11 @@ export function dayHoursLines(day: DayHours, locale: Locale, closedLabel: string
   return day.periods.map((p) => formatPeriodRange(p, locale));
 }
 
-/** The week collapsed into runs of consecutive days that share the same hours
- *  (Mon–Thu, Fri–Sat, Sun) — a three-row summary for places where the full
- *  seven-row table is too much. Derived from `site.hours`, so it can never
- *  drift from the table on the Contact page. */
-export function groupedWeekHours(
-  locale: Locale,
-  closedLabel: string
-): { first: DayHours["day"]; last: DayHours["day"]; lines: string[] }[] {
-  const groups: { key: string; first: DayHours["day"]; last: DayHours["day"]; lines: string[] }[] = [];
-  for (const day of site.hours) {
-    const lines = dayHoursLines(day, locale, closedLabel);
-    const key = lines.join("|");
-    const previous = groups[groups.length - 1];
-    if (previous && previous.key === key) previous.last = day.day;
-    else groups.push({ key, first: day.day, last: day.day, lines });
-  }
-  return groups.map(({ first, last, lines }) => ({ first, last, lines }));
+/** One row per day of the week (never abbreviated or grouped), in
+ *  `site.hours` order — used by every hours list on the site (footer, home
+ *  Contact section, Location page) so they always match. */
+export function weekHours(locale: Locale, closedLabel: string): { day: DayHours["day"]; lines: string[] }[] {
+  return site.hours.map((day) => ({ day: day.day, lines: dayHoursLines(day, locale, closedLabel) }));
 }
 
 export function todayHoursLines(locale: Locale, closedLabel: string): string[] {

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { groupedWeekHours, isOpenNow, todayHoursLines, vegasDayName } from "@/lib/hours";
+import { isOpenNow, todayHoursLines, vegasDayName, weekHours } from "@/lib/hours";
 import { restaurantJsonLd } from "@/lib/schema";
 
 /**
@@ -105,10 +105,15 @@ describe("isOpenNow — closing after midnight (America/Los_Angeles)", () => {
 });
 
 describe("displayed hours", () => {
-  it("groups the week into exactly two rows", () => {
-    expect(groupedWeekHours("en", "Closed")).toEqual([
-      { first: "Sunday", last: "Friday", lines: ["6:00 PM – 1:00 AM"] },
-      { first: "Saturday", last: "Saturday", lines: ["6:00 PM – 2:00 AM"] },
+  it("lists every day separately, Sunday through Saturday", () => {
+    expect(weekHours("en", "Closed")).toEqual([
+      { day: "Sunday", lines: ["6:00 PM – 1:00 AM"] },
+      { day: "Monday", lines: ["6:00 PM – 1:00 AM"] },
+      { day: "Tuesday", lines: ["6:00 PM – 1:00 AM"] },
+      { day: "Wednesday", lines: ["6:00 PM – 1:00 AM"] },
+      { day: "Thursday", lines: ["6:00 PM – 1:00 AM"] },
+      { day: "Friday", lines: ["6:00 PM – 1:00 AM"] },
+      { day: "Saturday", lines: ["6:00 PM – 2:00 AM"] },
     ]);
   });
 
