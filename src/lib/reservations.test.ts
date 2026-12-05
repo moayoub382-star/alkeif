@@ -42,34 +42,37 @@ describe("date parsing", () => {
 });
 
 describe("slot generation", () => {
-  it("Monday runs 5:00 PM to a last seating of 12:30 AM (closes 1 AM)", () => {
+  it("Monday runs 6:00 PM to a last seating of 12:30 AM (closes 1 AM)", () => {
     const values = getAvailableSlotsForDate("2026-12-07").map((s) => s.value);
-    expect(values[0]).toBe("17:00");
+    expect(values[0]).toBe("18:00");
     expect(values.at(-1)).toBe("00:30");
-    expect(values).toHaveLength(16); // 17:00 … 00:30, every 30 min
+    expect(values).toHaveLength(14); // 18:00 … 00:30, every 30 min
   });
 
-  it("Friday runs 3:00 PM to a last seating of 1:30 AM (closes 2 AM)", () => {
+  it("Friday also closes at 1 AM (last seating 12:30 AM)", () => {
     const values = getAvailableSlotsForDate("2026-12-11").map((s) => s.value);
-    expect(values[0]).toBe("15:00");
+    expect(values[0]).toBe("18:00");
+    expect(values.at(-1)).toBe("00:30");
+  });
+
+  it("Saturday runs 6:00 PM to a last seating of 1:30 AM (closes 2 AM)", () => {
+    const values = getAvailableSlotsForDate("2026-12-12").map((s) => s.value);
+    expect(values[0]).toBe("18:00");
     expect(values.at(-1)).toBe("01:30");
   });
 
-  it("Sunday offers both brunch and dinner, labeled by period", () => {
+  it("Sunday is a single evening service, unlabeled", () => {
     const slots = getAvailableSlotsForDate("2026-12-13");
-    const brunch = slots.filter((s) => s.period === "Brunch").map((s) => s.value);
-    const dinner = slots.filter((s) => s.period === "Dinner").map((s) => s.value);
-    expect(brunch).toEqual(["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"]);
-    expect(dinner[0]).toBe("17:00");
-    expect(dinner.at(-1)).toBe("23:30");
-    // Nothing in the gap between the two services.
-    expect(slots.some((s) => s.value === "14:00")).toBe(false);
+    expect(slots[0].value).toBe("18:00");
+    expect(slots.at(-1)?.value).toBe("00:30");
+    expect(slots.every((s) => s.period === undefined)).toBe(true);
   });
 
   it("validates a time against that date's real slots", () => {
     expect(isValidSlotForDate("2026-12-07", "00:30")).toBe(true); // Monday, post-midnight
-    expect(isValidSlotForDate("2026-12-07", "16:00")).toBe(false); // before opening
-    expect(isValidSlotForDate("2026-12-13", "14:00")).toBe(false); // Sunday gap
+    expect(isValidSlotForDate("2026-12-07", "17:30")).toBe(false); // before opening
+    expect(isValidSlotForDate("2026-12-11", "01:30")).toBe(false); // Friday closes at 1 AM
+    expect(isValidSlotForDate("2026-12-12", "01:30")).toBe(true); // Saturday runs to 2 AM
   });
 });
 
@@ -87,8 +90,9 @@ describe("lead time and booking window", () => {
   });
 
   it(`requires ${site.reservations.leadTimeMinutesMinimum} minutes' notice`, () => {
-    // 15:00 now, 90-minute minimum: 17:00 is 120 min away, fine.
-    expect(meetsLeadTime("2026-12-07", "17:00")).toBe(true);
+    // 15:00 now, 90-minute minimum: 18:00 is 180 min away, fine; 16:00 isn't.
+    expect(meetsLeadTime("2026-12-07", "18:00")).toBe(true);
+    expect(meetsLeadTime("2026-12-07", "16:00")).toBe(false);
     // Yesterday is in the past.
     expect(meetsLeadTime("2026-12-06", "18:00")).toBe(false);
   });

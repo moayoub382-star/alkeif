@@ -3,12 +3,12 @@
 import { groupedWeekHours } from "@/lib/hours";
 import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
 
-/** The week's opening hours as a few rows (Mon–Thu, Fri–Sat, Sun). The full
- *  seven-day table lives on the Contact page. */
+/** The week's opening hours, consecutive days with identical hours grouped
+ *  ("Sunday – Friday", "Saturday"), with full day names. */
 export function HoursSummary({ className = "" }: { className?: string }) {
   const dict = useDictionary();
   const locale = useLocale();
-  const days = dict.common.daysShort;
+  const days = dict.common.days;
   const groups = groupedWeekHours(locale, dict.locationHours.closed);
 
   return (

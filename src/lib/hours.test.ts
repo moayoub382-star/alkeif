@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isOpenNow, todayHoursLines, vegasDayName } from "@/lib/hours";
+import { groupedWeekHours, isOpenNow, todayHoursLines, vegasDayName } from "@/lib/hours";
+import { restaurantJsonLd } from "@/lib/schema";
 
 /**
  * All instants below are real UTC instants; comments give the Las Vegas
@@ -8,8 +9,8 @@ import { isOpenNow, todayHoursLines, vegasDayName } from "@/lib/hours";
  * answers must not depend on where the code runs.
  *
  * Hours under test (src/content/site.ts):
- *   Mon–Thu 17:00–01:00 · Fri–Sat 15:00–02:00 ·
- *   Sun Brunch 10:00–13:00 + Dinner 17:00–00:00
+ *   Sunday – Friday  6:00 PM – 1:00 AM
+ *   Saturday         6:00 PM – 2:00 AM
  */
 function atUtc(iso: string) {
   vi.setSystemTime(new Date(iso));
@@ -28,9 +29,9 @@ describe("vegasDayName", () => {
     expect(vegasDayName()).toBe("Tuesday");
   });
 
-  it("1:30 AM Saturday in Vegas is Saturday", () => {
-    atUtc("2026-12-05T09:30:00Z"); // Sat 01:30 PST
-    expect(vegasDayName()).toBe("Saturday");
+  it("1:30 AM Sunday in Vegas is Sunday", () => {
+    atUtc("2026-12-06T09:30:00Z"); // Sun 01:30 PST
+    expect(vegasDayName()).toBe("Sunday");
   });
 
   it("6:00 PM Monday in Vegas is Monday", () => {
@@ -44,7 +45,29 @@ describe("vegasDayName", () => {
   });
 });
 
-describe("isOpenNow", () => {
+describe("isOpenNow — evenings", () => {
+  it("is closed at 5:30 PM (opens at 6)", () => {
+    atUtc("2026-12-03T01:30:00Z"); // Wed 17:30 PST
+    expect(isOpenNow()).toBe(false);
+  });
+
+  it("is open at 6:00 PM sharp", () => {
+    atUtc("2026-12-03T02:00:00Z"); // Wed 18:00 PST
+    expect(isOpenNow()).toBe(true);
+  });
+
+  it("is open at 7:00 PM on a weekday", () => {
+    atUtc("2026-12-03T03:00:00Z"); // Wed 19:00 PST
+    expect(isOpenNow()).toBe(true);
+  });
+
+  it("is open at 6:30 PM on Saturday", () => {
+    atUtc("2026-12-06T02:30:00Z"); // Sat 18:30 PST
+    expect(isOpenNow()).toBe(true);
+  });
+});
+
+describe("isOpenNow — closing after midnight (America/Los_Angeles)", () => {
   it("is open at 12:30 AM Tuesday (Monday's service runs to 1 AM)", () => {
     atUtc("2026-12-01T08:30:00Z"); // Tue 00:30 PST
     expect(isOpenNow()).toBe(true);
@@ -55,57 +78,67 @@ describe("isOpenNow", () => {
     expect(isOpenNow()).toBe(false);
   });
 
-  it("is open at 1:30 AM Saturday (Friday's service runs to 2 AM)", () => {
-    atUtc("2026-12-05T09:30:00Z"); // Sat 01:30 PST
+  it("is open at 12:30 AM Monday (Sunday's service runs to 1 AM)", () => {
+    atUtc("2026-12-07T08:30:00Z"); // Mon 00:30 PST
     expect(isOpenNow()).toBe(true);
   });
 
-  it("is closed at 2:30 AM Saturday", () => {
-    atUtc("2026-12-05T10:30:00Z"); // Sat 02:30 PST
+  it("is closed at 1:30 AM Saturday (Friday closes at 1 AM)", () => {
+    atUtc("2026-12-05T09:30:00Z"); // Sat 01:30 PST
     expect(isOpenNow()).toBe(false);
   });
 
-  it("is open at 7:00 PM on a weekday", () => {
-    atUtc("2026-12-03T03:00:00Z"); // Wed 19:00 PST
+  it("is open at 1:30 AM Sunday (Saturday's service runs to 2 AM)", () => {
+    atUtc("2026-12-06T09:30:00Z"); // Sun 01:30 PST
     expect(isOpenNow()).toBe(true);
   });
 
-  it("is closed at 4:00 PM on a weekday (opens at 5)", () => {
-    atUtc("2026-12-03T00:00:00Z"); // Wed 16:00 PST
+  it("is closed at 2:30 AM Sunday", () => {
+    atUtc("2026-12-06T10:30:00Z"); // Sun 02:30 PST
+    expect(isOpenNow()).toBe(false);
+  });
+
+  it("is closed mid-afternoon Sunday", () => {
+    atUtc("2026-12-06T23:00:00Z"); // Sun 15:00 PST
     expect(isOpenNow()).toBe(false);
   });
 });
 
-describe("Sunday's two service periods", () => {
-  it("is open during brunch (11:00 AM)", () => {
-    atUtc("2026-12-06T19:00:00Z"); // Sun 11:00 PST
-    expect(isOpenNow()).toBe(true);
+describe("displayed hours", () => {
+  it("groups the week into exactly two rows", () => {
+    expect(groupedWeekHours("en", "Closed")).toEqual([
+      { first: "Sunday", last: "Friday", lines: ["6:00 PM – 1:00 AM"] },
+      { first: "Saturday", last: "Saturday", lines: ["6:00 PM – 2:00 AM"] },
+    ]);
   });
 
-  it("is closed between brunch and dinner (3:00 PM)", () => {
-    atUtc("2026-12-06T23:00:00Z"); // Sun 15:00 PST
-    expect(isOpenNow()).toBe(false);
+  it("shows Saturday's hours on Saturday", () => {
+    atUtc("2026-12-06T02:30:00Z"); // Sat 18:30 PST
+    expect(todayHoursLines("en", "Closed")).toEqual(["6:00 PM – 2:00 AM"]);
   });
 
-  it("is open during dinner (6:00 PM)", () => {
-    atUtc("2026-12-07T02:00:00Z"); // Sun 18:00 PST
-    expect(isOpenNow()).toBe(true);
+  it("shows Sunday's hours at 1:30 AM Sunday (not Saturday's)", () => {
+    atUtc("2026-12-06T09:30:00Z"); // Sun 01:30 PST
+    expect(vegasDayName()).toBe("Sunday");
+    expect(todayHoursLines("en", "Closed")).toEqual(["6:00 PM – 1:00 AM"]);
   });
+});
 
-  it("is closed just after Sunday dinner ends at midnight (12:30 AM Monday)", () => {
-    atUtc("2026-12-07T08:30:00Z"); // Mon 00:30 PST
-    expect(isOpenNow()).toBe(false);
-  });
-
-  it("lists both periods on Sunday", () => {
-    atUtc("2026-12-06T19:00:00Z"); // Sun 11:00 PST
-    expect(todayHoursLines("en", "Closed")).toEqual(["Brunch: 10:00 AM – 1:00 PM", "Dinner: 5:00 PM – 12:00 AM"]);
-  });
-
-  it("lists Saturday's hours (not Friday's) at 1:30 AM Saturday", () => {
-    atUtc("2026-12-05T09:30:00Z"); // Sat 01:30 PST
-    // Fri and Sat share hours, so assert via the day name too.
-    expect(vegasDayName()).toBe("Saturday");
-    expect(todayHoursLines("en", "Closed")).toEqual(["3:00 PM – 2:00 AM"]);
+describe("structured data", () => {
+  it("lists Sunday–Friday 18:00–01:00 and Saturday 18:00–02:00", () => {
+    const spec = restaurantJsonLd("en").openingHoursSpecification.map((s) => [
+      s.dayOfWeek.replace("https://schema.org/", ""),
+      s.opens,
+      s.closes,
+    ]);
+    expect(spec).toEqual([
+      ["Sunday", "18:00", "01:00"],
+      ["Monday", "18:00", "01:00"],
+      ["Tuesday", "18:00", "01:00"],
+      ["Wednesday", "18:00", "01:00"],
+      ["Thursday", "18:00", "01:00"],
+      ["Friday", "18:00", "01:00"],
+      ["Saturday", "18:00", "02:00"],
+    ]);
   });
 });

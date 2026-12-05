@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/Link";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { dayHoursLines } from "@/lib/hours";
+import { groupedWeekHours } from "@/lib/hours";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -120,13 +120,16 @@ export default async function LocationContactPage({ params }: { params: Promise<
               <table className="mt-5 w-full text-sm">
                 <caption className="sr-only">{t.hoursTitle}</caption>
                 <tbody>
-                  {site.hours.map((h) => (
-                    <tr key={h.day} className="border-b border-border last:border-0">
+                  {/* Same grouped rows as everywhere else ("Sunday – Friday", "Saturday"). */}
+                  {groupedWeekHours(locale, dict.locationHours.closed).map((g) => (
+                    <tr key={g.first} className="border-b border-border last:border-0">
                       <th scope="row" className="py-3 pe-4 text-start font-normal text-text-secondary">
-                        {dict.common.days[h.day]}
+                        {g.first === g.last
+                          ? dict.common.days[g.first]
+                          : `${dict.common.days[g.first]} – ${dict.common.days[g.last]}`}
                       </th>
                       <td className="py-3 text-end text-text-primary">
-                        {dayHoursLines(h, locale, dict.locationHours.closed).map((line) => (
+                        {g.lines.map((line) => (
                           <span key={line} className="block">
                             {line}
                           </span>

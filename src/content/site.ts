@@ -103,20 +103,18 @@ export const site = {
   // every consumer of this data (isOpenNow, reservation slot generation,
   // JSON-LD) is written to handle that correctly, so don't "fix" a close
   // time that looks smaller than its open time.
+  //
+  // Listed Sunday-first on purpose: consecutive days with identical hours are
+  // grouped for display (lib/hours.ts groupedWeekHours), so this order reads
+  // as exactly two rows everywhere — "Sunday – Friday" and "Saturday".
   hours: [
-    { day: "Monday", periods: [{ open: "17:00", close: "01:00" }] },
-    { day: "Tuesday", periods: [{ open: "17:00", close: "01:00" }] },
-    { day: "Wednesday", periods: [{ open: "17:00", close: "01:00" }] },
-    { day: "Thursday", periods: [{ open: "17:00", close: "01:00" }] },
-    { day: "Friday", periods: [{ open: "15:00", close: "02:00" }] },
-    { day: "Saturday", periods: [{ open: "15:00", close: "02:00" }] },
-    {
-      day: "Sunday",
-      periods: [
-        { open: "10:00", close: "13:00", label: { en: "Brunch" } },
-        { open: "17:00", close: "00:00", label: { en: "Dinner" } },
-      ],
-    },
+    { day: "Sunday", periods: [{ open: "18:00", close: "01:00" }] },
+    { day: "Monday", periods: [{ open: "18:00", close: "01:00" }] },
+    { day: "Tuesday", periods: [{ open: "18:00", close: "01:00" }] },
+    { day: "Wednesday", periods: [{ open: "18:00", close: "01:00" }] },
+    { day: "Thursday", periods: [{ open: "18:00", close: "01:00" }] },
+    { day: "Friday", periods: [{ open: "18:00", close: "01:00" }] },
+    { day: "Saturday", periods: [{ open: "18:00", close: "02:00" }] },
   ] satisfies DayHours[],
 
   holidayOverrides: [
