@@ -39,7 +39,7 @@
 | B11 | **عناوين المعرض** | [src/content/gallery.ts](src/content/gallery.ts) (الأسطر 11–121) | "The Chef's Table"، "Chef's Table Dinner"، "The Open Kitchen"، "Skyline Terrace"، "Private Room"، "The Lounge Bar"… | صور حقيقية للمطعم، ومع كل صورة شو بتوريجي. (هالأماكن موجودة فعلاً؟ طاولة شيف؟ مطبخ مفتوح؟ تراس؟) |
 | B12 | **صور لاس فيغاس والفيديو** | [src/content/media.ts:29-34](src/content/media.ts#L29-L34) و [public/videos/](public/videos/) | صور للـ Strip (نوافير بيلاجيو، برج باريس) | 1) عندك ترخيص لهالصور والفيديو؟ 2) بما إن المطعم مش على الـ Strip، بتحب نستبدلها بصور حقيقية للمطعم؟ |
 | B13 | **رسالة "خلال 24 ساعة"** | [src/i18n/dictionaries/en.ts:206](src/i18n/dictionaries/en.ts#L206) | "our team will follow up within 24 hours" | هل فريقكم بيقدر يرد خلال 24 ساعة؟ |
-| B14 | **ترجمة المنيو للعربي** | [src/content/menu.ts:8-10](src/content/menu.ts#L8-L10) | الترجمة العربية مأخوذة من الإنجليزي | تحتاج مراجعة من شخص عربي من الفريق |
+| B14 | ✅ **ما عاد مطلوب:** الموقع صار إنجليزي بس، والنسخة العربية انشالت | [src/content/menu.ts:8-10](src/content/menu.ts#L8-L10) | الترجمة العربية مأخوذة من الإنجليزي | تحتاج مراجعة من شخص عربي من الفريق |
 
 ---
 

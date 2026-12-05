@@ -5,10 +5,7 @@ import type { MenuCategory } from "./types";
 // preview, the sticky category tabs and the schema.org Menu markup all read
 // from here — edit dishes and prices in this file only.
 //
-// English wording and prices are exactly as supplied. The Arabic text is a
-// translation of that wording (names with no Arabic equivalent are
-// transliterated) and should be reviewed by a native speaker before launch.
-// Prices are US dollars, excluding tax; formatting lives in src/lib/price.ts.
+// Wording and prices are exactly as supplied. Prices are US dollars, excluding tax; formatting lives in src/lib/price.ts.
 export const menuCategories: MenuCategory[] = [
   // ── Food ──────────────────────────────────────────────────────────────
   {
