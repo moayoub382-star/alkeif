@@ -1,8 +1,8 @@
 /**
- * The site is English-only. The `/[locale]` route segment and the `/en`
- * URL prefix are kept (URLs, canonical tags and the sitemap stay stable),
- * but "en" is the only locale. Old `/ar/...` URLs are 301-redirected to
- * their `/en/...` equivalents by src/proxy.ts.
+ * The site is English-only. Pages live under the internal `[locale]` route
+ * segment (locale "en"), but public URLs carry no prefix: src/proxy.ts
+ * rewrites `/menu` to `/en/menu`, permanently redirects old `/en/…` and
+ * `/ar/…` URLs to the clean path.
  */
 export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];

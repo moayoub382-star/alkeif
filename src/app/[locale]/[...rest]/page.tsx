@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 /**
- * Catch-all for any /en/… or /ar/… path that doesn't match a real page.
+ * Catch-all for any path that doesn't match a real page.
  *
  * Without it, unknown URLs fall through to Next's bare default 404 (no
  * header/footer, English only). Calling notFound() here renders the

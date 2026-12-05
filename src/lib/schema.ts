@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/url";
 import { site } from "@/content/site";
 import { menuCategories } from "@/content/menu";
 import type { FaqItem } from "@/content/types";
@@ -24,12 +25,12 @@ export function restaurantJsonLd(locale: Locale) {
     "@type": "Restaurant",
     name: site.name[locale],
     // Served by src/app/[locale]/opengraph-image.tsx (see src/lib/ogImage.tsx)
-    // — a real, always-present branded asset, not a static file that has to
-    // be remembered to keep in sync.
+    // — a real, always-present branded asset. Metadata image routes keep
+    // their internal /en/ path (src/proxy.ts serves it as-is).
     image: `${site.url}/${locale}/opengraph-image`,
     logo: `${site.url}/brand/logo.png`,
     "@id": site.url,
-    url: `${site.url}/${locale}`,
+    url: pageUrl("/"),
     telephone: site.contact.phoneHref,
     priceRange: site.priceRange,
     acceptsReservations: true,
@@ -50,7 +51,7 @@ export function restaurantJsonLd(locale: Locale) {
       longitude: site.address.lng,
     },
     hasMap: site.address.mapsUrl,
-    menu: `${site.url}/${locale}/menu`,
+    menu: pageUrl("/menu"),
     // One spec entry per service period (a day with two — like Sunday's
     // brunch and dinner — gets two entries). `closes` earlier than `opens`
     // (e.g. 17:00 -> 01:00) is valid schema.org and is understood as
@@ -109,9 +110,10 @@ export function faqJsonLd(items: FaqItem[], locale: Locale) {
  * `name` is a plain string, already resolved to the page's active locale by
  * the caller (via `dict.*`) — unlike menuJsonLd/faqJsonLd, these labels
  * aren't sourced from LocalizedText content data, so there's nothing to
- * re-resolve here. `locale` is only needed to build each item's URL.
+ * re-resolve here. `locale` is kept for a stable call signature.
  */
 export function breadcrumbJsonLd(items: { name: string; href: string }[], locale: Locale) {
+  void locale;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -119,7 +121,7 @@ export function breadcrumbJsonLd(items: { name: string; href: string }[], locale
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${site.url}/${locale}${item.href}`,
+      item: pageUrl(item.href),
     })),
   };
 }

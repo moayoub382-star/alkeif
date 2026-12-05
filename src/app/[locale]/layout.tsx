@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/url";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -43,10 +44,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     },
     description: dict.meta.siteDescription(name),
     alternates: {
-      canonical: `${site.url}/${locale}`,
+      canonical: pageUrl("/"),
     },
     openGraph: {
-      url: `${site.url}/${locale}`,
+      url: pageUrl("/"),
       siteName: name,
       type: "website",
       locale: "en_US",

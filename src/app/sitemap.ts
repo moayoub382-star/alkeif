@@ -1,6 +1,5 @@
+import { pageUrl } from "@/lib/url";
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
-import { locales } from "@/i18n/config";
 
 const routes = [
   "",
@@ -22,14 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const path of routes) {
-    for (const locale of locales) {
-      entries.push({
-        url: `${site.url}/${locale}${path}`,
-        lastModified: now,
-        changeFrequency: path === "" || path === "/menu" ? "weekly" : "monthly",
-        priority: path === "" ? 1 : path === "/reservations" || path === "/menu" ? 0.9 : 0.6,
-      });
-    }
+    entries.push({
+      url: pageUrl(path),
+      lastModified: now,
+      changeFrequency: path === "" || path === "/menu" ? "weekly" : "monthly",
+      priority: path === "" ? 1 : path === "/reservations" || path === "/menu" ? 0.9 : 0.6,
+    });
   }
 
   return entries;

@@ -1,6 +1,8 @@
+import { pageUrl } from "@/lib/url";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import type { Locale } from "@/i18n/config";
+import { ogImageAlt, ogImageSize } from "@/lib/ogImage";
 
 export function pageMetadata({
   title,
@@ -10,12 +12,17 @@ export function pageMetadata({
 }: {
   title: string;
   description: string;
-  /** Locale-agnostic path, e.g. "/menu" — the locale prefix is added here. */
+  /** Site path, e.g. "/menu" (public URLs have no language prefix). */
   path: string;
   locale: Locale;
 }): Metadata {
-  const url = `${site.url}/${locale}${path}`;
+  const url = pageUrl(path);
   const name = site.name[locale];
+  // A page that defines its own `openGraph`/`twitter` replaces the layout's
+  // wholesale, which drops the file-based share image — so set it explicitly.
+  // The image route lives at its internal path (src/proxy.ts serves it as-is).
+  const image = { url: `${site.url}/${locale}/opengraph-image`, ...ogImageSize, alt: ogImageAlt };
+  const twitterImage = `${site.url}/${locale}/twitter-image`;
   return {
     title,
     description,
@@ -29,11 +36,13 @@ export function pageMetadata({
       siteName: name,
       type: "website",
       locale: "en_US",
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} — ${name}`,
       description,
+      images: [twitterImage],
     },
   };
 }
