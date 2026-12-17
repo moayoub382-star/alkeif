@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { TextLink } from "@/components/ui/TextLink";
 import { OpenStatus } from "@/components/shared/OpenStatus";
-import { vegas } from "@/content/media";
+import { interior } from "@/content/media";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
 /**
@@ -29,8 +29,8 @@ export function ReserveCta() {
       <div className="absolute inset-0 -z-10">
         <Media
           fill
-          src={vegas.fountainNight.src}
-          objectPosition={vegas.fountainNight.position}
+          src={interior.barTable.src}
+          objectPosition={interior.barTable.position}
           alt={t.imageAlt}
           sizes="100vw"
         />

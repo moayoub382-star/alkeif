@@ -6,15 +6,14 @@ import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { TextLink } from "@/components/ui/TextLink";
-import { vegas } from "@/content/media";
+import { interior } from "@/content/media";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
 const pillars = ["atmosphere", "cuisine", "hookah", "hospitality"] as const;
 
 /**
- * The whole restaurant experience in one screen: a single statement over the
- * Las Vegas night (real footage stills — the city, never presented as the
- * room) and four numbered pillars.
+ * The whole restaurant experience in one screen: a single statement over a
+ * real photo of the ALKEIF lounge, and four numbered pillars.
  */
 export function Experience() {
   const t = useDictionary().home.experience;
@@ -29,8 +28,8 @@ export function Experience() {
       <div className="absolute inset-0 -z-10">
         <Media
           fill
-          src={vegas.nightWide.src}
-          objectPosition={vegas.nightWide.position}
+          src={interior.lounge.src}
+          objectPosition={interior.lounge.position}
           alt={t.imageAlt}
           sizes="100vw"
         />

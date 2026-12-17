@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PrivateDiningInquiryForm } from "@/components/forms/PrivateDiningInquiryForm";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { vegas } from "@/content/media";
+import { interior } from "@/content/media";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -44,7 +44,7 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
 
       <PageHero
         tone="night"
-        image={{ src: vegas.stripNight.src, position: vegas.stripNight.position, alt: "" }}
+        image={{ src: interior.diningRoom3.src, position: interior.diningRoom3.position, alt: "" }}
         eyebrow={t.eyebrow}
         title={home.title}
         description={home.body}

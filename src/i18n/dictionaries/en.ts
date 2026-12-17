@@ -132,7 +132,7 @@ export const en = {
         line: "Unforgettable Nights, Exceptional Dining, and World-Class Hospitality.",
       },
       cta: "Our story",
-      imageAlt: "The Las Vegas Strip at night, with the Bellagio fountains and the Paris tower",
+      imageAlt: "The ALKEIF lounge with cream armchairs, marble and gold accents",
     },
     gallery: {
       eyebrow: "The Gallery",
@@ -152,7 +152,7 @@ export const en = {
       body: "Reservations open 60 days out. Same-day availability is often open at the bar.",
       cta: "Reserve a Table",
       groups: "Planning a group event? Private dining",
-      imageAlt: "The Bellagio fountains and the Strip at night",
+      imageAlt: "A marble table by the ALKEIF bar, set with a gold lamp and the menu",
     },
     contact: {
       eyebrow: "Visit & Contact",

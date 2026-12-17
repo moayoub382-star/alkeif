@@ -1,16 +1,15 @@
 import type { GalleryImage } from "./types";
 
-// PLACEHOLDER — pending real photography/videography (PRD Section 40, OQ-06).
-// Each entry renders as an art-directed gradient placeholder tile (see
-// Media component) rather than stock photography, per Section 1.2
-// ("not a WordPress theme with stock photography").
+// Gallery entries. Interior entries g1, g3, g4, g7 and g11 show real photos of
+// ALKEIF (see content/media.ts); the rest are still placeholders and render
+// an on-brand design tile until their photos are supplied.
 export const galleryImages: GalleryImage[] = [
   {
     id: "g1",
     category: "Interior",
     caption: { en: "Main Dining Room" },
     alt: {
-      en: "The main dining room with low ambient lighting and warm brass-toned accents.",
+      en: "The ALKEIF dining room with the illuminated ALKEIF sign, patterned chairs, round marble tables and gold table lamps.",
     },
     tone: "warm",
   },
@@ -26,18 +25,18 @@ export const galleryImages: GalleryImage[] = [
   {
     id: "g3",
     category: "Bar",
-    caption: { en: "The Lounge Bar" },
+    caption: { en: "The Bar" },
     alt: {
-      en: "The lounge bar at ALKEIF with backlit spirits shelving.",
+      en: "The ALKEIF bar with backlit shelves, crystal pendant lights and a marble table in the foreground.",
     },
     tone: "cool",
   },
   {
     id: "g4",
     category: "Interior",
-    caption: { en: "The Chef's Table" },
+    caption: { en: "Lounge Seating" },
     alt: {
-      en: "The chef's table overlooking the open kitchen.",
+      en: "A lounge corner with cream armchairs around a marble table, gold accents and a backlit marble wall.",
     },
     tone: "deep",
   },
@@ -61,10 +60,10 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     id: "g7",
-    category: "Interior",
-    caption: { en: "Private Room" },
+    category: "Bar",
+    caption: { en: "Bar-Side Table" },
     alt: {
-      en: "The private dining room set for a group of twelve.",
+      en: "A marble table by the bar with a gold lamp and the ALKEIF menu card.",
     },
     tone: "warm",
   },
@@ -98,9 +97,9 @@ export const galleryImages: GalleryImage[] = [
   {
     id: "g11",
     category: "Interior",
-    caption: { en: "The Open Kitchen" },
+    caption: { en: "The Dining Room" },
     alt: {
-      en: "The open kitchen at the center of the dining room.",
+      en: "The ALKEIF dining room with booths along a black-marble wall, patterned chairs and warm lighting.",
     },
     tone: "warm",
   },
