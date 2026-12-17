@@ -24,10 +24,12 @@ export function restaurantJsonLd(locale: Locale) {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: site.name[locale],
-    // Served by src/app/[locale]/opengraph-image.tsx (see src/lib/ogImage.tsx)
-    // — a real, always-present branded asset. Metadata image routes keep
-    // their internal /en/ path (src/proxy.ts serves it as-is).
-    image: `${site.url}/${locale}/opengraph-image`,
+    image: [pageUrl("/media/alkeif-dining-room.jpg"), pageUrl("/media/alkeif-lounge.jpg")],
+    description: site.shortDescription[locale],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: pageUrl("/reservations"),
+    },
     logo: `${site.url}/brand/logo.png`,
     "@id": site.url,
     url: pageUrl("/"),
@@ -52,7 +54,7 @@ export function restaurantJsonLd(locale: Locale) {
       longitude: site.address.lng,
     },
     hasMap: site.address.mapsUrl,
-    menu: pageUrl("/menu"),
+    hasMenu: pageUrl("/menu"),
     // One spec entry per service period (a day with two — like Sunday's
     // brunch and dinner — gets two entries). `closes` earlier than `opens`
     // (e.g. 17:00 -> 01:00) is valid schema.org and is understood as

@@ -44,7 +44,7 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
 
       <PageHero
         tone="night"
-        image={{ src: interior.diningRoom3.src, position: interior.diningRoom3.position, alt: "" }}
+        image={{ src: interior.diningRoom3.src, position: interior.diningRoom3.position, alt: "Seating in the Al Keif dining room in Las Vegas" }}
         eyebrow={t.eyebrow}
         title={home.title}
         description={home.body}
@@ -74,10 +74,18 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
         </div>
       </PageHero>
 
-      {/* TODO(content): the "Spaces" section (named rooms, capacities,
-          features, wine pairing) was removed because it was placeholder
-          content. Rebuild it from the client's real spaces — see
-          CONTENT_TODO.md. */}
+      <Container className="grid gap-10 py-16 md:grid-cols-2 md:gap-20 md:py-24">
+        <section id="birthdays" className="scroll-mt-28">
+          <h2 className="font-display text-3xl">Birthday dinners</h2>
+          <p className="my-5 leading-relaxed text-text-secondary">For a birthday dinner, request a table and mention the occasion. For a larger celebration, choose Birthday on the inquiry form and include your guest count.</p>
+          <ButtonLink href="/reservations" variant="secondary">Request a table</ButtonLink>
+        </section>
+        <section id="venue" className="scroll-mt-28">
+          <h2 className="font-display text-3xl">Venue rental inquiries</h2>
+          <p className="my-5 leading-relaxed text-text-secondary">Tell us about your gathering, preferred time and seating needs. Ask our team about space, availability and pricing for your date.</p>
+          <ButtonLink href="#inquire" arrow>Ask about the space</ButtonLink>
+        </section>
+      </Container>
 
       <section id="inquire" className="scroll-mt-24 bg-surface py-20 md:py-32">
         <Container className="mx-auto max-w-2xl">

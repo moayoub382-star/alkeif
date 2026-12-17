@@ -52,7 +52,10 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
             <div className="lg:col-span-6">
               <h2 className="text-headline font-display text-text-primary">{t.emptyTitle}</h2>
               <p className="mt-6 max-w-md text-base leading-[1.8] text-text-secondary md:text-lg">{t.emptyDescription}</p>
-              <ButtonLink href="/private-dining" variant="secondary" arrow className="mt-9">
+              <ButtonLink href={`tel:${site.contact.phoneHref}`} className="mt-7">
+                Call {site.contact.phoneDisplay}
+              </ButtonLink>
+              <ButtonLink href="/private-dining" variant="tertiary" arrow className="mt-4 block w-fit">
                 {t.cta}
               </ButtonLink>
             </div>
@@ -61,7 +64,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
                 fill
                 src={interior.diningRoom2.src}
                 objectPosition={interior.diningRoom2.position}
-                alt=""
+                alt="Patterned chairs and booths beside the dark marble wall in Al Keif’s dining room"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
             </Reveal>

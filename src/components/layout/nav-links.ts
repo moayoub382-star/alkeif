@@ -9,6 +9,7 @@ export const navLinks = [
   { href: "/", key: "home" },
   { href: "/our-story", key: "about" },
   { href: "/menu", key: "menu" },
+  { href: "/events", key: "events" },
   { href: "/gallery", key: "gallery" },
   { href: "/private-dining", key: "privateDining" },
   { href: "/location-contact", key: "contact" },
@@ -17,6 +18,5 @@ export const navLinks = [
 /** Secondary destinations — footer only, so the main navigation stays short. */
 export const moreLinks = [
   { href: "/reservations", key: "reservations" },
-  { href: "/events", key: "events" },
   { href: "/faq", key: "faq" },
 ] as const;

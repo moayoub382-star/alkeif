@@ -27,17 +27,14 @@ export const site = {
   shortName: "Alkeif",
   legalName: "Alkeif Restaurant & Lounge LLC",
   tagline: {
-    en: "Middle Eastern restaurant & lounge in Las Vegas",
+    en: "International fusion restaurant & lounge in Las Vegas",
   } satisfies LocalizedText,
   shortDescription: {
-    en: "Burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends — with warm Arabian hospitality.",
+    en: "Burgers, Italian pasta, salads, sharing platters, desserts, fresh coffee and handcrafted smoothies in Las Vegas.",
   } satisfies LocalizedText,
-  // No `cuisine` label on purpose: the menu (src/content/menu.ts) spans
-  // burgers, Italian, salads and more, so a single cuisine name would be
-  // inaccurate. JSON-LD omits servesCuisine until the client picks one.
   priceRange: "$$",
   /** schema.org servesCuisine. */
-  cuisines: ["Middle Eastern", "Arabic", "Mediterranean", "International"],
+  cuisines: ["International", "Fusion", "Mediterranean"],
 
   // Canonical origin, no trailing slash, no www (www should redirect here at
   // the host/DNS level). Feeds canonical URLs, hreflang, sitemap.xml,

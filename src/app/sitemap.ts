@@ -17,17 +17,5 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const entries: MetadataRoute.Sitemap = [];
-
-  for (const path of routes) {
-    entries.push({
-      url: pageUrl(path),
-      lastModified: now,
-      changeFrequency: path === "" || path === "/menu" ? "weekly" : "monthly",
-      priority: path === "" ? 1 : path === "/reservations" || path === "/menu" ? 0.9 : 0.6,
-    });
-  }
-
-  return entries;
+  return routes.map((path) => ({ url: pageUrl(path) }));
 }

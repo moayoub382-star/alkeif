@@ -3,6 +3,22 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Don't advertise the framework/version in an `X-Powered-By` header.
   poweredByHeader: false,
+  // Match legacy links once, before rewriting clean URLs into the English route.
+  async redirects() {
+    return [
+      { source: "/en/:path((?!opengraph-image|twitter-image).*)", destination: "/:path", permanent: true },
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/ar/:path*", destination: "/:path*", statusCode: 301 },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/en" },
+        { source: "/:path((?!(?:en|api|_next|brand|media|videos|icon|apple-icon)(?:/|$))[^.]+)", destination: "/en/:path" },
+      ],
+    };
+  },
   images: {
     // AVIF first, WebP fallback — the cinematic stills are large, full-bleed
     // photographs where AVIF's savings are substantial.

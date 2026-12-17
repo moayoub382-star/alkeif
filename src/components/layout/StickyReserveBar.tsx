@@ -1,5 +1,7 @@
 "use client";
 
+import { siWhatsapp } from "simple-icons";
+import { BrandIcon } from "@/components/shared/SocialLinks";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
@@ -30,7 +32,14 @@ function BarButtons() {
           />
         </svg>
       </a>
-      <ButtonLink href="/reservations" ariaLabel={dict.common.reserveATableAria} className="flex-1">
+      {site.social.whatsapp && (
+        <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer"
+          aria-label={dict.common.social.whatsapp}
+          className="grid min-h-11 w-11 place-items-center rounded-md border border-border text-primary">
+          <BrandIcon icon={siWhatsapp} size={22} />
+        </a>
+      )}
+      <ButtonLink href="/reservations" ariaLabel={dict.common.reserveATableAria} className="flex-1 px-2">
         {dict.common.reserveATable}
       </ButtonLink>
     </>

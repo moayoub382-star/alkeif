@@ -42,6 +42,10 @@ export function MenuPreview() {
                 {dict.common.viewMenu}
               </ButtonLink>
             </Reveal>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-accent underline underline-offset-4">
+              <Link href="/menu#hot-coffee">Fresh coffee</Link>
+              <Link href="/menu#fruit-blends">Handcrafted smoothies</Link>
+            </div>
           </div>
 
           <ol className="lg:col-span-7">

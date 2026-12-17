@@ -508,8 +508,8 @@ body:has(#mobile-nav[data-open="true"]) .sticky-reserve-bar {
   }
 }
 @media (max-width: 1023.98px) {
-  body:has(.sticky-reserve-bar[data-hidden="false"]) .whatsapp-fab {
-    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  .whatsapp-fab {
+    display: none;
   }
 }
 body:has(#mobile-nav[data-open="true"]) .whatsapp-fab {

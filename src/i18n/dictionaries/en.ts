@@ -102,31 +102,31 @@ export const en = {
   },
 
   hero: {
-    eyebrow: "International Cuisine & Luxury Lounge",
-    title: "Authentic Middle Eastern Restaurant & Luxury Lounge in Las\u00A0Vegas",
+    eyebrow: "Las Vegas · Open late",
+    title: "Late nights\nat Al Keif.",
     description:
-      "International cuisine, authentic Arabic and Mediterranean dishes, signature mocktails, and luxury vibes near the Las Vegas Strip.",
+      "International fusion, handcrafted smoothies and fresh coffee. Join us on South Jones Boulevard from 6 PM nightly.",
     scroll: "Scroll",
-    posterAlt: "The Las Vegas Strip glowing at night, seen from above",
+    posterAlt: "Al Keif’s illuminated sign above marble tables and patterned chairs in the Las Vegas dining room",
   },
 
   home: {
     cuisine: {
       eyebrow: "The Menu",
-      title: "Cooked with restraint.\nPlated with intent.",
+      title: "From wings to\nchicken Alfredo.",
       dishLabel: (name: string, price: string) => `${name}, ${price}`,
     },
     experience: {
       eyebrow: "The Experience",
-      statement: "Where International Cuisine, Luxury Lounge Vibes, and Las Vegas Nightlife Come Together.",
-      atmosphere: { label: "Atmosphere", line: "A Luxury Lounge Experience Near the Las Vegas Strip." },
+      statement: "Stay for coffee. Settle in for the evening.",
+      atmosphere: { label: "Atmosphere", line: "Cream armchairs, marble tables and the warm glow of gold lamps." },
       cuisine: {
         label: "Cuisine",
-        line: "Discover International Cuisine, Mediterranean Specialties, Gourmet Burgers, Pasta, and Signature Dishes.",
+        line: "Share a platter, order a burger or finish with chocolate lava cake.",
       },
       hospitality: {
         label: "Hospitality",
-        line: "Unforgettable Nights, Exceptional Dining, and World-Class Hospitality.",
+        line: "Bring friends for the game or gather around the table for a birthday.",
       },
       cta: "Our story",
       imageAlt: "The ALKEIF lounge with cream armchairs, marble and gold accents",
@@ -140,7 +140,7 @@ export const en = {
     // Only the Private Dining *page* reads these (title, body, unit); the
     // homepage no longer carries a Private Dining section.
     privateDining: {
-      title: "Made for unforgettable gatherings.",
+      title: "Private dining in Las Vegas.",
       body: "Planning a birthday, a celebration or a group gathering? Tell us about it and our team will help you plan it.",
     },
     reserve: {
@@ -191,7 +191,7 @@ export const en = {
   pages: {
     menu: {
       eyebrow: "ALKEIF",
-      title: "Our Menu",
+      title: "International fusion menu",
       allergyNote: "Please let your server know about any allergies. Prices exclude applicable tax.",
       currentlyUnavailable: "Currently Unavailable",
       categoriesLabel: "Menu categories",
@@ -208,27 +208,27 @@ export const en = {
     },
     gallery: {
       eyebrow: "Gallery",
-      title: "Food, room, and everything between.",
+      title: "Inside Al Keif.",
     },
     reservations: {
       eyebrow: "Reservations",
       title: "Reserve Your Table",
-      subtitle: "Join us for an unforgettable dining experience.",
+      subtitle: "Send a request and our team will confirm availability.",
       byPhone: "Prefer to call?",
     },
     privateDining: {
       eyebrow: "Private Dining",
-      title: "A room built for your occasion.",
+      title: "Private dining & birthdays in Las Vegas.",
       inquireTitle: "Inquire About Private Dining",
       cta: "Plan your event",
       inquireBody: "Tell us about your event and our team will follow up within 24 hours. Prefer to email? Write to",
     },
     events: {
-      eyebrow: "The Calendar",
-      title: "Evenings worth planning around.",
-      emptyTitle: "Nothing on the calendar right now.",
+      eyebrow: "Gather at Al Keif",
+      title: "Game nights & private events.",
+      emptyTitle: "Watching the game?",
       emptyDescription:
-        "Check back soon. Planning something of your own? We host private events year-round.",
+        "Call with the teams and start time to check which sporting events we’re showing and ask about seating for your group.",
       cta: "Explore Private Dining",
     },
     faq: {
@@ -317,8 +317,8 @@ export const en = {
       phone: "Phone",
       email: "Email",
       specialRequestsLabel: "Allergies, seating preference, occasion…",
-      submit: "Confirm Reservation",
-      submitting: "Confirming your reservation…",
+      submit: "Send reservation request",
+      submitting: "Sending your request…",
       closedDayError: "We're closed that day — please choose another date.",
       timeRequiredError: "Please select a time.",
       correctFields: "Please correct the highlighted fields below.",
@@ -412,12 +412,12 @@ export const en = {
   },
 
   meta: {
-    siteTitleDefault: (name: string) => `${name} | Middle Eastern Restaurant in Las Vegas`,
+    siteTitleDefault: (name: string) => `${name} | Late-Night Dining in Las Vegas`,
     siteDescription: (name: string) =>
-      `Experience authentic Middle Eastern cuisine, Mediterranean grills, signature mocktails and luxury dining at ${name} in Las Vegas, NV.`,
+      `Explore international fusion, handcrafted smoothies and fresh coffee at ${name} in Las Vegas. See the menu, hours and request a table.`,
     menu: {
       title: "Menu",
-      seoTitle: "Menu | Alkeif Middle Eastern Restaurant, Las Vegas",
+      seoTitle: "International Fusion Menu | Al Keif Las Vegas",
       description:
         "Browse the Alkeif menu with prices: small bites, burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends.",
     },
@@ -425,7 +425,7 @@ export const en = {
       title: "Our Story",
       seoTitle: "Our Story | Alkeif Restaurant & Lounge, Las Vegas",
       description: (name: string) =>
-        `The story behind ${name}: a Middle Eastern restaurant and luxury lounge on S Jones Blvd in Las Vegas, open late every night.`,
+        `The story behind ${name}: an international fusion restaurant and lounge on S Jones Blvd in Las Vegas, open late every night.`,
     },
     gallery: {
       title: "Gallery",
@@ -447,9 +447,9 @@ export const en = {
     },
     events: {
       title: "Events",
-      seoTitle: "Events & Special Nights | Alkeif Restaurant & Lounge",
+      seoTitle: "Sports & Private Events in Las Vegas | Al Keif",
       description: (name: string) =>
-        `Upcoming events and special nights at ${name} in Las Vegas. Planning your own celebration? We host private events year-round.`,
+        `Check game-night plans at ${name} in Las Vegas, plan a birthday dinner or inquire about venue rental for a private gathering.`,
     },
     faq: {
       title: "FAQ",
