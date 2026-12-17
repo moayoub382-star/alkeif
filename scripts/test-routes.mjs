@@ -1,4 +1,5 @@
 // Run against a local production build. Never submit forms or follow external links.
+import { get as httpGet } from "node:http";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -18,28 +19,58 @@ try {
     assert.equal(server.exitCode, null, "Failed to start test server");
     if (await get("/robots.txt").catch(() => null)) break;
   }
+  for (const host of ["alkeiflv.com", "test--3200--preview.chatgpt.site", "stage.example.org"]) {
+    const header = await new Promise((resolve, reject) => {
+      httpGet(origin, { headers: { host } }, response => {
+        response.resume();
+        resolve(response.headers["x-robots-tag"]);
+      }).on("error", reject);
+    });
+    if (host === "alkeiflv.com" && process.env.SITE_INDEXABLE === "true") assert.equal(header, undefined);
+    else assert.match(header ?? "", /noindex/, host);
+  }
   const robots = await (await get("/robots.txt")).text();
   assert.match(robots, /Sitemap: https:\/\/alkeiflv\.com\/sitemap.xml/);
   const sitemap = await (await get("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
   assert.ok(paths.includes("/") && paths.includes("/menu"));
   const pages = new Map();
+  const descriptions = new Set();
   const titles = new Set();
+  assert.equal(paths.length, new Set(paths).size);
+  const production = process.env.SITE_INDEXABLE === "true";
   for (const path of paths) {
     const response = await get(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+    const robotsMeta = html.match(/name="robots" content="([^"]+)"/)?.[1];
+    assert.ok(robotsMeta?.startsWith(production ? "index," : "noindex,"), path);
+    if (!production) assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
+    const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description && !descriptions.has(description), path);
+    descriptions.add(description);
+    for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(image, / alt="[^"]*"/, path);
+    }
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), path);
     titles.add(title);
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
     assert.equal(new URL(canonical).href, new URL(path, "https://alkeiflv.com").href);
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
-      .map(([, data]) => JSON.parse(data)["@type"]);
-    assert.ok(schemas.includes("Restaurant"), path);
-    if (path === "/menu") assert.ok(schemas.includes("Menu"));
-    if (path === "/faq") assert.ok(schemas.includes("FAQPage"));
+      .map(([, data]) => JSON.parse(data));
+    const business = schemas.find(s => s["@type"] === "Restaurant");
+    assert.equal(business.openingHoursSpecification.length, 7);
+    assert.ok(html.includes("tel:" + business.telephone));
+    assert.ok(html.includes("https://wa.me/" + business.telephone.slice(1)));
+    assert.ok(html.includes(business.hasMap));
+    assert.equal(business.hasMenu, "https://alkeiflv.com/menu");
+    assert.equal(business.potentialAction.target, "https://alkeiflv.com/reservations");
+    const types = schemas.map(s => s["@type"]);
+    assert.ok(types.includes("Restaurant"), path);
+    if (path === "/menu") assert.ok(types.includes("Menu"));
+    if (path === "/faq") assert.ok(types.includes("FAQPage"));
     pages.set(path, html);
   }
   const links = new Set();

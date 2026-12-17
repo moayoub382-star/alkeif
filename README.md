@@ -24,3 +24,7 @@ Run `npm ci` followed by `npm run dev`. The homepage is at http://localhost:3000
 ## Search visibility
 
 Canonical links and structured data point to https://alkeiflv.com. For Search Console URL-prefix verification, set GOOGLE_SITE_VERIFICATION to the HTML tag content token before building, if needed. After an approved deployment, verify ownership and submit https://alkeiflv.com/sitemap.xml. No verification token is needed for DNS-verified properties.
+
+## Release safeguards
+
+See [launch review and rollback plan](docs/launch-review.md), [page inventory](docs/page-audit.md) and [menu sign-off](docs/menu-confirmation.csv). Preview builds default to noindex. Set SITE_INDEXABLE=true only for an approved production build or isolated loopback audit. Use the same setting for the route tests. Never point a publicly shared preview at production email credentials.

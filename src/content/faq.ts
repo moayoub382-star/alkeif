@@ -1,11 +1,13 @@
+import { site, street } from "./site";
+import { hoursSummary } from "@/lib/businessHours";
 import type { FaqItem } from "./types";
 
 export const faqItems: FaqItem[] = [
   {
     question: { en: "How late is Al Keif open?" },
-    answer: { en: "We open at 6 PM every evening. Sunday through Friday we close at 1 AM the following morning. On Saturday we stay open until 2 AM." },
+    answer: { en: `${hoursSummary}, Las Vegas time. Closing times are the following morning.` },
     href: "/location-contact",
-    linkLabel: { en: "Get directions to 3650 S Jones Blvd, Suite 11" },
+    linkLabel: { en: `Get directions to ${street}` },
   },
   {
     question: { en: "What kind of food and drinks are on the menu?" },
@@ -24,10 +26,16 @@ export const faqItems: FaqItem[] = [
       en: "Do I need a reservation, or are walk-ins welcome?",
     },
     answer: {
-      en: "Reservations are recommended, especially Thursday through Sunday. Walk-ins are welcome in the lounge as space allows.",
+      en: site.walkInPolicy.en,
     },
     href: "/reservations",
     linkLabel: { en: "Reserve a table" },
+  },
+  {
+    question: { en: "Does submitting the form confirm my reservation?" },
+    answer: { en: `No. Your request goes to our team for review. Please wait for confirmation by phone or email. For time-sensitive requests call ${site.contact.phoneDisplay}.` },
+    href: "/reservations",
+    linkLabel: { en: "Request a table" },
   },
   {
     question: { en: "Is there a dress code?" },
@@ -40,7 +48,7 @@ export const faqItems: FaqItem[] = [
       en: "Can you accommodate dietary restrictions and allergies?",
     },
     answer: {
-      en: "Yes. Please note allergies or dietary needs when booking, or let your server know at the table.",
+      en: "Please tell us about allergies or dietary needs before you visit and speak with your server before ordering so we can check your options.",
     },
     href: "/menu",
     linkLabel: { en: "View the menu" },
@@ -64,13 +72,13 @@ export const faqItems: FaqItem[] = [
   {
     question: { en: "Can you accommodate a special occasion?" },
     answer: {
-      en: "Absolutely — note it when you book (birthday, anniversary, or other celebration) and let us know how we can celebrate with you. We're happy to arrange a personalized touch.",
+      en: "Absolutely — note it when you book (birthday, anniversary, or other celebration) and let us know how we can celebrate with you. Contact us to check what is possible for your date.",
     },
   },
   {
     question: { en: "Is the restaurant accessible?" },
     answer: {
-      en: "Yes. The dining room, restrooms, and private dining spaces are all wheelchair accessible. Please let us know of any specific needs when booking so we can prepare.",
+      en: "Please contact us before visiting to confirm wheelchair access and discuss any seating or restroom requirements.",
     },
   },
 ];

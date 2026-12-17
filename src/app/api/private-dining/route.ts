@@ -12,11 +12,16 @@ import { site } from "@/content/site";
 const limiter = createRateLimiter(5, 60_000);
 
 function newReferenceNumber() {
-  return `PD-${Date.now().toString(36).toUpperCase()}`;
+  return `PD-${crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase()}`;
 }
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
+
+  if (limiter.hit(ip)) {
+    const t = apiMessages[resolveApiLocale(undefined)];
+    return NextResponse.json({ error: t.tooManyRequestsShort }, { status: 429, headers: { "Retry-After": "60" } });
+  }
 
   const body = await readJsonBody(request);
   if (!body) {
@@ -26,11 +31,6 @@ export async function POST(request: Request) {
 
   const t = apiMessages[resolveApiLocale(body.locale)];
 
-  if (limiter.hit(ip)) {
-    return NextResponse.json({ error: t.tooManyRequestsShort }, { status: 429 });
-  }
-
-  // Bot filled the hidden field: pretend it worked, do nothing.
   if (isHoneypotTripped(body)) {
     return NextResponse.json({ referenceNumber: newReferenceNumber() });
   }

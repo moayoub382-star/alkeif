@@ -17,7 +17,6 @@ export function restaurantJsonLd(locale: Locale) {
     site.social.instagram,
     site.social.facebook,
     site.social.tiktok,
-    site.social.whatsapp,
     site.social.googleMaps,
   ].filter((url): url is string => Boolean(url));
   return {
@@ -77,6 +76,7 @@ export function menuJsonLd(locale: Locale) {
     "@context": "https://schema.org",
     "@type": "Menu",
     name: `${site.name[locale]} Menu`,
+    url: pageUrl("/menu"),
     hasMenuSection: menuCategories.map((cat) => ({
       "@type": "MenuSection",
       name: cat.name[locale],
@@ -88,6 +88,7 @@ export function menuJsonLd(locale: Locale) {
           "@type": "Offer",
           price: item.price.toFixed(2),
           priceCurrency: "USD",
+          availability: item.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
         },
       })),
     })),

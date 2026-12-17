@@ -37,6 +37,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
         <p>{t.intro(site.legalName, site.name[locale])}</p>
         <h2 className="text-xl text-text-primary">{t.usageTitle}</h2>
         <p>{t.usageBody}</p>
+        <p>Form submissions are sent to our team by email. Embedded maps can send your IP address and browser information to Google, which may use cookies. If you opt in to analytics, Google Analytics may measure page views and actions such as requests and clicks on contact links.</p>
         <h2 className="text-xl text-text-primary">{t.retentionTitle}</h2>
         <p>{t.retentionBody}</p>
         <h2 className="text-xl text-text-primary">{t.contactTitle}</h2>

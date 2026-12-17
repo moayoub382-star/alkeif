@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { RevealText } from "@/components/ui/RevealText";
 import { OpenStatus } from "@/components/shared/OpenStatus";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
@@ -17,14 +16,14 @@ export function Hero() {
       className="on-dark relative -mt-16 flex min-h-[100svh] flex-col overflow-hidden bg-background md:-mt-[88px]"
     >
       {/* Opens from black: the whole frame eases up over ~1.6s. */}
-      <div className="absolute inset-0 motion-safe:animate-scale-in">
+      <div className="absolute inset-0 md:motion-safe:animate-scale-in">
         <Image
           src="/media/alkeif-dining-room.jpg"
           alt={t.posterAlt}
           fill
           preload
           loading="eager"
-          sizes="(max-width: 768px) 1100px, 100vw"
+          sizes="(max-width: 600px) 640px, 100vw"
           className="object-cover object-[36%_center] md:object-center"
         />
       </div>
@@ -59,7 +58,7 @@ export function Hero() {
           id="hero-title"
           className="max-w-[18ch] font-display text-[clamp(2.5rem,6.1vw,5.6rem)] leading-[1.02] tracking-[-0.025em] text-balance text-text-primary"
         >
-          <RevealText text={t.title} trigger="load" delay={120} />
+          {t.title}
         </h1>
 
         <p className="mt-4 max-w-[600px] text-base leading-relaxed text-white/95 md:mt-6 md:max-w-[565px] md:text-subhead motion-safe:animate-fade-up [animation-delay:240ms]">
@@ -93,10 +92,10 @@ export function Hero() {
           className="group mt-5 flex w-fit flex-wrap items-center gap-x-5 gap-y-1 rounded-md border border-[#e9c98a]/60 bg-[#172e68]/95 px-4 py-3 text-white transition-colors hover:bg-[#254586] md:px-6 md:py-4"
         >
           <strong className="font-display text-[clamp(1.35rem,5.9vw,2rem)] leading-tight">
-            Happy Hour <span className="ms-2 whitespace-nowrap text-[#ffe1ad]">6–8 PM</span>
+            Happy Hour <span className="ms-2 whitespace-nowrap text-[#ffe1ad]">{site.happyHour.time}</span>
           </strong>
           <span className="text-sm underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
-            Call to confirm dates &amp; offers
+            {site.happyHour.note}
           </span>
         </a>
 

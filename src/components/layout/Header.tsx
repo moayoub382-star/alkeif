@@ -89,8 +89,9 @@ export function Header() {
               src="/brand/logo.png"
               alt={site.name[locale]}
               width={1055}
+              sizes="(max-width: 767px) 116px, 150px"
               height={586}
-              priority
+              preload
               // `brightness-0 invert` turns every opaque pixel pure white
               // (alpha/shape untouched) without a separate white asset —
               // active while the header sits over the Hero footage (or the

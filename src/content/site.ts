@@ -1,23 +1,23 @@
 import type { DayHours, LocalizedText } from "./types";
 
-/**
- * Single source of truth for restaurant facts (NAP, hours, socials, copy).
- *
- * STATUS: phone, email, address, hours and `url` (alkeiflv.com) are the
- * client's real, confirmed details. Anything still unconfirmed is tracked in
- * CONTENT_TODO.md at the repo root — don't add facts here that aren't on
- * that list as confirmed.
- *
- * There is only one real phone line and one real inbox on file so far — both
- * `contact.phone*` and `contact.reservationsPhone*` point at the same
- * number, and every `*Email` field points at the same address. Split them
- * out once the client provides dedicated reservations/private events/press
- * lines.
- *
- * The site is English-only. Copy fields keep the `{ en: "…" }` shape
- * (LocalizedText) so components read them uniformly as `field[locale]`;
- * wherever prose *mentions* the restaurant, use `site.name[locale]`.
- */
+// Shared facts for visible copy, links, email, booking rules and JSON-LD.
+const phoneDisplay = "(702) 640-9999";
+const phoneHref = "+1" + phoneDisplay.replace(/\D/g, "");
+const email = "alkeifrestaurantandloungevegas@gmail.com";
+const mapsUrl = "https://maps.app.goo.gl/HFZ8TcefY5WuKbrQ6";
+const location = {
+  line1: "3650 S Jones Blvd",
+  line2: "Suite 11",
+  city: "Las Vegas",
+  state: "NV",
+  zip: "89103",
+  country: "US",
+  countryName: "United States",
+};
+export const street = `${location.line1}, ${location.line2}`;
+export const fullAddress = `${street}, ${location.city}, ${location.state} ${location.zip}`;
+const service = { open: "18:00", close: "01:00" };
+const saturday = { ...service, close: "02:00" };
 
 export const site = {
   // Public business name — use it exactly, everywhere (NAP consistency for
@@ -41,42 +41,20 @@ export const site = {
   // robots.txt, Open Graph and JSON-LD.
   url: "https://alkeiflv.com",
 
+  happyHour: { time: "6–8 PM", note: "Call to confirm dates & offers" },
   contact: {
-    phoneDisplay: "(702) 640-9999",
-    phoneHref: "+17026409999",
-    reservationsPhoneDisplay: "(702) 640-9999",
-    reservationsPhoneHref: "+17026409999",
-    email: "alkeifrestaurantandloungevegas@gmail.com",
-    privateDiningEmail: "alkeifrestaurantandloungevegas@gmail.com",
-    pressEmail: "alkeifrestaurantandloungevegas@gmail.com",
+    phoneDisplay,
+    phoneHref,
+    reservationsPhoneDisplay: phoneDisplay,
+    reservationsPhoneHref: phoneHref,
+    email,
+    privateDiningEmail: email,
+    pressEmail: email,
   },
-
-  // Intentionally untranslated in both locales — a formal street address
-  // needs to match real-world signage and map listings regardless of the
-  // site's display language.
-  //
-  // REAL, client-confirmed address. lat/lng geocoded from it (OpenStreetMap
-  // Nominatim; house number/road/postcode all matched exactly) since the
-  // client didn't supply coordinates directly — re-verify before launch.
-  // `landmark` is a placeholder again (the old one described the previous,
-  // Strip-adjacent fictional address and is not true here) — replace with a
-  // real arrival note once the client provides one.
   address: {
-    line1: "3650 S Jones Blvd",
-    line2: "Suite 11",
-    city: "Las Vegas",
-    state: "NV",
-    zip: "89103",
-    country: "US",
-    // Shown as the last line of the address in both locales (the address is
-    // intentionally untranslated — see above).
-    countryName: "United States",
-    // The client's own Google Maps place link — every "Get Directions" and
-    // clickable address opens this in a new tab.
-    mapsUrl: "https://maps.app.goo.gl/HFZ8TcefY5WuKbrQ6",
-    // Short maps.app.goo.gl links can't be framed, so the embedded map uses a
-    // query URL for the same address (see components/shared/MapEmbed.tsx).
-    mapEmbedUrl: "https://www.google.com/maps?q=3650+S+Jones+Blvd+Suite+11,+Las+Vegas,+NV+89103&output=embed",
+    ...location,
+    mapsUrl,
+    mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`,
     lat: 36.1231,
     lng: -115.2242,
     // Shown directly under the address block, which already states the
@@ -109,13 +87,13 @@ export const site = {
   //
   // Display order everywhere (one row per day, see lib/hours.ts weekHours).
   hours: [
-    { day: "Sunday", periods: [{ open: "18:00", close: "01:00" }] },
-    { day: "Monday", periods: [{ open: "18:00", close: "01:00" }] },
-    { day: "Tuesday", periods: [{ open: "18:00", close: "01:00" }] },
-    { day: "Wednesday", periods: [{ open: "18:00", close: "01:00" }] },
-    { day: "Thursday", periods: [{ open: "18:00", close: "01:00" }] },
-    { day: "Friday", periods: [{ open: "18:00", close: "01:00" }] },
-    { day: "Saturday", periods: [{ open: "18:00", close: "02:00" }] },
+    { day: "Sunday", periods: [service] },
+    { day: "Monday", periods: [service] },
+    { day: "Tuesday", periods: [service] },
+    { day: "Wednesday", periods: [service] },
+    { day: "Thursday", periods: [service] },
+    { day: "Friday", periods: [service] },
+    { day: "Saturday", periods: [saturday] },
   ] satisfies DayHours[],
 
   holidayOverrides: [
@@ -133,16 +111,16 @@ export const site = {
     tiktok: "https://www.tiktok.com/@alkeiflv",
     instagram: "https://www.instagram.com/alkeiflv",
     facebook: "https://www.facebook.com/share/1HBRTUiy1i/",
-    whatsapp: "https://wa.me/17026409999",
-    googleMaps: "https://maps.app.goo.gl/HFZ8TcefY5WuKbrQ6",
+    whatsapp: `https://wa.me/${phoneHref.slice(1)}`,
+    googleMaps: mapsUrl,
   } as { tiktok?: string; instagram?: string; facebook?: string; whatsapp?: string; googleMaps?: string },
 
   reservations: {
-    // PRD Section 10.4 — target architecture is an embedded third-party
-    // widget (OpenTable/Resy/Tock/SevenRooms). Platform choice is OQ-03,
-    // unresolved. This build uses an in-page flow backed by a stub API
-    // (src/app/api/reservations/route.ts) so the UX can be demoed and the
-    // widget swapped in later without reworking the page.
+    // Email requests only. Staff must confirm the table.
+    slotMinutes: 30,
+    lastSeatingBufferMinutes: 30,
+    calendarDurationMinutes: 90,
+    privateDiningSuggestion: 8,
     partySizeMin: 1,
     partySizeMax: 12,
     leadTimeMinutesMinimum: 90,

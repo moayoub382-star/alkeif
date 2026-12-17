@@ -52,7 +52,7 @@ function startNext(port, env) {
   // Run Next's CLI with this same node binary — no npx/shell wrapper, so
   // killing `child` really stops the server (on Windows, killing an npx
   // wrapper leaves the server running and holding the port).
-  const child = spawn(process.execPath, [NEXT_BIN, "start", "-p", String(port)], {
+  const child = spawn(process.execPath, [NEXT_BIN, "start", "-H", "127.0.0.1", "-p", String(port)], {
     env: { ...process.env, ...env },
   });
   child.on("exit", (code) => {
@@ -96,6 +96,7 @@ const contact = { name: "Lina", email: GUEST, phone: "", subject: "General", mes
 const privateDining = { name: "Omar", company: "Acme", email: GUEST, phone: "7025550101", eventType: "Birthday", preferredDate: "Flexible", guestCount: "20", budget: "", details: XSS, contactMethod: "Email", locale: "en" };
 
 const smtpEnv = {
+  TRUSTED_IP_HEADER: "x-real-ip",
   SMTP_HOST: "127.0.0.1",
   SMTP_PORT: String(SMTP_PORT),
   SMTP_SECURE: "false",
@@ -107,7 +108,7 @@ const smtpEnv = {
 
 // ── 1. Happy path against the local SMTP catcher ───────────────────────────
 const smtp = await startSmtp();
-const A = "http://localhost:3101";
+const A = "http://127.0.0.1:3101";
 const serverA = startNext(3101, smtpEnv);
 try {
   await waitFor(`${A}/en`);
@@ -125,6 +126,8 @@ try {
     const mail = received[before];
     check(received.length === before + 1, `${label}: exactly one email arrived`);
     if (!mail) continue;
+    if (label === "reservation") check(r.json.status === "pending" && mail.text.includes(r.json.confirmationNumber), "pending request ID matches inbox");
+    if (label === "private-dining") check(mail.text.includes(r.json.referenceNumber), "event reference matches inbox");
     check(mail.to?.text === NOTIFY, `${label}: sent to NOTIFY_EMAIL`);
     check(mail.replyTo?.value?.[0]?.address === GUEST, `${label}: Reply-To is the guest`);
     check(mail.from?.text?.includes("site@alkeif.test"), `${label}: From is EMAIL_FROM`);
@@ -136,6 +139,35 @@ try {
 
   console.log("\n— Honeypot —");
   const before = received.length;
+  for (const headers of [
+    { "content-type": "text/plain" },
+    { "content-type": "application/json", "sec-fetch-site": "cross-site" },
+  ]) {
+    const response = await fetch(A + "/api/contact", {
+      method: "POST", headers, body: JSON.stringify(contact),
+    });
+    check(response.status === 400 && received.length === before, "unsafe submission refused");
+  }
+  for (const [path, body, status] of [
+    ["/api/contact", { ...contact, phone: "invalid" }, 422],
+    ["/api/contact", { ...contact, email: "a,b@example.org" }, 422],
+    ["/api/contact", { ...contact, subject: "unknown" }, 422],
+    ["/api/contact", { ...contact, message: "x".repeat(50000) }, 400],
+    ["/api/private-dining", { ...privateDining, preferredDate: "2001-01-01" }, 422],
+    ["/api/private-dining", { ...privateDining, guestCount: -1 }, 400],
+    ["/api/reservations", { ...reservation, time: "08:00" }, 422],
+    ["/api/reservations", { ...reservation, partySize: 13 }, 400],
+    ["/api/reservations", { ...reservation, date: "2001-01-01" }, 422],
+  ]) {
+    const response = await post(A, path, body);
+    check(response.status === status && received.length === before, path + " rejects invalid input without sending (" + status + ")");
+  }
+  for (let i = 0; i < 6; i++) {
+    const response = await fetch(A + "/api/contact", {
+      method: "POST", headers: { "content-type": "application/json", "x-real-ip": "192.0.2.10" }, body: "{}",
+    });
+    check(response.status === (i < 5 ? 422 : 429), "rate limit attempt " + (i + 1));
+  }
   const hp = await post(A, "/api/contact", { ...contact, website: "http://spam.example" });
   await sleep(300);
   check(hp.status === 200 && received.length === before, "filled honeypot: fake 200 and no email sent");
@@ -152,7 +184,7 @@ try {
 }
 
 // ── 2. Missing configuration ────────────────────────────────────────────────
-const B = "http://localhost:3102";
+const B = "http://127.0.0.1:3102";
 const blankEnv = Object.fromEntries(Object.keys(smtpEnv).map((k) => [k, ""]));
 const serverB = startNext(3102, blankEnv);
 try {

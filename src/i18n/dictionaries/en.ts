@@ -1,8 +1,6 @@
-/**
- * The English dictionary is the schema: ar.ts is typed against
- * `typeof en`, so removing/renaming/adding a key here without mirroring it
- * in ar.ts is a build-time type error, not a silently-missing translation.
- */
+import { fullAddress, site, street } from "@/content/site";
+import { hoursSummary, openingTime } from "@/lib/businessHours";
+
 export const en = {
   common: {
     skipToContent: "Skip to content",
@@ -94,7 +92,7 @@ export const en = {
     hours: "Hours",
     connect: "Connect",
     navLabel: "Footer",
-    statement: "Las Vegas’ Premier Lounge & International Dining Experience.",
+    statement: "International dining & late-night lounge in Las Vegas.",
     allRightsReserved: "All rights reserved.",
     privacyPolicy: "Privacy Policy",
     termsOfUse: "Terms of Use",
@@ -105,7 +103,7 @@ export const en = {
     eyebrow: "Las Vegas · Open late",
     title: "Your New Favorite Spot in Las Vegas.",
     description:
-      "International fusion, handcrafted smoothies and fresh coffee. Join us on South Jones Boulevard from 6 PM nightly.",
+      `International fusion, handcrafted smoothies and fresh coffee. Join us at our Las Vegas restaurant & lounge from ${openingTime} nightly.`,
     scroll: "Scroll",
     posterAlt: "Al Keif’s illuminated sign above marble tables and patterned chairs in the Las Vegas dining room",
   },
@@ -146,14 +144,14 @@ export const en = {
     reserve: {
       eyebrow: "Reservations",
       title: "Your table\nawaits.",
-      body: "Reservations open 60 days out. Call to check same-day availability.",
+      body: `Reservations open ${site.reservations.maxAdvanceDays} days out. Call to check same-day availability.`,
       cta: "Reserve a Table",
       groups: "Planning a group event? Private dining",
       imageAlt: "A marble table in the ALKEIF lounge, set with a gold lamp and the menu",
     },
     contact: {
       eyebrow: "Visit & Contact",
-      title: "Find us at 3650 S Jones Blvd.",
+      title: `Find us at ${site.address.line1}.`,
       more: "Map & message form",
     },
   },
@@ -201,8 +199,8 @@ export const en = {
       title: "An old word for an unhurried evening.",
       philosophyTitle: "The philosophy",
       philosophyP1:
-        "ALKEIF takes its name from al-keif — an Arabic word for pleasure taken slowly, without hurry. It started as a rejection of the rushed tasting menu and the loud dining room: good food, from burgers and pasta to sharing platters, served in a room built for staying rather than turning tables.",
-      philosophyP2: "You'll find us at 3650 S Jones Blvd, Suite 11, Las Vegas.",
+        "ALKEIF takes its name from al-keif — an Arabic word for pleasure taken slowly, without hurry. Share a platter with friends, stay for a burger or pasta, and linger over fresh coffee.",
+      philosophyP2: `You'll find us at ${street}, ${site.address.city}.`,
       closing: "Come see it for yourself.",
       diningRoomImageAlt: "Interior of the main dining room",
     },
@@ -221,7 +219,7 @@ export const en = {
       title: "Private dining & birthdays in Las Vegas.",
       inquireTitle: "Inquire About Private Dining",
       cta: "Plan your event",
-      inquireBody: "Tell us about your event and our team will follow up within 24 hours. Prefer to email? Write to",
+      inquireBody: "Tell us about your event and our team will follow up directly. Prefer to email? Write to",
     },
     events: {
       eyebrow: "Gather at Al Keif",
@@ -237,7 +235,7 @@ export const en = {
     },
     locationContact: {
       eyebrow: "Location & Contact",
-      title: "Find us at 3650 S Jones Blvd.",
+      title: `Find us at ${site.address.line1}.`,
       addressTitle: "Address",
       contactTitle: "Contact",
       general: "General",
@@ -273,7 +271,7 @@ export const en = {
         intro: (legalName: string) =>
           `By using this website you agree to use it only for lawful purposes. All content — text, photography, and design — is the property of ${legalName} unless otherwise noted, and may not be reproduced without permission.`,
         reservationsTitle: "Reservations",
-        reservationsBody: "Reservations made through this site are subject to our cancellation policy, available on the",
+        reservationsBody: "Online requests require staff confirmation. See our cancellation policy on the",
         reservationsLink: "FAQ page",
         liabilityTitle: "Limitation of Liability",
         liabilityBody:
@@ -292,7 +290,7 @@ export const en = {
         feedbackSuffix: "We take accessibility feedback seriously and will work to address issues promptly.",
         physicalTitle: "Physical Accessibility",
         physicalBody:
-          "The dining room, restrooms, and private dining spaces are wheelchair accessible. Contact us in advance for any specific accommodations.",
+          "Contact us before your visit to check wheelchair access to the dining room, restrooms and event spaces or discuss specific accommodations.",
       },
     },
   },
@@ -305,9 +303,9 @@ export const en = {
       date: "Date",
       today: "Today",
       tomorrow: "Tomorrow",
-      time: "Time",
+      time: "Time (Las Vegas)",
       closedThatDay: "Closed today — please choose another date.",
-      noTimesToday: "No more tables available today.",
+      noTimesToday: "No more online request times today.",
       guests: "Guests",
       guest: "Guest",
       guestsPlural: "Guests",
@@ -326,7 +324,7 @@ export const en = {
       largePartyBanner: (threshold: number) =>
         `Groups of ${threshold} or more are best hosted through Private Dining, where we can offer a dedicated space, a custom menu, and dedicated service.`,
       largePartyLink: "Explore Private Dining",
-      largePartyContinue: "— or continue below to check standard table availability for your group.",
+      largePartyContinue: "— or continue below to request a standard table for your group.",
       confirmed: "Request Received",
       allSet: "We've received your reservation request and will contact you to confirm it.",
       confirmationNumber: "Request number",
@@ -389,7 +387,7 @@ export const en = {
       genericError: (phone: string, email: string) => `Something went wrong submitting your inquiry. Please try again, call us at ${phone}, or email ${email}.`,
       successTitle: "Inquiry Received",
       successHeading: "Thank you — we'll be in touch soon.",
-      successBody: (reference: string) => `Request #${reference}. We've received your request and our team will get back to you within 24 hours.`,
+      successBody: (reference: string) => `Request #${reference}. We've received your request and our team will get back to you directly.`,
     },
   },
 
@@ -417,9 +415,9 @@ export const en = {
       `Explore international fusion, handcrafted smoothies and fresh coffee at ${name} in Las Vegas. See the menu, hours and request a table.`,
     menu: {
       title: "Menu",
-      seoTitle: "International Fusion Menu | Al Keif Las Vegas",
+      seoTitle: "International Fusion Menu | Alkeif Las Vegas",
       description:
-        "Browse the Alkeif menu with prices: small bites, burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends.",
+        "Explore Alkeif’s Las Vegas menu and prices for burgers, pasta, sharing platters, handcrafted smoothies, hot coffee and iced lattes.",
     },
     ourStory: {
       title: "Our Story",
@@ -437,31 +435,31 @@ export const en = {
       title: "Reservations",
       seoTitle: "Reservations | Alkeif Restaurant & Lounge Las Vegas",
       description: (name: string) =>
-        `Reserve a table at ${name} in Las Vegas. Open late: Sunday–Friday until 1 AM, Saturday until 2 AM. Request your table online.`,
+        `Reserve a table at ${name} in Las Vegas. ${hoursSummary}. Staff will confirm your request.`,
     },
     privateDining: {
       title: "Private Dining & Events",
       seoTitle: "Private Event & Birthday Venue in Las Vegas | Alkeif",
       description: (name: string) =>
-        `Plan a private event or birthday party at ${name} in Las Vegas. Send an inquiry, call (702) 640-9999 or message us on WhatsApp.`,
+        `Plan a private event or birthday party at ${name} in Las Vegas. Send an inquiry, call ${site.contact.phoneDisplay} or message us on WhatsApp.`,
     },
     events: {
       title: "Events",
-      seoTitle: "Sports & Private Events in Las Vegas | Al Keif",
+      seoTitle: "Sports & Private Events in Las Vegas | Alkeif",
       description: (name: string) =>
-        `Check game-night plans at ${name} in Las Vegas, plan a birthday dinner or inquire about venue rental for a private gathering.`,
+        `Ask about sporting events at ${name} in Las Vegas, plan a birthday dinner or inquire about venue rental for a private gathering.`,
     },
     faq: {
       title: "FAQ",
       seoTitle: "FAQ | Alkeif Restaurant & Lounge Las Vegas",
       description: (name: string) =>
-        `Answers about hours, location, reservations, private events and dining at ${name}, 3650 S Jones Blvd, Las Vegas.`,
+        `Answers about hours, location, reservations, private events and dining at ${name}, ${street}, ${site.address.city}.`,
     },
     locationContact: {
       title: "Location & Hours",
-      seoTitle: "Location & Hours | Alkeif Restaurant & Lounge",
+      seoTitle: "Las Vegas Location & Hours | Alkeif Restaurant & Lounge",
       description: (name: string) =>
-        `${name}, 3650 S Jones Blvd, Suite 11, Las Vegas, NV 89103. Open Sun–Fri 6 PM–1 AM, Sat 6 PM–2 AM. Call (702) 640-9999.`,
+        `${name}, ${fullAddress}. ${hoursSummary}. Call ${site.contact.phoneDisplay}.`,
     },
     privacyPolicy: {
       title: "Privacy Policy",

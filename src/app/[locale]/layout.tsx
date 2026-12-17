@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/seo/Analytics";
 import { pageUrl } from "@/lib/url";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       card: "summary_large_image",
     },
     robots: {
-      index: true,
+      index: process.env.SITE_INDEXABLE === "true" && process.env.NODE_ENV === "production",
       follow: true,
     },
   };
@@ -93,6 +94,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           <a href="#main-content" className="skip-link">
             {dict.common.skipToContent}
           </a>
+          <Analytics />
           <Header />
           <main id="main-content" className="flex-1">
             {children}

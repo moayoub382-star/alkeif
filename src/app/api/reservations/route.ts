@@ -6,7 +6,7 @@ import {
   isValidSlotForDate,
   isWithinBookingWindow,
   meetsLeadTime,
-  resolveReservationInstant,
+  reservationDate,
 } from "@/lib/reservations";
 import { formatDateLong } from "@/lib/date";
 import { formatTime12 } from "@/lib/hours";
@@ -27,11 +27,16 @@ import { createRateLimiter, getClientIp, isHoneypotTripped } from "@/lib/antiSpa
 const limiter = createRateLimiter(5, 60_000);
 
 function newConfirmationNumber() {
-  return `AK-${Date.now().toString(36).toUpperCase()}`;
+  return `AK-${crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase()}`;
 }
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
+
+  if (limiter.hit(ip)) {
+    const t = apiMessages[resolveApiLocale(undefined)];
+    return NextResponse.json({ error: t.tooManyRequests }, { status: 429, headers: { "Retry-After": "60" } });
+  }
 
   const body = await readJsonBody(request);
   if (!body) {
@@ -41,14 +46,9 @@ export async function POST(request: Request) {
 
   const t = apiMessages[resolveApiLocale(body.locale)];
 
-  if (limiter.hit(ip)) {
-    return NextResponse.json({ error: t.tooManyRequests }, { status: 429 });
-  }
-
-  // Bot filled the hidden field: pretend it worked, do nothing.
   if (isHoneypotTripped(body)) {
     return NextResponse.json({
-      available: true,
+      status: "pending",
       confirmationNumber: newConfirmationNumber(),
       date: typeof body.date === "string" ? body.date : "",
       time: typeof body.time === "string" ? body.time : "",
@@ -94,10 +94,10 @@ export async function POST(request: Request) {
 
   // A post-midnight slot (e.g. Monday's 00:30) is really the next morning —
   // spell that out for staff so nobody reads it as the start of the day.
-  const instant = resolveReservationInstant(date, time);
-  const crossesMidnight = instant.getDate() !== Number(date.slice(8, 10));
-  const whenText = `${formatDateLong(date, "en")}, ${formatTime12(time, "en")}${
-    crossesMidnight ? " (after midnight — early next morning)" : ""
+  const actualDate = reservationDate(date, time);
+  const crossesMidnight = actualDate !== date;
+  const whenText = `${formatDateLong(actualDate, "en")}, ${formatTime12(time, "en")}${
+    crossesMidnight ? " (after midnight, Las Vegas time)" : ""
   }`;
 
   // The guest only sees success if the restaurant actually received it.
@@ -122,7 +122,7 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({
-    available: true,
+    status: "pending",
     confirmationNumber,
     date,
     time,

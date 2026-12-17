@@ -1,0 +1,44 @@
+# Production-mode page inventory
+
+All sitemap URLs returned 200 at the final loopback build. Each page had a unique title and description, one H1, an apex canonical matching its path, seven opening-hour specifications and restaurant data. Both 390 and 1440 pixel browser checks passed without horizontal overflow. Every rendered img had a nonempty alt value. Counts include repeated header and footer logos. This is an internal audit, not proof of indexing, external validation or accessibility certification.
+
+| URL path | Page title | H1 | Images | Structured data |
+|---|---|---|---:|---|
+| / | Alkeif Restaurant & Lounge \| Late-Night Dining in Las Vegas | Your New Favorite Spot in Las Vegas. | 13 | Restaurant |
+| /menu | International Fusion Menu \| Alkeif Las Vegas | International fusion menu | 2 | Restaurant, Menu, BreadcrumbList |
+| /our-story | Our Story \| Alkeif Restaurant & Lounge, Las Vegas | An old word for an unhurried evening. | 3 | Restaurant, BreadcrumbList |
+| /gallery | Photo Gallery \| Alkeif Restaurant & Lounge Las Vegas | Inside Al Keif. | 7 | Restaurant, BreadcrumbList |
+| /reservations | Reservations \| Alkeif Restaurant & Lounge Las Vegas | Reserve Your Table | 2 | Restaurant, BreadcrumbList |
+| /private-dining | Private Event & Birthday Venue in Las Vegas \| Alkeif | Private dining in Las Vegas. | 3 | Restaurant, BreadcrumbList |
+| /events | Sports & Private Events in Las Vegas \| Alkeif | Game nights & private events. | 3 | Restaurant, BreadcrumbList |
+| /location-contact | Las Vegas Location & Hours \| Alkeif Restaurant & Lounge | Find us at 3650 S Jones Blvd. | 2 | Restaurant, BreadcrumbList |
+| /faq | FAQ \| Alkeif Restaurant & Lounge Las Vegas | Frequently asked questions. | 2 | Restaurant, FAQPage, BreadcrumbList |
+| /legal/privacy-policy | Privacy Policy \| Alkeif Restaurant & Lounge | Privacy Policy | 2 | Restaurant |
+| /legal/terms | Terms of Use \| Alkeif Restaurant & Lounge | Terms of Use | 2 | Restaurant |
+| /legal/accessibility | Accessibility Statement \| Alkeif Restaurant & Lounge | Accessibility Statement | 2 | Restaurant |
+
+## Descriptions
+
+- **/** — Explore international fusion, handcrafted smoothies and fresh coffee at Alkeif Restaurant & Lounge in Las Vegas. See the menu, hours and request a table.
+
+- **/menu** — Explore Alkeif’s Las Vegas menu and prices for burgers, pasta, sharing platters, handcrafted smoothies, hot coffee and iced lattes.
+
+- **/our-story** — The story behind Alkeif Restaurant & Lounge: an international fusion restaurant and lounge on S Jones Blvd in Las Vegas, open late every night.
+
+- **/gallery** — Photos of Alkeif Restaurant & Lounge in Las Vegas: the dining room, the beverage counter and the lounge, with warm lighting and marble and gold details.
+
+- **/reservations** — Reserve a table at Alkeif Restaurant & Lounge in Las Vegas. Sun–Fri 6 PM–1 AM, Sat 6 PM–2 AM. Staff will confirm your request.
+
+- **/private-dining** — Plan a private event or birthday party at Alkeif Restaurant & Lounge in Las Vegas. Send an inquiry, call (702) 640-9999 or message us on WhatsApp.
+
+- **/events** — Ask about sporting events at Alkeif Restaurant & Lounge in Las Vegas, plan a birthday dinner or inquire about venue rental for a private gathering.
+
+- **/location-contact** — Alkeif Restaurant & Lounge, 3650 S Jones Blvd, Suite 11, Las Vegas, NV 89103. Sun–Fri 6 PM–1 AM, Sat 6 PM–2 AM. Call (702) 640-9999.
+
+- **/faq** — Answers about hours, location, reservations, private events and dining at Alkeif Restaurant & Lounge, 3650 S Jones Blvd, Suite 11, Las Vegas.
+
+- **/legal/privacy-policy** — How Alkeif Restaurant & Lounge collects, uses, and protects guest information.
+
+- **/legal/terms** — Terms of use for the Alkeif Restaurant & Lounge website.
+
+- **/legal/accessibility** — Alkeif Restaurant & Lounge's commitment to digital accessibility.

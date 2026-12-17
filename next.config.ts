@@ -27,7 +27,24 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
+    // Preview builds default to noindex. Keep hosted previews protected even
+    // when a production artifact is reused for a branch deployment.
+    const indexable = process.env.SITE_INDEXABLE === "true" && process.env.NODE_ENV === "production";
     return [
+      {
+        source: "/:path*",
+        ...(indexable ? {
+          missing: [{ type: "host" as const, value: "(?:alkeiflv\\.com|localhost|127\\.0\\.0\\.1)" }],
+        } : {}),
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/api/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
       {
         // Baseline hardening headers on every response. Deliberately no
         // Content-Security-Policy here: the site relies on inline
