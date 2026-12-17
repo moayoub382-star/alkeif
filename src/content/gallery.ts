@@ -1,9 +1,9 @@
 import type { GalleryImage } from "./types";
 
-// Gallery entries. Interior entries g1, g3, g4, g7 and g11 show real photos of
-// ALKEIF (see content/media.ts); the rest are still placeholders and render
-// an on-brand design tile until their photos are supplied.
-export const galleryImages: GalleryImage[] = [
+// Gallery entries — real photos of ALKEIF only (see content/media.ts).
+// Add an entry here together with its photo slot when a new photo arrives.
+export const galleryImages: GalleryImage[
+  ] = [
   {
     id: "g1",
     category: "Interior",
@@ -12,15 +12,6 @@ export const galleryImages: GalleryImage[] = [
       en: "The ALKEIF dining room with the illuminated ALKEIF sign, patterned chairs, round marble tables and gold table lamps.",
     },
     tone: "warm",
-  },
-  {
-    id: "g2",
-    category: "Food",
-    caption: { en: "Chicken Alfredo" },
-    alt: {
-      en: "Fettuccine in parmesan cream sauce with grilled chicken.",
-    },
-    tone: "deep",
   },
   {
     id: "g3",
@@ -41,24 +32,6 @@ export const galleryImages: GalleryImage[] = [
     tone: "deep",
   },
   {
-    id: "g5",
-    category: "Food",
-    caption: { en: "Classic Beef Burger" },
-    alt: {
-      en: "Beef burger with cheddar, lettuce, tomato, pickles and house sauce, served with fries.",
-    },
-    tone: "warm",
-  },
-  {
-    id: "g6",
-    category: "Exterior",
-    caption: { en: "Entrance" },
-    alt: {
-      en: "The restaurant entrance at dusk.",
-    },
-    tone: "cool",
-  },
-  {
     id: "g7",
     category: "Bar",
     caption: { en: "Bar-Side Table" },
@@ -66,33 +39,6 @@ export const galleryImages: GalleryImage[] = [
       en: "A marble table by the bar with a gold lamp and the ALKEIF menu card.",
     },
     tone: "warm",
-  },
-  {
-    id: "g8",
-    category: "Food",
-    caption: { en: "Chocolate Lava Cake" },
-    alt: {
-      en: "Warm chocolate cake with a molten center.",
-    },
-    tone: "deep",
-  },
-  {
-    id: "g9",
-    category: "Events",
-    caption: { en: "Chef's Table Dinner" },
-    alt: {
-      en: "Guests seated at a private chef's table event.",
-    },
-    tone: "warm",
-  },
-  {
-    id: "g10",
-    category: "Bar",
-    caption: { en: "Hookah by Mazaya" },
-    alt: {
-      en: "A Mazaya hookah served in the ALKEIF lounge.",
-    },
-    tone: "deep",
   },
   {
     id: "g11",
@@ -103,15 +49,7 @@ export const galleryImages: GalleryImage[] = [
     },
     tone: "warm",
   },
-  {
-    id: "g12",
-    category: "Exterior",
-    caption: { en: "Skyline Terrace" },
-    alt: {
-      en: "The terrace at night.",
-    },
-    tone: "cool",
-  },
 ];
 
-export const galleryCategories = ["All", "Food", "Interior", "Exterior", "Bar", "Events"] as const;
+/** Filter tabs: "All" plus only the categories that currently have photos. */
+export const galleryCategories = ["All", "Interior", "Bar"] as const;

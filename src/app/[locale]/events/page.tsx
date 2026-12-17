@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 import { events } from "@/content/events";
+import { interior } from "@/content/media";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -56,14 +57,19 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
               </ButtonLink>
             </div>
             <Reveal variant="image" className="relative aspect-[4/3] lg:col-span-5 lg:col-start-8">
-              <Media fill alt="" tone="deep" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <Media
+                fill
+                src={interior.diningRoom2.src}
+                objectPosition={interior.diningRoom2.position}
+                alt=""
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
             </Reveal>
           </div>
         ) : (
           <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
             {events.map((event) => (
               <li key={event.slug}>
-                <Media alt={event.title[locale]} tone="warm" aspect="aspect-[4/3]" className="mb-5" sizes="(min-width: 768px) 30vw, 100vw" />
                 <time dateTime={event.date} className="text-xs uppercase tracking-[0.2em] text-accent">
                   {formatEventDate(event.date, locale, { year: true })}
                 </time>
