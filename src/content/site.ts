@@ -27,10 +27,10 @@ export const site = {
   shortName: "Alkeif",
   legalName: "Alkeif Restaurant & Lounge LLC",
   tagline: {
-    en: "Restaurant & hookah lounge in Las Vegas",
+    en: "Middle Eastern restaurant & lounge in Las Vegas",
   } satisfies LocalizedText,
   shortDescription: {
-    en: "Burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends — with Mazaya hookah and warm Arabian hospitality.",
+    en: "Burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends — with warm Arabian hospitality.",
   } satisfies LocalizedText,
   // No `cuisine` label on purpose: the menu (src/content/menu.ts) spans
   // burgers, Italian, salads and more, so a single cuisine name would be

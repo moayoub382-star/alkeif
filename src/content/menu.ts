@@ -1,6 +1,6 @@
 import type { MenuCategory } from "./types";
 
-// The ALKEIF two-month soft-opening menu (food, drinks, hookah by Mazaya), as
+// The ALKEIF two-month soft-opening menu (food and drinks), as
 // supplied by the client. Single source of truth: the /menu page, the homepage
 // preview, the sticky category tabs and the schema.org Menu markup all read
 // from here — edit dishes and prices in this file only.
@@ -211,43 +211,5 @@ export const menuCategories: MenuCategory[] = [
       { slug: "peach", name: { en: "Peach" }, price: 13.6 },
       { slug: "strawberry", name: { en: "Strawberry" }, price: 13.6 },
     ],
-  },
-
-  // ── Hookah ────────────────────────────────────────────────────────────
-  {
-    slug: "hookah",
-    name: { en: "Hookah by Mazaya" },
-    items: [
-      { slug: "mazaya-hookah", name: { en: "Mazaya Hookah" }, price: 39.99 },
-    ],
-    list: {
-      title: { en: "Mazaya Flavors" },
-      items: [
-        { en: "Two Apples Max" },
-        { en: "Two Apples Bahraini" },
-        { en: "Mint" },
-        { en: "Iced Mint" },
-        { en: "Lemon with Mint" },
-        { en: "Orange with Mint" },
-        { en: "Gum with Mint" },
-        { en: "Mastic Gum" },
-        { en: "Gum with Cinnamon" },
-        { en: "Watermelon" },
-        { en: "Blueberry Exotica" },
-        { en: "Grape" },
-        { en: "Strawberry" },
-        { en: "Cherry" },
-        { en: "Kiwi with Lemon" },
-        { en: "Peach" },
-        { en: "Mango" },
-        { en: "Melon" },
-        { en: "Orange Cream" },
-        { en: "English Mix" },
-        { en: "Killer Queen" },
-        { en: "Ruby Crush" },
-        { en: "Love" },
-        { en: "Sweet Blue" },
-      ],
-    },
   },
 ];

@@ -9,11 +9,13 @@ import { TextLink } from "@/components/ui/TextLink";
 import { interior } from "@/content/media";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
-const pillars = ["atmosphere", "cuisine", "hookah", "hospitality"] as const;
+// A "hookah" pillar is on hold until the licence is issued — see
+// src/content/drafts/hookah.ts.
+const pillars = ["atmosphere", "cuisine", "hospitality"] as const;
 
 /**
  * The whole restaurant experience in one screen: a single statement over a
- * real photo of the ALKEIF lounge, and four numbered pillars.
+ * real photo of the ALKEIF lounge, and three numbered pillars.
  */
 export function Experience() {
   const t = useDictionary().home.experience;
@@ -48,8 +50,8 @@ export function Experience() {
           <RevealText text={t.statement} />
         </h2>
 
-        {/* 2×2 on tablet/desktop (the lines are long), stacked on mobile. */}
-        <ol className="mt-14 grid gap-10 border-t border-border pt-10 md:mt-20 md:grid-cols-2 md:gap-x-16 md:gap-y-14 md:pt-12">
+        {/* Three columns from lg, stacked below. */}
+        <ol className="mt-14 grid gap-10 border-t border-border pt-10 md:mt-20 md:pt-12 lg:grid-cols-3 lg:gap-12">
           {pillars.map((key, i) => (
             <Reveal as="li" key={key} variant="fade-up" delay={i * 100}>
               <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-accent">

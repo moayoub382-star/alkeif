@@ -26,7 +26,7 @@ export interface MenuCategory {
   name: LocalizedText;
   note?: LocalizedText;
   items: MenuItem[];
-  /** An unpriced list shown after the items — e.g. the hookah flavors. */
+  /** An unpriced list shown after the items (e.g. a list of flavors). */
   list?: {
     title: LocalizedText;
     items: LocalizedText[];

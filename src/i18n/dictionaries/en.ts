@@ -94,7 +94,7 @@ export const en = {
     hours: "Hours",
     connect: "Connect",
     navLabel: "Footer",
-    statement: "Las Vegas’ Premier Hookah Lounge & International Dining Experience.",
+    statement: "Las Vegas’ Premier Lounge & International Dining Experience.",
     allRightsReserved: "All rights reserved.",
     privacyPolicy: "Privacy Policy",
     termsOfUse: "Terms of Use",
@@ -102,10 +102,10 @@ export const en = {
   },
 
   hero: {
-    eyebrow: "International Cuisine & Premium Hookah",
+    eyebrow: "International Cuisine & Luxury Lounge",
     title: "Authentic Middle Eastern Restaurant & Luxury Lounge in Las\u00A0Vegas",
     description:
-      "International cuisine, authentic Arabic and Mediterranean dishes, premium shisha, signature mocktails, and luxury vibes near the Las Vegas Strip.",
+      "International cuisine, authentic Arabic and Mediterranean dishes, signature mocktails, and luxury vibes near the Las Vegas Strip.",
     scroll: "Scroll",
     posterAlt: "The Las Vegas Strip glowing at night, seen from above",
   },
@@ -118,15 +118,11 @@ export const en = {
     },
     experience: {
       eyebrow: "The Experience",
-      statement: "Where Premium Hookah, International Cuisine, and Las Vegas Nightlife Come Together.",
+      statement: "Where International Cuisine, Luxury Lounge Vibes, and Las Vegas Nightlife Come Together.",
       atmosphere: { label: "Atmosphere", line: "A Luxury Lounge Experience Near the Las Vegas Strip." },
       cuisine: {
         label: "Cuisine",
         line: "Discover International Cuisine, Mediterranean Specialties, Gourmet Burgers, Pasta, and Signature Dishes.",
-      },
-      hookah: {
-        label: "Hookah",
-        line: "Experience Premium Hookah, Exclusive Shisha Flavors, and Exceptional Service.",
       },
       hospitality: {
         label: "Hospitality",

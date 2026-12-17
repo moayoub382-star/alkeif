@@ -106,7 +106,7 @@ export function Hero() {
 
         {/* Longer headline than the original two-word lines, so it's set a
             little smaller than `text-mega` and balanced across two lines on
-            desktop ("Discover the Best Hookah / Experience in Las Vegas"). */}
+            desktop. */}
         <h1
           id="hero-title"
           className="max-w-[900px] font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.025em] text-balance text-text-primary"
