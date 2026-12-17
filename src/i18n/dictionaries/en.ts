@@ -11,6 +11,7 @@ export const en = {
     reserveATable: "Reserve a Table",
     reserveATableAria: "Reserve a table for dinner",
     callAria: (name: string, phone: string) => `Call ${name} at ${phone}`,
+    callUs: "Call",
     viewMenu: "View Menu",
     getDirections: "Get Directions",
     addressAria: "Open our address in Google Maps (opens in a new tab)",
@@ -102,7 +103,7 @@ export const en = {
 
   hero: {
     eyebrow: "International Cuisine & Premium Hookah",
-    title: "Discover the Best Hookah Experience in Las Vegas",
+    title: "Authentic Middle Eastern Restaurant & Luxury Lounge in Las\u00A0Vegas",
     description:
       "International cuisine, authentic Arabic and Mediterranean dishes, premium shisha, signature mocktails, and luxury vibes near the Las Vegas Strip.",
     scroll: "Scroll",
@@ -415,52 +416,70 @@ export const en = {
   },
 
   meta: {
-    siteTitleDefault: (name: string) => `${name} — Discover the Best Hookah Experience in Las Vegas`,
+    siteTitleDefault: (name: string) => `${name} | Middle Eastern Restaurant in Las Vegas`,
     siteDescription: (name: string) =>
-      `${name}: international cuisine, authentic Arabic and Mediterranean dishes, premium shisha, signature mocktails, and luxury vibes near the Las Vegas Strip.`,
+      `Experience authentic Middle Eastern cuisine, Mediterranean grills, signature mocktails and luxury dining at ${name} in Las Vegas, NV.`,
     menu: {
       title: "Menu",
+      seoTitle: "Menu | Alkeif Middle Eastern Restaurant, Las Vegas",
       description:
-        "Explore the ALKEIF menu — small bites, burgers, Italian, salads, sharing platters, desserts, coffee, refreshers, fruit blends, and hookah by Mazaya, with prices.",
+        "Browse the Alkeif menu with prices: small bites, burgers, Italian pasta, salads, sharing platters, desserts, specialty coffee and fresh fruit blends.",
     },
     ourStory: {
       title: "Our Story",
-      description: (name: string) => `Discover the story and philosophy behind ${name}, a restaurant and hookah lounge in Las Vegas.`,
+      seoTitle: "Our Story | Alkeif Restaurant & Lounge, Las Vegas",
+      description: (name: string) =>
+        `The story behind ${name}: a Middle Eastern restaurant and luxury lounge on S Jones Blvd in Las Vegas, open late every night.`,
     },
     gallery: {
       title: "Gallery",
-      description: (name: string) => `See the ambiance, cuisine, and experience at ${name} through our photo gallery.`,
+      seoTitle: "Photo Gallery | Alkeif Restaurant & Lounge Las Vegas",
+      description: (name: string) =>
+        `Photos of ${name} in Las Vegas: the dining room, the bar and the lounge, with warm lighting and marble and gold details.`,
     },
     reservations: {
       title: "Reservations",
-      description: (name: string) => `Reserve your table at ${name}. Check availability and book online in minutes.`,
+      seoTitle: "Reservations | Alkeif Restaurant & Lounge Las Vegas",
+      description: (name: string) =>
+        `Reserve a table at ${name} in Las Vegas. Open late: Sunday–Friday until 1 AM, Saturday until 2 AM. Request your table online.`,
     },
     privateDining: {
       title: "Private Dining & Events",
-      description: (name: string) => `Host your next celebration or group gathering at ${name}. Tell us about your event and our team will follow up.`,
+      seoTitle: "Private Event & Birthday Venue in Las Vegas | Alkeif",
+      description: (name: string) =>
+        `Plan a private event or birthday party at ${name} in Las Vegas. Send an inquiry, call (702) 640-9999 or message us on WhatsApp.`,
     },
     events: {
       title: "Events",
-      description: (name: string) => `Upcoming events and special evenings at ${name}.`,
+      seoTitle: "Events & Special Nights | Alkeif Restaurant & Lounge",
+      description: (name: string) =>
+        `Upcoming events and special nights at ${name} in Las Vegas. Planning your own celebration? We host private events year-round.`,
     },
     faq: {
       title: "FAQ",
-      description: (name: string) => `Answers to common questions about reservations, private dining, and dietary accommodations at ${name}.`,
+      seoTitle: "FAQ | Alkeif Restaurant & Lounge Las Vegas",
+      description: (name: string) =>
+        `Answers about hours, location, reservations, private events and dining at ${name}, 3650 S Jones Blvd, Las Vegas.`,
     },
     locationContact: {
       title: "Location & Hours",
-      description: (name: string) => `Directions, map, and hours for ${name} at 3650 S Jones Blvd, Suite 11, Las Vegas.`,
+      seoTitle: "Location & Hours | Alkeif Restaurant & Lounge",
+      description: (name: string) =>
+        `${name}, 3650 S Jones Blvd, Suite 11, Las Vegas, NV 89103. Open Sun–Fri 6 PM–1 AM, Sat 6 PM–2 AM. Call (702) 640-9999.`,
     },
     privacyPolicy: {
       title: "Privacy Policy",
+      seoTitle: "Privacy Policy | Alkeif Restaurant & Lounge",
       description: (name: string) => `How ${name} collects, uses, and protects guest information.`,
     },
     terms: {
       title: "Terms of Use",
+      seoTitle: "Terms of Use | Alkeif Restaurant & Lounge",
       description: (name: string) => `Terms of use for the ${name} website.`,
     },
     accessibility: {
       title: "Accessibility Statement",
+      seoTitle: "Accessibility Statement | Alkeif Restaurant & Lounge",
       description: (name: string) => `${name}'s commitment to digital accessibility.`,
     },
   },

@@ -24,13 +24,15 @@ export function pageMetadata({
   const image = { url: `${site.url}/${locale}/opengraph-image`, ...ogImageSize, alt: ogImageAlt };
   const twitterImage = `${site.url}/${locale}/twitter-image`;
   return {
-    title,
+    // Full, hand-written page title (≤60 chars) — not run through the
+    // layout's title template.
+    title: { absolute: title },
     description,
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: `${title} — ${name}`,
+      title,
       description,
       url,
       siteName: name,
@@ -40,7 +42,7 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} — ${name}`,
+      title,
       description,
       images: [twitterImage],
     },

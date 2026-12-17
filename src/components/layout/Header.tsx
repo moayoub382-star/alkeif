@@ -87,7 +87,7 @@ export function Header() {
           >
             <Image
               src="/brand/logo.png"
-              alt="ALKEIF"
+              alt={site.name[locale]}
               width={1055}
               height={586}
               priority

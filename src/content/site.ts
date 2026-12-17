@@ -20,8 +20,12 @@ import type { DayHours, LocalizedText } from "./types";
  */
 
 export const site = {
-  name: { en: "ALKEIF" } satisfies LocalizedText,
-  legalName: "ALKEIF Restaurant & Lounge LLC",
+  // Public business name — use it exactly, everywhere (NAP consistency for
+  // local SEO). `legalName` (with LLC) is for legal text only.
+  name: { en: "Alkeif Restaurant & Lounge" } satisfies LocalizedText,
+  /** Short form for tight spaces (app short_name). */
+  shortName: "Alkeif",
+  legalName: "Alkeif Restaurant & Lounge LLC",
   tagline: {
     en: "Restaurant & hookah lounge in Las Vegas",
   } satisfies LocalizedText,
@@ -31,7 +35,9 @@ export const site = {
   // No `cuisine` label on purpose: the menu (src/content/menu.ts) spans
   // burgers, Italian, salads and more, so a single cuisine name would be
   // inaccurate. JSON-LD omits servesCuisine until the client picks one.
-  priceRange: "$$$$",
+  priceRange: "$$",
+  /** schema.org servesCuisine. */
+  cuisines: ["Middle Eastern", "Arabic", "Mediterranean", "International"],
 
   // Canonical origin, no trailing slash, no www (www should redirect here at
   // the host/DNS level). Feeds canonical URLs, hreflang, sitemap.xml,

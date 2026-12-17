@@ -4,8 +4,8 @@ import { site } from "@/content/site";
 // One manifest for the whole origin (English-only site).
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name.en} — Restaurant & Lounge`,
-    short_name: site.name.en,
+    name: site.name.en,
+    short_name: site.shortName,
     description: site.tagline.en,
     start_url: "/",
     display: "standalone",

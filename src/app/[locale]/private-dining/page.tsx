@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const dict = getDictionary(locale);
   return pageMetadata({
-    title: dict.meta.privateDining.title,
+    title: dict.meta.privateDining.seoTitle,
     description: dict.meta.privateDining.description(site.name[locale]),
     path: "/private-dining",
     locale,
@@ -49,9 +49,29 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
         title={home.title}
         description={home.body}
       >
-        <ButtonLink href="#inquire" arrow>
-          {t.cta}
-        </ButtonLink>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="#inquire" arrow>
+            {t.cta}
+          </ButtonLink>
+          <ButtonLink
+            href={`tel:${site.contact.phoneHref}`}
+            variant="secondary"
+            ariaLabel={dict.common.callAria(site.name[locale], site.contact.phoneDisplay)}
+          >
+            {dict.common.callUs} {site.contact.phoneDisplay}
+          </ButtonLink>
+          {site.social.whatsapp && (
+            <ButtonLink
+              href={site.social.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              ariaLabel={dict.common.social.whatsapp}
+            >
+              WhatsApp
+            </ButtonLink>
+          )}
+        </div>
       </PageHero>
 
       {/* TODO(content): the "Spaces" section (named rooms, capacities,

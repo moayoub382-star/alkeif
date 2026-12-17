@@ -33,6 +33,7 @@ export function restaurantJsonLd(locale: Locale) {
     url: pageUrl("/"),
     telephone: site.contact.phoneHref,
     priceRange: site.priceRange,
+    servesCuisine: [...site.cuisines],
     acceptsReservations: true,
     address: {
       "@type": "PostalAddress",

@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(site.url),
     title: {
       default: dict.meta.siteTitleDefault(name),
-      template: `%s — ${name}`,
+      template: `%s | ${name}`,
     },
     description: dict.meta.siteDescription(name),
     alternates: {

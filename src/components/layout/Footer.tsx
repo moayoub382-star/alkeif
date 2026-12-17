@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
-import { useLocalizedPathname } from "@/i18n/useLocalizedPathname";
 import { site } from "@/content/site";
 import { navLinks, moreLinks } from "./nav-links";
 import { Container } from "@/components/ui/Container";
@@ -32,7 +31,9 @@ const footerLink = "text-sm text-text-secondary transition-colors hover:text-acc
 export function Footer() {
   const dict = useDictionary();
   const locale = useLocale();
-  const showVisit = useLocalizedPathname() !== "/";
+  // The full NAP (name, address, phone) and hours appear in the footer on
+  // every page, homepage included — consistent NAP is a local-SEO signal.
+  const showVisit = true;
 
   return (
     <footer className="on-dark relative overflow-hidden bg-background">
@@ -46,7 +47,7 @@ export function Footer() {
             <Link href="/" aria-label={dict.nav.homeAria(site.name[locale])} className="inline-flex">
               <Image
                 src="/brand/logo.png"
-                alt="ALKEIF"
+                alt={site.name[locale]}
                 width={1055}
                 height={586}
                 className="h-16 w-auto brightness-0 invert md:h-20"
@@ -119,7 +120,7 @@ export function Footer() {
             clear of the floating WhatsApp button, which sits bottom-right. */}
         <div className="mt-14 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/10 py-7 pr-20 sm:flex-row sm:items-center md:mt-16 md:pr-24">
           <p className="text-xs text-text-muted">
-            © {new Date().getFullYear()} {site.legalName}. {dict.footer.allRightsReserved}
+            © {new Date().getFullYear()} {site.name[locale]}. {dict.footer.allRightsReserved}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((l) => (

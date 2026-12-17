@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const dict = getDictionary(locale);
   return pageMetadata({
-    title: dict.meta.events.title,
+    title: dict.meta.events.seoTitle,
     description: dict.meta.events.description(site.name[locale]),
     path: "/events",
     locale,

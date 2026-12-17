@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const dict = getDictionary(locale);
   return pageMetadata({
-    title: dict.meta.terms.title,
+    title: dict.meta.terms.seoTitle,
     description: dict.meta.terms.description(site.name[locale]),
     path: "/legal/terms",
     locale,

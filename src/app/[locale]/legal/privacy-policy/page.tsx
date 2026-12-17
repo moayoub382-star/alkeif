@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const dict = getDictionary(locale);
   return pageMetadata({
-    title: dict.meta.privacyPolicy.title,
+    title: dict.meta.privacyPolicy.seoTitle,
     description: dict.meta.privacyPolicy.description(site.name[locale]),
     path: "/legal/privacy-policy",
     locale,
