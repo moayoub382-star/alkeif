@@ -17,7 +17,7 @@ Run `npm ci` followed by `npm run dev`. The homepage is at http://localhost:3000
 
 - Keep contact details, address, maps and Las Vegas service periods in `src/content/site.ts`. A closing time earlier than the opening time means the following morning. Opening status, reservation slots and structured data share this model.
 - Update dishes and prices in `src/content/menu.ts`. The homepage and menu schema read the same records. Keep unpublished content in drafts.
-- Use authentic images from `public/media`. Gallery entries pair `src/content/gallery.ts` with slots in `src/content/media.ts`. The homepage loads the Vegas skyline video only on request. Inter and Fraunces are self-hosted with their licenses in `src/fonts`.
+- Use authentic images from `public/media`. Gallery entries pair `src/content/gallery.ts` with slots in `src/content/media.ts`. The homepage links to the restaurant gallery. The skyline videos are archived in public/videos. Inter and Fraunces are self-hosted with their licenses in `src/fonts`.
 - Before launch, confirm Happy Hour dates and terms. The homepage currently directs guests to call for details.
 - Reservations are requests. Staff must confirm availability. Configure the SMTP and notification variables described in `.env.example` through the deployment environment. Never commit credentials.
 

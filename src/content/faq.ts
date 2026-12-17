@@ -24,7 +24,7 @@ export const faqItems: FaqItem[] = [
       en: "Do I need a reservation, or are walk-ins welcome?",
     },
     answer: {
-      en: "Reservations are recommended, especially Thursday through Sunday. Walk-ins are welcome at the bar as space allows.",
+      en: "Reservations are recommended, especially Thursday through Sunday. Walk-ins are welcome in the lounge as space allows.",
     },
     href: "/reservations",
     linkLabel: { en: "Reserve a table" },

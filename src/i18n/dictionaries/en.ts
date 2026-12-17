@@ -103,7 +103,7 @@ export const en = {
 
   hero: {
     eyebrow: "Las Vegas · Open late",
-    title: "Late nights\nat Al Keif.",
+    title: "Your New Favorite Spot in Las Vegas.",
     description:
       "International fusion, handcrafted smoothies and fresh coffee. Join us on South Jones Boulevard from 6 PM nightly.",
     scroll: "Scroll",
@@ -113,7 +113,7 @@ export const en = {
   home: {
     cuisine: {
       eyebrow: "The Menu",
-      title: "From wings to\nchicken Alfredo.",
+      title: "Explore Our Menu.",
       dishLabel: (name: string, price: string) => `${name}, ${price}`,
     },
     experience: {
@@ -146,10 +146,10 @@ export const en = {
     reserve: {
       eyebrow: "Reservations",
       title: "Your table\nawaits.",
-      body: "Reservations open 60 days out. Same-day availability is often open at the bar.",
+      body: "Reservations open 60 days out. Call to check same-day availability.",
       cta: "Reserve a Table",
       groups: "Planning a group event? Private dining",
-      imageAlt: "A marble table by the ALKEIF bar, set with a gold lamp and the menu",
+      imageAlt: "A marble table in the ALKEIF lounge, set with a gold lamp and the menu",
     },
     contact: {
       eyebrow: "Visit & Contact",
@@ -175,7 +175,7 @@ export const en = {
       Food: "Food",
       Interior: "Interior",
       Exterior: "Exterior",
-      Bar: "Bar",
+      Lounge: "Lounge",
       Events: "Events",
     },
     openInFullView: (alt: string) => `Open ${alt} in full view`,
@@ -431,7 +431,7 @@ export const en = {
       title: "Gallery",
       seoTitle: "Photo Gallery | Alkeif Restaurant & Lounge Las Vegas",
       description: (name: string) =>
-        `Photos of ${name} in Las Vegas: the dining room, the bar and the lounge, with warm lighting and marble and gold details.`,
+        `Photos of ${name} in Las Vegas: the dining room, the beverage counter and the lounge, with warm lighting and marble and gold details.`,
     },
     reservations: {
       title: "Reservations",

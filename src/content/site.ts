@@ -123,7 +123,7 @@ export const site = {
   ],
 
   walkInPolicy: {
-    en: "Reservations recommended, especially Thursday–Sunday. Walk-ins welcome at the bar as space allows.",
+    en: "Reservations recommended, especially Thursday–Sunday. Walk-ins welcome in the lounge as space allows.",
   } satisfies LocalizedText,
 
   // Official profiles, as supplied by the client. Rendered as brand icons by

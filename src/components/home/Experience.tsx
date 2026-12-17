@@ -23,9 +23,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      // Extra bottom padding on mobile so the floating WhatsApp button and the
-      // sticky Reserve bar never sit over the last pillar / link.
-      className="on-dark relative isolate scroll-mt-16 overflow-hidden bg-background pt-20 pb-32 md:py-36"
+      className="on-dark relative isolate scroll-mt-16 overflow-hidden bg-background py-12 md:py-20"
     >
       <div className="absolute inset-0 -z-10">
         <Media
@@ -51,9 +49,9 @@ export function Experience() {
         </h2>
 
         {/* Three columns from lg, stacked below. */}
-        <ol className="mt-14 grid gap-10 border-t border-border pt-10 md:mt-20 md:pt-12 lg:grid-cols-3 lg:gap-12">
+        <ol className="mt-8 grid gap-6 border-t border-border pt-6 md:mt-10 md:pt-8 lg:grid-cols-3 lg:gap-12">
           {pillars.map((key, i) => (
-            <Reveal as="li" key={key} variant="fade-up" delay={i * 100}>
+            <Reveal as="li" key={key} variant="fade-up" delay={i * 55}>
               <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-accent">
                 <span aria-hidden="true" className="tabular-nums text-text-muted">
                   0{i + 1}
@@ -67,7 +65,7 @@ export function Experience() {
           ))}
         </ol>
 
-        <Reveal variant="fade-up" delay={300} className="mt-14 md:mt-16">
+        <Reveal variant="fade-up" delay={120} className="mt-8 md:mt-10">
           <TextLink href="/our-story">{t.cta}</TextLink>
         </Reveal>
       </Container>

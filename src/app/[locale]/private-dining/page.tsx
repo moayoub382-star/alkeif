@@ -74,7 +74,7 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
         </div>
       </PageHero>
 
-      <Container className="grid gap-10 py-16 md:grid-cols-2 md:gap-20 md:py-24">
+      <Container className="grid gap-10 py-10 md:grid-cols-2 md:gap-14 md:py-16">
         <section id="birthdays" className="scroll-mt-28">
           <h2 className="font-display text-3xl">Birthday dinners</h2>
           <p className="my-5 leading-relaxed text-text-secondary">For a birthday dinner, request a table and mention the occasion. For a larger celebration, choose Birthday on the inquiry form and include your guest count.</p>
@@ -87,7 +87,7 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
         </section>
       </Container>
 
-      <section id="inquire" className="scroll-mt-24 bg-surface py-20 md:py-32">
+      <section id="inquire" className="scroll-mt-24 bg-surface py-12 md:py-20">
         <Container className="mx-auto max-w-2xl">
           <h2 className="text-headline font-display text-text-primary">{t.inquireTitle}</h2>
           <p className="mt-4 text-base leading-relaxed text-text-secondary">

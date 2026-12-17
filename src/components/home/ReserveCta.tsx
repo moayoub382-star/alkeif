@@ -24,7 +24,7 @@ export function ReserveCta() {
   return (
     <section
       id="reserve-cta"
-      className="on-dark relative isolate overflow-hidden bg-background py-20 text-center md:py-32"
+      className="on-dark relative isolate overflow-hidden bg-background py-12 text-center md:py-20"
     >
       <div className="absolute inset-0 -z-10">
         <Media
@@ -49,10 +49,10 @@ export function ReserveCta() {
         <h2 className="mx-auto text-display font-display text-text-primary">
           <RevealText text={t.title} />
         </h2>
-        <Reveal variant="blur" delay={200}>
+        <Reveal variant="blur" delay={90}>
           <p className="mx-auto mt-7 max-w-md text-base leading-[1.8] text-text-secondary md:text-lg">{t.body}</p>
         </Reveal>
-        <Reveal variant="fade-up" delay={350} className="mt-10">
+        <Reveal variant="fade-up" delay={120} className="mt-10">
           <ButtonLink
             href="/reservations"
             arrow
@@ -62,7 +62,7 @@ export function ReserveCta() {
             {t.cta}
           </ButtonLink>
         </Reveal>
-        <Reveal variant="fade" delay={500} className="mt-8 flex flex-col items-center gap-5 text-sm text-text-secondary">
+        <Reveal variant="fade" delay={170} className="mt-8 flex flex-col items-center gap-5 text-sm text-text-secondary">
           <OpenStatus />
           <TextLink href="/private-dining">{t.groups}</TextLink>
         </Reveal>

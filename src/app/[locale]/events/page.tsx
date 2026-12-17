@@ -64,7 +64,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
                 fill
                 src={interior.diningRoom2.src}
                 objectPosition={interior.diningRoom2.position}
-                alt="Patterned chairs and booths beside the dark marble wall in Al Keif’s dining room"
+                alt="A screen above the illuminated Al Keif sign and dining tables"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
             </Reveal>

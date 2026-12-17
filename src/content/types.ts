@@ -35,7 +35,7 @@ export interface MenuCategory {
 
 export interface GalleryImage {
   id: string;
-  category: "Food" | "Interior" | "Exterior" | "Bar" | "Events";
+  category: "Food" | "Interior" | "Exterior" | "Lounge" | "Events";
   caption: LocalizedText;
   alt: LocalizedText;
   tone: "warm" | "cool" | "deep";
