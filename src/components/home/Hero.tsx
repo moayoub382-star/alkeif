@@ -1,5 +1,8 @@
 "use client";
 
+import { happyHour } from "@/content/menu";
+import { PricePair } from "@/components/shared/MenuPrices";
+
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { site } from "@/content/site";
@@ -87,17 +90,18 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <a
-          href={`tel:${site.contact.phoneHref}`}
+        <Link
+          href="/menu#hookah"
           className="group mt-5 flex w-fit flex-wrap items-center gap-x-5 gap-y-1 rounded-md border border-[#e9c98a]/60 bg-[#172e68]/95 px-4 py-3 text-white transition-colors hover:bg-[#254586] md:px-6 md:py-4"
         >
           <strong className="font-display text-[clamp(1.35rem,5.9vw,2rem)] leading-tight">
-            Happy Hour <span className="ms-2 whitespace-nowrap text-[#ffe1ad]">{site.happyHour.time}</span>
+            Happy Hour <span className="ms-2 whitespace-nowrap text-[#ffe1ad]">{happyHour.schedule}</span>
           </strong>
-          <span className="text-sm underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
-            {site.happyHour.note}
+          <span className="flex flex-wrap items-center gap-x-3 text-sm">
+            <strong>{happyHour.item.name.en} only</strong>
+            <PricePair prices={happyHour.prices} />
           </span>
-        </a>
+        </Link>
 
         {/* md:pr-20 keeps the open/closed status clear of the floating WhatsApp button. */}
         <div className="mt-5 grid grid-cols-3 items-center gap-2 border-t border-white/15 pt-2 text-xs text-text-secondary motion-safe:animate-fade-in [animation-delay:400ms] md:mt-7 md:pr-20">

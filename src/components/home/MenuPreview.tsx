@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { menuCategories } from "@/content/menu";
-import { formatPrice } from "@/lib/price";
+import { PricePair } from "@/components/shared/MenuPrices";
 import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
 
 // The first four dishes flagged `featured` in src/content/menu.ts (and still
@@ -43,6 +43,7 @@ export function MenuPreview() {
               </ButtonLink>
             </Reveal>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-accent underline underline-offset-4">
+              <Link href="/menu#hookah">Hookah & Happy Hour</Link>
               <Link href="/menu#hot-coffee">Fresh coffee</Link>
               <Link href="/menu#fruit-blends">Handcrafted smoothies</Link>
             </div>
@@ -51,7 +52,6 @@ export function MenuPreview() {
           <ol className="lg:col-span-7 rounded-lg border border-border bg-surface px-4 md:px-7">
             {dishes.map(({ item, categorySlug }, i) => {
               const name = item.name[locale];
-              const price = formatPrice(item.price);
               return (
                 <Reveal
                   as="li"
@@ -62,8 +62,7 @@ export function MenuPreview() {
                 >
                   <Link
                     href={`/menu#${categorySlug}`}
-                    aria-label={t.dishLabel(name, price)}
-                    className="group flex items-baseline justify-between gap-3 py-4 md:py-5"
+                    className="group flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between py-4 md:py-5"
                   >
                     <span className="min-w-0">
                       <span className="block font-display text-xl leading-snug text-text-primary transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-[1.75rem]">
@@ -76,7 +75,7 @@ export function MenuPreview() {
                       )}
                     </span>
                     <span dir="ltr" className="shrink-0 rounded-full bg-white px-2.5 py-1 text-sm font-medium tabular-nums text-primary ring-1 ring-border transition-colors group-hover:bg-primary group-hover:text-white">
-                      {price}
+                      <PricePair prices={item.prices} />
                     </span>
                   </Link>
                 </Reveal>

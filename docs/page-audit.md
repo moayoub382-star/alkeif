@@ -1,11 +1,11 @@
 # Production-mode page inventory
 
-All sitemap URLs returned 200 at the final loopback build. Each page had a unique title and description, one H1, an apex canonical matching its path, seven opening-hour specifications and restaurant data. Both 390 and 1440 pixel browser checks passed without horizontal overflow. Every rendered img had a nonempty alt value. Counts include repeated header and footer logos. This is an internal audit, not proof of indexing, external validation or accessibility certification.
+All sitemap URLs returned 200 at the final loopback build. Each page had a unique title and description, one H1, an apex canonical matching its path, seven opening-hour specifications and restaurant data. Browser checks at 320, 390, 768 and 1440 pixels passed without horizontal overflow. Every rendered img had a nonempty alt value. Counts include repeated header and footer logos. This is an internal audit, not proof of indexing, external validation or accessibility certification.
 
 | URL path | Page title | H1 | Images | Structured data |
 |---|---|---|---:|---|
-| / | Alkeif Restaurant & Lounge \| Late-Night Dining in Las Vegas | Your New Favorite Spot in Las Vegas. | 13 | Restaurant |
-| /menu | International Fusion Menu \| Alkeif Las Vegas | International fusion menu | 2 | Restaurant, Menu, BreadcrumbList |
+| / | Alkeif Restaurant & Lounge \| Las Vegas Dining & Hookah | Your New Favorite Spot in Las Vegas. | 13 | Restaurant |
+| /menu | Food, Coffee & Hookah Menu \| Alkeif Las Vegas | Dining & hookah menu | 2 | Restaurant, Menu, BreadcrumbList |
 | /our-story | Our Story \| Alkeif Restaurant & Lounge, Las Vegas | An old word for an unhurried evening. | 3 | Restaurant, BreadcrumbList |
 | /gallery | Photo Gallery \| Alkeif Restaurant & Lounge Las Vegas | Inside Al Keif. | 7 | Restaurant, BreadcrumbList |
 | /reservations | Reservations \| Alkeif Restaurant & Lounge Las Vegas | Reserve Your Table | 2 | Restaurant, BreadcrumbList |
@@ -19,9 +19,9 @@ All sitemap URLs returned 200 at the final loopback build. Each page had a uniqu
 
 ## Descriptions
 
-- **/** — Explore international fusion, handcrafted smoothies and fresh coffee at Alkeif Restaurant & Lounge in Las Vegas. See the menu, hours and request a table.
+- **/** — Visit Alkeif Restaurant & Lounge in Las Vegas for late-night international fusion, handcrafted smoothies, fresh coffee and hookah. Request a table.
 
-- **/menu** — Explore Alkeif’s Las Vegas menu and prices for burgers, pasta, sharing platters, handcrafted smoothies, hot coffee and iced lattes.
+- **/menu** — Compare cash and non-cash prices at Alkeif’s Las Vegas restaurant and hookah lounge. Explore burgers, pasta, fruit blends, coffee and Mazaya Happy Hour.
 
 - **/our-story** — The story behind Alkeif Restaurant & Lounge: an international fusion restaurant and lounge on S Jones Blvd in Las Vegas, open late every night.
 

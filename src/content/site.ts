@@ -30,7 +30,7 @@ export const site = {
     en: "International fusion restaurant & lounge in Las Vegas",
   } satisfies LocalizedText,
   shortDescription: {
-    en: "Burgers, Italian pasta, salads, sharing platters, desserts, fresh coffee and handcrafted smoothies in Las Vegas.",
+    en: "Burgers, Italian pasta, salads, sharing platters, desserts, fresh coffee, handcrafted smoothies and hookah in Las Vegas.",
   } satisfies LocalizedText,
   priceRange: "$$",
   /** schema.org servesCuisine. */
@@ -41,7 +41,6 @@ export const site = {
   // robots.txt, Open Graph and JSON-LD.
   url: "https://alkeiflv.com",
 
-  happyHour: { time: "6–8 PM", note: "Call to confirm dates & offers" },
   contact: {
     phoneDisplay,
     phoneHref,

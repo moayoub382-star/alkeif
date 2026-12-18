@@ -545,3 +545,7 @@ body:has(#mobile-nav[data-open="true"]) .whatsapp-fab {
 }
 .pattern-star{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2788%27 height=%2788%27 viewBox=%270 0 88 88%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%271%27 stroke-linejoin=%27round%27><path d=%27M44.0 6.0L50.5 28.3L70.9 17.1L59.7 37.5L82.0 44.0L59.7 50.5L70.9 70.9L50.5 59.7L44.0 82.0L37.5 59.7L17.1 70.9L28.3 50.5L6.0 44.0L28.3 37.5L17.1 17.1L37.5 28.3Z%27/><path d=%27M44 37.5L50.5 44L44 50.5L37.5 44Z%27/><path d=%27M0 -7L7 0L0 7L-7 0ZM88 -7L95 0L88 7L81 0ZM0 81L7 88L0 95L-7 88ZM88 81L95 88L88 95L81 88Z%27/></svg>");}
 .pattern-star-navy{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2788%27 height=%2788%27 viewBox=%270 0 88 88%27 fill=%27none%27 stroke=%27%231b2a5e%27 stroke-width=%271%27 stroke-linejoin=%27round%27><path d=%27M44.0 6.0L50.5 28.3L70.9 17.1L59.7 37.5L82.0 44.0L59.7 50.5L70.9 70.9L50.5 59.7L44.0 82.0L37.5 59.7L17.1 70.9L28.3 50.5L6.0 44.0L28.3 37.5L17.1 17.1L37.5 28.3Z%27/><path d=%27M44 37.5L50.5 44L44 50.5L37.5 44Z%27/><path d=%27M0 -7L7 0L0 7L-7 0ZM88 -7L95 0L88 7L81 0ZM0 81L7 88L0 95L-7 88ZM88 81L95 88L88 95L81 88Z%27/></svg>");}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}

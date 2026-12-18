@@ -1,4 +1,5 @@
 // Run against a local production build. Never submit forms or follow external links.
+import { readFileSync } from "node:fs";
 import { get as httpGet } from "node:http";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -69,7 +70,20 @@ try {
     assert.equal(business.potentialAction.target, "https://alkeiflv.com/reservations");
     const types = schemas.map(s => s["@type"]);
     assert.ok(types.includes("Restaurant"), path);
-    if (path === "/menu") assert.ok(types.includes("Menu"));
+    if (path === "/menu") {
+      const sections = schemas.find(s => s["@type"] === "Menu").hasMenuSection;
+      const entries = sections.flatMap(section => section.hasMenuItem.map(item => {
+        const [cash, nonCash, ...special] = item.offers;
+        assert.ok(item.offers.every(o => o.priceCurrency === "USD" && /^\d+\.\d{2}$/.test(o.price)));
+        assert.deepEqual([cash.name, nonCash.name], ["Regular · Cash", "Regular · Non-Cash"]);
+        assert.deepEqual(special.map(o => o.price), item.name === "Mazaya Hookah" ? ["14.99", "15.59"] : []);
+        return [section.name, item.name, cash.price, nonCash.price].join(",");
+      }));
+      assert.equal(sections.length, 11);
+      assert.equal(entries.length, 42);
+      const approved = readFileSync("docs/menu-confirmation.csv", "utf8").trim().split(/\r?\n/).slice(1);
+      assert.deepEqual(entries, approved);
+    }
     if (path === "/faq") assert.ok(types.includes("FAQPage"));
     pages.set(path, html);
   }

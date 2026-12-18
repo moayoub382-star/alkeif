@@ -2,7 +2,21 @@
 
 **Decision — hold production.** The approved design remains on the development branch. This review covers the fork and the supplied screenshots. The existing public site, listings and inbox have not been modified. Use this document over historical TODOs, which describe earlier drafts.
 
-## Measured results
+## Approved menu verification
+
+All 42 item names and 84 regular prices matched the supplied list in the browser at 320, 390, 768 and 1440 pixels. All four homepage features link to current categories. The homepage special opens the hookah section. The automated route check compares Menu structured data with the approved CSV and verifies that the two extra offers belong exclusively to Mazaya.
+
+Local Lighthouse on the isolated indexable production build. The first mobile home run overlapped other tests. The preview retains noindex.
+
+| Page | Device | Performance | SEO | Accessibility | Best practices |
+|---|---|---:|---:|---:|---:|
+| Home | mobile | 82 | 100 | 100 | 100 |
+| Home Repeat | mobile | 100 | 100 | 100 | 100 |
+| Home | desktop | 99 | 100 | 100 | 100 |
+| Menu | mobile | 91 | 100 | 100 | 100 |
+| Menu | desktop | 100 | 100 | 100 | 100 |
+
+## Earlier measurements before menu approval
 
 Lighthouse 13.9.0, local Chromium, Next.js production builds. Mobile uses default simulated throttling. Desktop uses the desktop preset. All four scores are out of 100. Local runs exclude public network latency and active tracking. These are synthetic lab measurements. Field LCP, INP and CLS require real traffic. TBT measures blocking time in the lab.
 
@@ -21,7 +35,7 @@ Lighthouse 13.9.0, local Chromium, Next.js production builds. Mobile uses defaul
 
 Mobile menu performance varied from 76 to 100 (median 100). The first run included an unattributed 849 ms long task. The 90 target was not consistent. Monitor the menu on real phones. Baseline home is fork commit 091d889, not the public Owner.com benchmark. Lighthouse SEO is a technical checklist. A perfect result does not establish ranking or review quality. The review build intentionally blocks indexing. These scores use the isolated indexable build.
 
-The production build, lint, TypeScript, 38 unit tests, the same suite in three time zones, 49 email and submission checks, and 12 route checks covering 38 internal destinations passed. No known production dependency advisories were reported by npm audit. No tracked private environment file or matching common credential patterns were found. These checks do not constitute a penetration test or a guarantee of security.
+The production build, lint, TypeScript, 38 unit tests, the same suite in three time zones, 49 email and submission checks, and 12 route checks covering 39 internal destinations passed. No known production dependency advisories were reported by npm audit. No tracked private environment file or matching common credential patterns were found. These checks do not constitute a penetration test or a guarantee of security.
 
 Desktop and mobile browser submissions for reservations, event inquiries and contact reached the loopback catcher. Invalid submissions did not trigger leads. The mock analytics check intercepted the tag locally and verified all seven event names and consent gating. Live inbox acceptance, real GA4 reports, listing ownership and public indexing remain unverified.
 
@@ -29,9 +43,9 @@ Desktop and mobile browser submissions for reservations, event inquiries and con
 
 1. **Baseline.** The supplied report shows 59/100 overall, 18/40 search visibility, 25/40 guest experience and 16/20 local listings. It reports 11th place, 11 issues and four critical issues. It does not identify the four by severity. No equivalent live rescan, ranking query, search radius or scoring formula was provided.
 2. **Issues.** All eleven appear in the table below. The partly obscured title example continues in image 3.
-3. **Proposed title, H1 and description.** The recommendation conflicts with the approved positioning. Keep the approved homepage headline. Use the business name, Las Vegas and late-night dining in the title, and international fusion, coffee and smoothies in the description. Avoid unsupported grill, beverage or regional claims.
-4. **Keyword priorities.** Late-night restaurant, lounge, private event venue and birthday intent are covered by the homepage, menu, story, events and private dining pages. Omit unverified superlatives, narrow cuisine positioning and all restricted licensing terms.
-5. **Remaining keywords and places.** No mocktail claims, hookah/shisha promotion, “best” or artificial “near me” copy. Treat Spring Valley, Paradise, Enterprise, The Lakes, Summerlin, Henderson, Southwest Las Vegas, the Strip and Chinatown as possible search audiences. Do not imply branches or proximity there. Confirm the actual neighborhood first. Check demand by query and location before adding geographic content.
+3. **Proposed title, H1 and description.** The recommendation conflicts with the approved positioning. Keep the approved homepage headline. Use the business name, Las Vegas and hookah dining in the title, and international fusion, coffee and smoothies in the description. Avoid unsupported grill, beverage or regional claims.
+4. **Keyword priorities.** Late-night restaurant, lounge, private event venue and birthday intent are covered by the homepage, menu, story, events and private dining pages. Omit unverified superlatives, narrow cuisine positioning and unconfirmed flavors.
+5. **Remaining keywords and places.** The home, menu and FAQ now cover hookah and shisha. No mocktail claims, “best” or artificial “near me” copy. Treat Spring Valley, Paradise, Enterprise, The Lakes, Summerlin, Henderson, Southwest Las Vegas, the Strip and Chinatown as possible search audiences. Do not imply branches or proximity there. Confirm the actual neighborhood first. Check demand by query and location before adding geographic content.
 6. **Days 1–5.** Metadata, supporting headings, alt text and copy were checked on the fork. Day 4 listing edits require authorized access. Day 5 needs a staff process for genuine reviews.
 7. **Days 6–7.** Reservations and private events have dedicated pages. Birthdays have a linked section at /private-dining#birthdays. A separate birthday page needs distinct approved material. Search Console verification is prepared, account verification and submission are pending.
 8. **Objectives.** Track non-branded impressions and clicks, profile calls and directions, requests by channel, staff-confirmed reservations, attended covers and private event bookings. Compare each 28-day period with the previous 28 days. Track local rankings for fixed queries and locations. Top three is a goal. A click or request cannot establish attendance or revenue.
@@ -60,8 +74,10 @@ Desktop and mobile browser submissions for reservations, event inquiries and con
 - [ ] Verify (702) 640-9999 for calls and reservations, [WhatsApp](https://wa.me/17026409999), and alkeifrestaurantandloungevegas@gmail.com for general, events and press inquiries. Identify the monitored staff recipient separately. No live calls or messages were sent.
 - [ ] Verify [Instagram](https://www.instagram.com/alkeiflv), [TikTok](https://www.tiktok.com/@alkeiflv) and [Facebook](https://www.facebook.com/share/1HBRTUiy1i/). Supply the permanent Facebook profile URL in place of the share link. Outbound network policy returned 403 for both Maps destinations, WhatsApp and all three social profiles. The site’s link formats and phone consistency were checked. Destination ownership and availability remain unverified.
 - [ ] Confirm local opening times. Sunday, Monday, Tuesday, Wednesday, Thursday and Friday each run 6 PM to 1 AM the next day. Saturday runs 6 PM to 2 AM Sunday. Confirm kitchen cutoff, holiday exceptions and daylight-saving arrangements. No holiday overrides are configured.
-- [ ] Confirm Happy Hour 6–8 PM, participating days, dates, eligible items, discounts, limits, exceptions and taxes. Only the time and call-to-confirm instruction are shown. No other discount is advertised.
-- [ ] Review **every row** of [the 48-item menu](menu-confirmation.csv). The repository describes a two-month soft-opening menu. Confirm availability, names, descriptions, portions, accompaniments, ingredients, tax exclusion and every USD price. Confirm the $$ category, international fusion and Mediterranean classification, smoothies and fresh coffees. Supply only authentic imagery. No alcohol, mocktails or licensing-dependent promotions.
+- [x] Management confirmed hookah licensing and approved website promotion. No age or flavor claims have been added.
+- [x] [Approved 42-item menu](menu-confirmation.csv) across 11 categories with 84 exact USD prices. The website reads from src/content/menu.ts. Keep the signed-off CSV as the independent regression reference.
+- [x] Mazaya Hookah alone has daily Happy Hour from 6 to 8 PM Las Vegas time, $14.99 cash and $15.59 non-cash. Regular prices are $24.99 and $25.99 respectively.
+- [ ] Verify point-of-sale matching, required pricing disclosures, tax treatment and any applicable promotional notices before launch.
 - [ ] Confirm 1–12 guests, suggestion for private dining at 8+, 60-day horizon, 90 minutes’ notice, 30-minute slots and final seating 30 minutes before closing. The tentative calendar duration is 90 minutes, which can exceed closing for late requests. Confirm the desired duration. Repeated fall-back times use the first occurrence.
 - [ ] Confirm walk-ins as space allows, reservations recommended Thursday–Sunday, smart casual attire, no jacket requirement, cancellation notice of 4 hours through 6 guests and 48 hours for 7+. Confirm allergy, accommodation, wheelchair and celebration procedures. Unsupported guarantees and the 24-hour reply promise were removed.
 - [ ] Confirm birthdays, corporate and holiday functions, wedding-related inquiries, venue hire scope, capacity, pricing process, game schedule and screening permissions. Event budget choices below $2,500, $2,500–5,000, $5,000–10,000 and $10,000+ are estimates supplied by guests, not offers.

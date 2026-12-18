@@ -116,6 +116,7 @@ export const en = {
     },
     experience: {
       eyebrow: "The Experience",
+      hookah: { label: "Hookah", line: "Join us in our Las Vegas shisha lounge for Alkeif Mix or Mazaya Hookah." },
       statement: "Stay for coffee. Settle in for the evening.",
       atmosphere: { label: "Atmosphere", line: "Cream armchairs, marble tables and the warm glow of gold lamps." },
       cuisine: {
@@ -189,8 +190,8 @@ export const en = {
   pages: {
     menu: {
       eyebrow: "ALKEIF",
-      title: "International fusion menu",
-      allergyNote: "Please let your server know about any allergies. Prices exclude applicable tax.",
+      title: "Dining & hookah menu",
+      allergyNote: "Please let your server know about any allergies. Prices are in USD.",
       currentlyUnavailable: "Currently Unavailable",
       categoriesLabel: "Menu categories",
     },
@@ -410,14 +411,14 @@ export const en = {
   },
 
   meta: {
-    siteTitleDefault: (name: string) => `${name} | Late-Night Dining in Las Vegas`,
+    siteTitleDefault: (name: string) => `${name} | Las Vegas Dining & Hookah`,
     siteDescription: (name: string) =>
-      `Explore international fusion, handcrafted smoothies and fresh coffee at ${name} in Las Vegas. See the menu, hours and request a table.`,
+      `Visit ${name} in Las Vegas for late-night international fusion, handcrafted smoothies, fresh coffee and hookah. Request a table.`,
     menu: {
       title: "Menu",
-      seoTitle: "International Fusion Menu | Alkeif Las Vegas",
+      seoTitle: "Food, Coffee & Hookah Menu | Alkeif Las Vegas",
       description:
-        "Explore Alkeif’s Las Vegas menu and prices for burgers, pasta, sharing platters, handcrafted smoothies, hot coffee and iced lattes.",
+        "Compare cash and non-cash prices at Alkeif’s Las Vegas restaurant and hookah lounge. Explore burgers, pasta, fruit blends, coffee and Mazaya Happy Hour.",
     },
     ourStory: {
       title: "Our Story",

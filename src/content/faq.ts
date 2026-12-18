@@ -1,3 +1,5 @@
+import { happyHour } from "./menu";
+import { priceLabels } from "@/lib/price";
 import { site, street } from "./site";
 import { hoursSummary } from "@/lib/businessHours";
 import type { FaqItem } from "./types";
@@ -8,6 +10,12 @@ export const faqItems: FaqItem[] = [
     answer: { en: `${hoursSummary}, Las Vegas time. Closing times are the following morning.` },
     href: "/location-contact",
     linkLabel: { en: `Get directions to ${street}` },
+  },
+  {
+    question: { en: "What’s included in Happy Hour at your Las Vegas hookah lounge?" },
+    answer: { en: `${happyHour.schedule} Las Vegas time, Happy Hour applies only to ${happyHour.item.name.en} (${priceLabels(happyHour.prices).join(", ")}). Regular prices are ${priceLabels(happyHour.item.prices).join(", ")}.` },
+    href: "/menu#hookah",
+    linkLabel: { en: "See hookah prices" },
   },
   {
     question: { en: "What kind of food and drinks are on the menu?" },

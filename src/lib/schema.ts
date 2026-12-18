@@ -1,6 +1,6 @@
 import { pageUrl } from "@/lib/url";
 import { site } from "@/content/site";
-import { menuCategories } from "@/content/menu";
+import { happyHour, menuCategories } from "@/content/menu";
 import type { FaqItem } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 
@@ -84,12 +84,20 @@ export function menuJsonLd(locale: Locale) {
         "@type": "MenuItem",
         name: item.name[locale],
         ...(item.description && { description: item.description[locale] }),
-        offers: {
+        offers: [
+          ...Object.entries(item.prices).map(([method, price]) => ({
+            name: method === "cash" ? "Regular · Cash" : "Regular · Non-Cash", price,
+          })),
+          ...(item === happyHour.item ? [
+            { name: `Happy Hour · ${happyHour.schedule} Las Vegas · Cash`, price: happyHour.prices.cash },
+            { name: `Happy Hour · ${happyHour.schedule} Las Vegas · Non-Cash`, price: happyHour.prices.nonCash },
+          ] : []),
+        ].map(offer => ({
           "@type": "Offer",
-          price: item.price.toFixed(2),
+          ...offer,
           priceCurrency: "USD",
           availability: item.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-        },
+        })),
       })),
     })),
   };
