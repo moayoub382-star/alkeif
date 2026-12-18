@@ -8,7 +8,6 @@ All sitemap URLs returned 200 at the final loopback build. Each page had a uniqu
 | /menu | Food, Coffee & Hookah Menu \| Alkeif Las Vegas | Dining & hookah menu | 2 | Restaurant, Menu, BreadcrumbList |
 | /our-story | Our Story \| Alkeif Restaurant & Lounge, Las Vegas | An old word for an unhurried evening. | 3 | Restaurant, BreadcrumbList |
 | /gallery | Photo Gallery \| Alkeif Restaurant & Lounge Las Vegas | Inside Al Keif. | 7 | Restaurant, BreadcrumbList |
-| /reservations | Reservations \| Alkeif Restaurant & Lounge Las Vegas | Reserve Your Table | 2 | Restaurant, BreadcrumbList |
 | /private-dining | Private Event & Birthday Venue in Las Vegas \| Alkeif | Private dining in Las Vegas. | 3 | Restaurant, BreadcrumbList |
 | /events | Sports & Private Events in Las Vegas \| Alkeif | Game nights & private events. | 3 | Restaurant, BreadcrumbList |
 | /location-contact | Las Vegas Location & Hours \| Alkeif Restaurant & Lounge | Find us at 3650 S Jones Blvd. | 2 | Restaurant, BreadcrumbList |
@@ -19,7 +18,7 @@ All sitemap URLs returned 200 at the final loopback build. Each page had a uniqu
 
 ## Descriptions
 
-- **/** — Visit Alkeif Restaurant & Lounge in Las Vegas for late-night international fusion, handcrafted smoothies, fresh coffee and hookah. Request a table.
+- **/** — Visit Alkeif Restaurant & Lounge in Las Vegas for late-night international fusion, handcrafted smoothies, fresh coffee and hookah. Plan your visit.
 
 - **/menu** — Compare cash and non-cash prices at Alkeif’s Las Vegas restaurant and hookah lounge. Explore burgers, pasta, fruit blends, coffee and Mazaya Happy Hour.
 
@@ -27,18 +26,16 @@ All sitemap URLs returned 200 at the final loopback build. Each page had a uniqu
 
 - **/gallery** — Photos of Alkeif Restaurant & Lounge in Las Vegas: the dining room, the beverage counter and the lounge, with warm lighting and marble and gold details.
 
-- **/reservations** — Reserve a table at Alkeif Restaurant & Lounge in Las Vegas. Sun–Fri 6 PM–1 AM, Sat 6 PM–2 AM. Staff will confirm your request.
-
-- **/private-dining** — Plan a private event or birthday party at Alkeif Restaurant & Lounge in Las Vegas. Send an inquiry, call (702) 640-9999 or message us on WhatsApp.
+- **/private-dining** — Plan a private event or birthday party at Alkeif Restaurant & Lounge in Las Vegas. Call (702) 640-9999, email us or message us on WhatsApp.
 
 - **/events** — Ask about sporting events at Alkeif Restaurant & Lounge in Las Vegas, plan a birthday dinner or inquire about venue rental for a private gathering.
 
 - **/location-contact** — Alkeif Restaurant & Lounge, 3650 S Jones Blvd, Suite 11, Las Vegas, NV 89103. Sun–Fri 6 PM–1 AM, Sat 6 PM–2 AM. Call (702) 640-9999.
 
-- **/faq** — Answers about hours, location, reservations, private events and dining at Alkeif Restaurant & Lounge, 3650 S Jones Blvd, Suite 11, Las Vegas.
+- **/faq** — Answers about hours, location, walk-ins, private events and dining at Alkeif Restaurant & Lounge, 3650 S Jones Blvd, Suite 11, Las Vegas.
 
-- **/legal/privacy-policy** — How Alkeif Restaurant & Lounge collects, uses, and protects guest information.
+- **/legal/privacy-policy** — How Alkeif Restaurant & Lounge handles direct inquiries, website visits, embedded maps and optional analytics.
 
-- **/legal/terms** — Terms of use for the Alkeif Restaurant & Lounge website.
+- **/legal/terms** — Using the Alkeif Restaurant & Lounge website, calling for table reservations and checking menu prices and event details.
 
-- **/legal/accessibility** — Alkeif Restaurant & Lounge's commitment to digital accessibility.
+- **/legal/accessibility** — How to get help using the Alkeif Restaurant & Lounge website, report an access barrier or ask about access before visiting.

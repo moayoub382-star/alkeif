@@ -245,51 +245,6 @@ export const en = {
       getInTouch: "Get in Touch",
       contactIntro: "Whether you’re looking to reserve a table, plan a special occasion or simply have a question, our team is happy to help.",
     },
-    legal: {
-      legal: "Legal",
-      placeholderNotice: "Placeholder — pending final review by legal counsel. Do not treat as binding.",
-      accessibilityPlaceholderNotice:
-        "Placeholder — pending final review by legal counsel. Do not treat as binding, and note that full WCAG 2.2 AA conformance below is a goal we are actively working toward, not yet an audited, verified claim.",
-      privacyPolicy: {
-        title: "Privacy Policy",
-        intro: (legalName: string, name: string) =>
-          `${legalName} ("${name}," "we," "us") collects the information you provide when making a reservation, asking about private dining, or contacting us: your name, phone number, email address, and any details you choose to share (allergies, special requests, event details).`,
-        usageTitle: "How We Use Your Information",
-        usageBody:
-          "We use this information solely to fulfill reservations and inquiries, communicate with you about your visit or event, and improve our service. We do not sell guest data to third parties.",
-        retentionTitle: "Data Retention",
-        retentionBody:
-          "Reservation and inquiry records are retained for as long as needed to provide service and meet legal/accounting requirements, after which they are deleted or anonymized.",
-        contactTitle: "Contact",
-        contactBody: "Questions about this policy can be sent to",
-      },
-      terms: {
-        title: "Terms of Use",
-        intro: (legalName: string) =>
-          `By using this website you agree to use it only for lawful purposes. All content — text, photography, and design — is the property of ${legalName} unless otherwise noted, and may not be reproduced without permission.`,
-        reservationsTitle: "Reservations",
-        reservationsBody: "Please call the restaurant directly to reserve a table. See our cancellation policy on the",
-        reservationsLink: "FAQ page",
-        liabilityTitle: "Limitation of Liability",
-        liabilityBody:
-          "Information on this site (menu items, pricing, hours) is subject to change without notice. We make reasonable efforts to keep it current.",
-      },
-      accessibility: {
-        title: "Accessibility Statement",
-        introBefore: (name: string) =>
-          `${name} is committed to ensuring digital accessibility for guests of all abilities. We aim to conform to `,
-        wcag: "WCAG 2.2 Level AA",
-        introAfter:
-          " across this website, including full keyboard operability, screen-reader support, and sufficient color contrast.",
-        feedbackTitle: "Feedback",
-        feedbackBody: "If you encounter an accessibility barrier anywhere on this site, please let us know at",
-        feedbackOr: "or by phone at",
-        feedbackSuffix: "We take accessibility feedback seriously and will work to address issues promptly.",
-        physicalTitle: "Physical Accessibility",
-        physicalBody:
-          "Contact us before your visit to check wheelchair access to the dining room, restrooms and event spaces or discuss specific accommodations.",
-      },
-    },
   },
 
   forms: {
@@ -461,17 +416,17 @@ export const en = {
     privacyPolicy: {
       title: "Privacy Policy",
       seoTitle: "Privacy Policy | Alkeif Restaurant & Lounge",
-      description: (name: string) => `How ${name} collects, uses, and protects guest information.`,
+      description: (name: string) => `How ${name} handles direct inquiries, website visits, embedded maps and optional analytics.`,
     },
     terms: {
       title: "Terms of Use",
       seoTitle: "Terms of Use | Alkeif Restaurant & Lounge",
-      description: (name: string) => `Terms of use for the ${name} website.`,
+      description: (name: string) => `Using the ${name} website, calling for table reservations and checking menu prices and event details.`,
     },
     accessibility: {
       title: "Accessibility Statement",
       seoTitle: "Accessibility Statement | Alkeif Restaurant & Lounge",
-      description: (name: string) => `${name}'s commitment to digital accessibility.`,
+      description: (name: string) => `How to get help using the ${name} website, report an access barrier or ask about access before visiting.`,
     },
   },
 };
