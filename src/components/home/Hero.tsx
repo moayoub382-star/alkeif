@@ -3,6 +3,7 @@
 import { happyHour } from "@/content/menu";
 import { PricePair } from "@/components/shared/MenuPrices";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { site } from "@/content/site";
@@ -11,6 +12,32 @@ import { OpenStatus } from "@/components/shared/OpenStatus";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [skyline, setSkyline] = useState<"photo" | "loading" | "playing" | "error">("photo");
+  const active = skyline === "playing" || skyline === "loading";
+
+  function toggleSkyline() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (active) {
+      video.pause();
+      setSkyline("photo");
+      return;
+    }
+
+    // Keep the source unset until a guest taps play, including on mobile Safari.
+    setSkyline("loading");
+    video.muted = true;
+    if (!video.src || video.error) {
+      video.src = window.matchMedia("(max-width: 767px)").matches
+        ? "/videos/hero-720.mp4"
+        : "/videos/hero.mp4";
+    }
+    video.play().catch((error) => {
+      if (error.name !== "AbortError") setSkyline("error");
+    });
+  }
+
   const dict = useDictionary();
   const t = dict.hero;
   return (
@@ -28,6 +55,20 @@ export function Hero() {
           loading="eager"
           sizes="(max-width: 600px) 640px, 100vw"
           className="object-cover object-[36%_center] md:object-center"
+        />
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlaying={() => setSkyline("playing")}
+          onPause={() => setSkyline(state => state === "playing" ? "photo" : state)}
+          onError={() => setSkyline("error")}
+          data-ready={skyline === "playing"}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 motion-safe:transition-opacity motion-safe:duration-700 data-[ready=true]:opacity-100"
         />
       </div>
 
@@ -103,8 +144,25 @@ export function Hero() {
           </span>
         </Link>
 
+        <button
+          type="button"
+          onClick={toggleSkyline}
+          className="group mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-3 rounded-full pe-3 text-sm tracking-wide text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-white/60 bg-white/5 transition-colors group-hover:border-[#ffe1ad] group-hover:text-[#ffe1ad]">
+            <svg viewBox="0 0 20 20" className="size-4" fill="currentColor">
+              {active ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="M6 3v14l11-7z" />}
+            </svg>
+          </span>
+          {active ? "Return to Restaurant Photo" : "Play Vegas Skyline"}
+        </button>
+        <span role="status" className="text-xs text-white">
+          {skyline === "loading" && <span className="sr-only">Loading skyline…</span>}
+          {skyline === "error" && "Skyline unavailable. Please try again."}
+        </span>
+
         {/* md:pr-20 keeps the open/closed status clear of the floating WhatsApp button. */}
-        <div className="mt-5 grid grid-cols-3 items-center gap-2 border-t border-white/15 pt-2 text-xs text-text-secondary motion-safe:animate-fade-in [animation-delay:400ms] md:mt-7 md:pr-20">
+        <div className="mt-2 grid grid-cols-3 items-center gap-2 border-t border-white/15 pt-2 text-xs text-text-secondary motion-safe:animate-fade-in [animation-delay:400ms] md:mt-3 md:pr-20">
           <a href={site.address.mapsUrl} className="hidden hover:underline md:block">
             {site.address.line1} · {site.address.line2} ↗
           </a>
