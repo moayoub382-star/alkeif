@@ -144,14 +144,14 @@ export const en = {
     reserve: {
       eyebrow: "Plan Your Visit",
       title: "See you\nat Al Keif.",
-      body: "Have a question about your visit? Get in touch with our team.",
+      body: "Call us directly to reserve a table. For other questions, call or email our team.",
       groups: "Planning a group event? Private dining",
       imageAlt: "A marble table in the ALKEIF lounge, set with a gold lamp and the menu",
     },
     contact: {
       eyebrow: "Visit & Contact",
       title: `Find us at ${site.address.line1}.`,
-      more: "Map & message form",
+      more: "Map & contact details",
     },
   },
 
@@ -218,14 +218,14 @@ export const en = {
       title: "Private dining & birthdays in Las Vegas.",
       inquireTitle: "Inquire About Private Dining",
       cta: "Plan your event",
-      inquireBody: "Tell us about your event and our team will follow up directly. Prefer to email? Write to",
+      inquireBody: "Call or email us about private dining, birthdays and special events. Share your preferred date, time and guest count so we can help you plan.",
     },
     events: {
       eyebrow: "Gather at Al Keif",
       title: "Game nights & private events.",
       emptyTitle: "Watching the game?",
       emptyDescription:
-        "Call with the teams and start time to check which sporting events we’re showing and ask about seating for your group.",
+        "Call or email us with the teams and start time to check which sporting events we’re showing and ask about seating for your group.",
       cta: "Explore Private Dining",
     },
     faq: {
@@ -242,8 +242,8 @@ export const en = {
       email: "Email",
       hoursTitle: "Hours",
       pacificTime: "Pacific Time",
-      sendMessageTitle: "Send a Message",
-      sendMessageBody: "Online table reservations are temporarily unavailable. This form is for general inquiries."
+      getInTouch: "Get in Touch",
+      contactIntro: "Whether you’re looking to reserve a table, plan a special occasion or simply have a question, our team is happy to help.",
     },
     legal: {
       legal: "Legal",
@@ -253,7 +253,7 @@ export const en = {
       privacyPolicy: {
         title: "Privacy Policy",
         intro: (legalName: string, name: string) =>
-          `${legalName} ("${name}," "we," "us") collects the information you provide when making a reservation, submitting a private dining inquiry, or contacting us: your name, phone number, email address, and any details you choose to share (allergies, special requests, event details).`,
+          `${legalName} ("${name}," "we," "us") collects the information you provide when making a reservation, asking about private dining, or contacting us: your name, phone number, email address, and any details you choose to share (allergies, special requests, event details).`,
         usageTitle: "How We Use Your Information",
         usageBody:
           "We use this information solely to fulfill reservations and inquiries, communicate with you about your visit or event, and improve our service. We do not sell guest data to third parties.",
@@ -268,7 +268,7 @@ export const en = {
         intro: (legalName: string) =>
           `By using this website you agree to use it only for lawful purposes. All content — text, photography, and design — is the property of ${legalName} unless otherwise noted, and may not be reproduced without permission.`,
         reservationsTitle: "Reservations",
-        reservationsBody: "Online table reservations are temporarily unavailable. See our cancellation policy on the",
+        reservationsBody: "Please call the restaurant directly to reserve a table. See our cancellation policy on the",
         reservationsLink: "FAQ page",
         liabilityTitle: "Limitation of Liability",
         liabilityBody:
@@ -438,7 +438,7 @@ export const en = {
       title: "Private Dining & Events",
       seoTitle: "Private Event & Birthday Venue in Las Vegas | Alkeif",
       description: (name: string) =>
-        `Plan a private event or birthday party at ${name} in Las Vegas. Send an inquiry, call ${site.contact.phoneDisplay} or message us on WhatsApp.`,
+        `Plan a private event or birthday party at ${name} in Las Vegas. Call ${site.contact.phoneDisplay}, email us or message us on WhatsApp.`,
     },
     events: {
       title: "Events",

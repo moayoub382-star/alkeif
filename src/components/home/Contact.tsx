@@ -49,6 +49,7 @@ export function Contact() {
           <div>
             <h3 className={label}>{dict.pages.locationContact.contactTitle}</h3>
             <div className="mt-4 space-y-1 text-base text-text-primary">
+              <p className="text-sm text-text-secondary">Call for table reservations</p>
               <a
                 href={`tel:${site.contact.phoneHref}`}
                 dir="ltr"

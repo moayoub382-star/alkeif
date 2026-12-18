@@ -73,6 +73,11 @@ try {
     assert.ok(html.includes("https://wa.me/" + business.telephone.slice(1)));
     assert.ok(html.includes(business.hasMap));
     assert.equal(business.hasMenu, "https://alkeiflv.com/menu");
+    assert.doesNotMatch(html, /<form\b|temporarily unavailable|message form|inquiry form/i, path);
+    const contacts = [...html.matchAll(/href="((?:tel|mailto):[^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(new Set(contacts), new Set([
+      "tel:+17026409999", "mailto:alkeifrestaurantandloungevegas@gmail.com",
+    ]), path);
     assert.equal(business.potentialAction, undefined);
     assert.equal(business.acceptsReservations, undefined);
     assert.doesNotMatch(html, /href="[^"]*\/reservations|ReserveAction/i);

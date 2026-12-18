@@ -1,3 +1,4 @@
+import { ContactActions } from "@/components/shared/ContactActions";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Media } from "@/components/ui/Media";
@@ -52,9 +53,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
             <div className="lg:col-span-6">
               <h2 className="text-headline font-display text-text-primary">{t.emptyTitle}</h2>
               <p className="mt-6 max-w-md text-base leading-[1.8] text-text-secondary md:text-lg">{t.emptyDescription}</p>
-              <ButtonLink href={`tel:${site.contact.phoneHref}`} className="mt-7">
-                Call {site.contact.phoneDisplay}
-              </ButtonLink>
+              <ContactActions />
               <ButtonLink href="/private-dining" variant="tertiary" arrow className="mt-4 block w-fit">
                 {t.cta}
               </ButtonLink>
@@ -82,6 +81,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
             ))}
           </ul>
         )}
+        {events.length > 0 && <ContactActions />}
       </Container>
     </>
   );

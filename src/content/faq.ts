@@ -30,6 +30,12 @@ export const faqItems: FaqItem[] = [
     linkLabel: { en: "Plan a game night" },
   },
   {
+    question: { en: "How do I reserve a table?" },
+    answer: { en: "For table reservations, please call Al Keif directly." },
+    href: `tel:${site.contact.phoneHref}`,
+    linkLabel: { en: site.contact.phoneDisplay },
+  },
+  {
     question: {
       en: "Are walk-ins welcome?",
     },
@@ -60,7 +66,7 @@ export const faqItems: FaqItem[] = [
       en: "Do you have private dining or event space?",
     },
     answer: {
-      en: "Yes — we host private events and group gatherings. Tell us about your plans through our private dining inquiry form and our team will follow up.",
+      en: "Yes — we host private events and group gatherings. Call or email our team with your preferred date and guest count.",
     },
     href: "/private-dining",
     linkLabel: { en: "Explore private dining" },
