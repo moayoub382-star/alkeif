@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // Match legacy links once, before rewriting clean URLs into the English route.
   async redirects() {
     return [
+      ...["/reservations", "/en/reservations", "/ar/reservations"].map(source => ({
+        source, destination: "/location-contact", permanent: false,
+      })),
       { source: "/en/:path((?!opengraph-image|twitter-image).*)", destination: "/:path", permanent: true },
       { source: "/en", destination: "/", permanent: true },
       { source: "/ar/:path*", destination: "/:path*", statusCode: 301 },

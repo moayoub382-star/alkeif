@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { Link } from "@/i18n/Link";
 import { useLocalizedPathname } from "@/i18n/useLocalizedPathname";
 import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
-import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { navLinks } from "./nav-links";
 import { MobileNav } from "./MobileNav";
@@ -136,11 +135,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4 xl:gap-6">
-            <div className="hidden md:block" inert={mobileOpen}>
-              <ButtonLink href="/reservations" className="px-6 py-2.5">
-                {dict.nav.reserve}
-              </ButtonLink>
-            </div>
             <button
               type="button"
               aria-label={mobileOpen ? dict.nav.closeMenu : dict.nav.openMenu}

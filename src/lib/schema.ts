@@ -25,17 +25,12 @@ export function restaurantJsonLd(locale: Locale) {
     name: site.name[locale],
     image: [pageUrl("/media/alkeif-dining-room.jpg"), pageUrl("/media/alkeif-lounge.jpg")],
     description: site.shortDescription[locale],
-    potentialAction: {
-      "@type": "ReserveAction",
-      target: pageUrl("/reservations"),
-    },
     logo: `${site.url}/brand/logo.png`,
     "@id": site.url,
     url: pageUrl("/"),
     telephone: site.contact.phoneHref,
     priceRange: site.priceRange,
     servesCuisine: [...site.cuisines],
-    acceptsReservations: true,
     address: {
       "@type": "PostalAddress",
       // schema.org's PostalAddress has no dedicated suite/unit field — the

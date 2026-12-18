@@ -6,7 +6,6 @@ const routes = [
   "/menu",
   "/our-story",
   "/gallery",
-  "/reservations",
   "/private-dining",
   "/events",
   "/location-contact",

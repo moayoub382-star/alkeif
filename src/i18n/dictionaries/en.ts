@@ -6,8 +6,7 @@ export const en = {
     skipToContent: "Skip to content",
     optional: "(optional)",
     home: "Home",
-    reserveATable: "Reserve a Table",
-    reserveATableAria: "Reserve a table for dinner",
+    contactUs: "Contact Us",
     callAria: (name: string, phone: string) => `Call ${name} at ${phone}`,
     callUs: "Call",
     viewMenu: "View Menu",
@@ -143,10 +142,9 @@ export const en = {
       body: "Planning a birthday, a celebration or a group gathering? Tell us about it and our team will help you plan it.",
     },
     reserve: {
-      eyebrow: "Reservations",
-      title: "Your table\nawaits.",
-      body: `Reservations open ${site.reservations.maxAdvanceDays} days out. Call to check same-day availability.`,
-      cta: "Reserve a Table",
+      eyebrow: "Plan Your Visit",
+      title: "See you\nat Al Keif.",
+      body: "Have a question about your visit? Get in touch with our team.",
       groups: "Planning a group event? Private dining",
       imageAlt: "A marble table in the ALKEIF lounge, set with a gold lamp and the menu",
     },
@@ -245,9 +243,7 @@ export const en = {
       hoursTitle: "Hours",
       pacificTime: "Pacific Time",
       sendMessageTitle: "Send a Message",
-      sendMessageBody: "For reservations, use the",
-      sendMessageLink: "reservations page",
-      sendMessageSuffix: "instead — you'll get a faster answer.",
+      sendMessageBody: "Online table reservations are temporarily unavailable. This form is for general inquiries."
     },
     legal: {
       legal: "Legal",
@@ -272,7 +268,7 @@ export const en = {
         intro: (legalName: string) =>
           `By using this website you agree to use it only for lawful purposes. All content — text, photography, and design — is the property of ${legalName} unless otherwise noted, and may not be reproduced without permission.`,
         reservationsTitle: "Reservations",
-        reservationsBody: "Online requests require staff confirmation. See our cancellation policy on the",
+        reservationsBody: "Online table reservations are temporarily unavailable. See our cancellation policy on the",
         reservationsLink: "FAQ page",
         liabilityTitle: "Limitation of Liability",
         liabilityBody:
@@ -405,7 +401,7 @@ export const en = {
     eyebrow: "Something went wrong",
     title: "We hit a snag on our end.",
     descriptionBefore: "Please try again, or call us directly at ",
-    descriptionAfter: " for a time-sensitive reservation.",
+    descriptionAfter: " for urgent questions.",
     tryAgain: "Try Again",
     backHome: "Back to Home",
   },
@@ -413,7 +409,7 @@ export const en = {
   meta: {
     siteTitleDefault: (name: string) => `${name} | Las Vegas Dining & Hookah`,
     siteDescription: (name: string) =>
-      `Visit ${name} in Las Vegas for late-night international fusion, handcrafted smoothies, fresh coffee and hookah. Request a table.`,
+      `Visit ${name} in Las Vegas for late-night international fusion, handcrafted smoothies, fresh coffee and hookah. Plan your visit.`,
     menu: {
       title: "Menu",
       seoTitle: "Food, Coffee & Hookah Menu | Alkeif Las Vegas",
@@ -454,7 +450,7 @@ export const en = {
       title: "FAQ",
       seoTitle: "FAQ | Alkeif Restaurant & Lounge Las Vegas",
       description: (name: string) =>
-        `Answers about hours, location, reservations, private events and dining at ${name}, ${street}, ${site.address.city}.`,
+        `Answers about hours, location, walk-ins, private events and dining at ${name}, ${street}, ${site.address.city}.`,
     },
     locationContact: {
       title: "Location & Hours",

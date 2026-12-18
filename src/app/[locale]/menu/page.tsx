@@ -130,8 +130,8 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
 
           <div className="py-14 text-center md:py-20">
             <p className="mx-auto max-w-sm text-sm leading-relaxed text-text-muted">{t.allergyNote}</p>
-            <ButtonLink href="/reservations" arrow ariaLabel={dict.common.reserveATableAria} className="mt-8 px-9 py-4">
-              {dict.common.reserveATable}
+            <ButtonLink href="/location-contact" arrow className="mt-8 px-9 py-4">
+              {dict.common.contactUs}
             </ButtonLink>
           </div>
         </div>

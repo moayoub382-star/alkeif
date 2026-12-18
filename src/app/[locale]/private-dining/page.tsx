@@ -77,8 +77,8 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
       <Container className="grid gap-10 py-10 md:grid-cols-2 md:gap-14 md:py-16">
         <section id="birthdays" className="scroll-mt-28">
           <h2 className="font-display text-3xl">Birthday dinners</h2>
-          <p className="my-5 leading-relaxed text-text-secondary">For a birthday dinner, request a table and mention the occasion. For a larger celebration, choose Birthday on the inquiry form and include your guest count.</p>
-          <ButtonLink href="/reservations" variant="secondary">Request a table</ButtonLink>
+          <p className="my-5 leading-relaxed text-text-secondary">For a birthday dinner, contact us about your plans. For a larger celebration, choose Birthday on the inquiry form and include your guest count.</p>
+          <ButtonLink href="/location-contact" variant="secondary">{dict.common.contactUs}</ButtonLink>
         </section>
         <section id="venue" className="scroll-mt-28">
           <h2 className="font-display text-3xl">Venue rental inquiries</h2>

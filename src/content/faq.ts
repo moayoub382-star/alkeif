@@ -31,19 +31,13 @@ export const faqItems: FaqItem[] = [
   },
   {
     question: {
-      en: "Do I need a reservation, or are walk-ins welcome?",
+      en: "Are walk-ins welcome?",
     },
     answer: {
       en: site.walkInPolicy.en,
     },
-    href: "/reservations",
-    linkLabel: { en: "Reserve a table" },
-  },
-  {
-    question: { en: "Does submitting the form confirm my reservation?" },
-    answer: { en: `No. Your request goes to our team for review. Please wait for confirmation by phone or email. For time-sensitive requests call ${site.contact.phoneDisplay}.` },
-    href: "/reservations",
-    linkLabel: { en: "Request a table" },
+    href: "/location-contact",
+    linkLabel: { en: "Contact Us" },
   },
   {
     question: { en: "Is there a dress code?" },
@@ -80,7 +74,7 @@ export const faqItems: FaqItem[] = [
   {
     question: { en: "Can you accommodate a special occasion?" },
     answer: {
-      en: "Absolutely — note it when you book (birthday, anniversary, or other celebration) and let us know how we can celebrate with you. Contact us to check what is possible for your date.",
+      en: "Contact us about your birthday, anniversary or other celebration to check what is possible for your date.",
     },
   },
   {

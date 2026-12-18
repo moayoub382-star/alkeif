@@ -8,7 +8,6 @@ import { OpenStatus } from "@/components/shared/OpenStatus";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Link } from "@/i18n/Link";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 import { weekHours } from "@/lib/hours";
@@ -71,14 +70,6 @@ export default async function LocationContactPage({ params }: { params: Promise<
                   <dd className="min-w-0 break-words">
                     <a href={`tel:${site.contact.phoneHref}`} dir="ltr" className="hover:text-accent">
                       {site.contact.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex gap-4">
-                  <dt className="w-32 shrink-0 text-text-muted">{t.reservationsLabel}</dt>
-                  <dd className="min-w-0 break-words">
-                    <a href={`tel:${site.contact.reservationsPhoneHref}`} dir="ltr" className="hover:text-accent">
-                      {site.contact.reservationsPhoneDisplay}
                     </a>
                   </dd>
                 </div>
@@ -146,11 +137,7 @@ export default async function LocationContactPage({ params }: { params: Promise<
         <Container className="mx-auto max-w-2xl">
           <h2 className="text-headline font-display text-text-primary">{t.sendMessageTitle}</h2>
           <p className="mt-4 text-base leading-relaxed text-text-secondary">
-            {t.sendMessageBody}{" "}
-            <Link href="/reservations" className="underline underline-offset-4 hover:text-accent">
-              {t.sendMessageLink}
-            </Link>{" "}
-            {t.sendMessageSuffix}
+            {t.sendMessageBody}
           </p>
           <div className="mt-10">
             <ContactForm />

@@ -110,17 +110,16 @@ export function Hero() {
         </p>
 
         {/*
-         * Reserve first, Menu second. Side by side from ~330px up (each
+         * Contact first, Menu second. Side by side from ~330px up (each
          * button grows to share the row); on narrower phones flex-wrap
          * stacks them full-width instead of squeezing the labels.
          */}
         <div className="mt-6 flex flex-wrap gap-3 motion-safe:animate-fade-up [animation-delay:320ms] md:mt-7 md:gap-4">
           <ButtonLink
-            href="/reservations"
-            ariaLabel={dict.common.reserveATableAria}
+            href="/location-contact"
             className="grow basis-36 whitespace-nowrap px-6 py-4 text-[15px] sm:grow-0 sm:px-10"
           >
-            {dict.common.reserveATable}
+            {dict.common.contactUs}
           </ButtonLink>
           <ButtonLink
             href="/menu"

@@ -115,7 +115,6 @@ try {
   console.log("\n— Sending through local SMTP —");
 
   for (const [label, path, body] of [
-    ["reservation", "/api/reservations", reservation],
     ["contact", "/api/contact", contact],
     ["private-dining", "/api/private-dining", privateDining],
   ]) {
@@ -126,7 +125,6 @@ try {
     const mail = received[before];
     check(received.length === before + 1, `${label}: exactly one email arrived`);
     if (!mail) continue;
-    if (label === "reservation") check(r.json.status === "pending" && mail.text.includes(r.json.confirmationNumber), "pending request ID matches inbox");
     if (label === "private-dining") check(mail.text.includes(r.json.referenceNumber), "event reference matches inbox");
     check(mail.to?.text === NOTIFY, `${label}: sent to NOTIFY_EMAIL`);
     check(mail.replyTo?.value?.[0]?.address === GUEST, `${label}: Reply-To is the guest`);
@@ -155,9 +153,7 @@ try {
     ["/api/contact", { ...contact, message: "x".repeat(50000) }, 400],
     ["/api/private-dining", { ...privateDining, preferredDate: "2001-01-01" }, 422],
     ["/api/private-dining", { ...privateDining, guestCount: -1 }, 400],
-    ["/api/reservations", { ...reservation, time: "08:00" }, 422],
-    ["/api/reservations", { ...reservation, partySize: 13 }, 400],
-    ["/api/reservations", { ...reservation, date: "2001-01-01" }, 422],
+    ["/api/reservations", reservation, 403],
   ]) {
     const response = await post(A, path, body);
     check(response.status === status && received.length === before, path + " rejects invalid input without sending (" + status + ")");
@@ -190,10 +186,10 @@ const serverB = startNext(3102, blankEnv);
 try {
   await waitFor(`${B}/en`);
   console.log("\n— Email env vars missing —");
-  const r = await post(B, "/api/reservations", reservation);
-  check(r.status === 500, `reservation with no SMTP config → 500, never a fake success (got ${r.status})`);
+  const r = await post(B, "/api/contact", contact);
+  check(r.status === 500, `contact with no SMTP config → 500, never a fake success (got ${r.status})`);
   await sleep(300);
-  check(/\[email\] reservation: NOT SENT — Email is not configured: missing environment variable\(s\) SMTP_HOST/.test(serverB.getLog()), "server log names the missing variables");
+  check(/\[email\] contact: NOT SENT — Email is not configured: missing environment variable\(s\) SMTP_HOST/.test(serverB.getLog()), "server log names the missing variables");
 } finally {
   stopNext(serverB.child);
 }

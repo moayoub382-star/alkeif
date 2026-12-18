@@ -35,6 +35,12 @@ try {
   const sitemap = await (await get("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
   assert.ok(paths.includes("/") && paths.includes("/menu"));
+  assert.ok(!paths.includes("/reservations"));
+  for (const path of ["/reservations", "/en/reservations", "/ar/reservations"]) {
+    const response = await get(path);
+    assert.equal(response.status, 307);
+    assert.equal(new URL(response.headers.get("location"), origin).pathname, "/location-contact");
+  }
   const pages = new Map();
   const descriptions = new Set();
   const titles = new Set();
@@ -67,7 +73,9 @@ try {
     assert.ok(html.includes("https://wa.me/" + business.telephone.slice(1)));
     assert.ok(html.includes(business.hasMap));
     assert.equal(business.hasMenu, "https://alkeiflv.com/menu");
-    assert.equal(business.potentialAction.target, "https://alkeiflv.com/reservations");
+    assert.equal(business.potentialAction, undefined);
+    assert.equal(business.acceptsReservations, undefined);
+    assert.doesNotMatch(html, /href="[^"]*\/reservations|ReserveAction/i);
     const types = schemas.map(s => s["@type"]);
     assert.ok(types.includes("Restaurant"), path);
     if (path === "/menu") {

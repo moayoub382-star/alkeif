@@ -39,20 +39,14 @@ function BarButtons() {
           <BrandIcon icon={siWhatsapp} size={22} />
         </a>
       )}
-      <ButtonLink href="/reservations" ariaLabel={dict.common.reserveATableAria} className="flex-1 px-2">
-        {dict.common.reserveATable}
+      <ButtonLink href="/location-contact" className="flex-1 px-2">
+        {dict.common.contactUs}
       </ButtonLink>
     </>
   );
 }
 
-/**
- * Persistent Reserve/Call bar for small screens. It stays out of the way of
- * the moments that already ask for a reservation: on the homepage it is
- * hidden over the opening scene and again over the closing reservation scene
- * (the hero and #reserve-cta carry their own prominent button), and it is
- * never shown on the reservations page itself.
- */
+/** Keep the mobile contact bar clear of the homepage contact buttons. */
 export function StickyReserveBar() {
   const pathname = useLocalizedPathname();
   const isHome = pathname === "/";
@@ -78,7 +72,6 @@ export function StickyReserveBar() {
     };
   }, [isHome]);
 
-  if (pathname === "/reservations") return null;
   const hidden = isHome && (!pastHero || overCta);
 
   return (
@@ -98,7 +91,7 @@ export function StickyReserveBar() {
         </div>
       </div>
       {/* Also hidden via a CSS :has() rule (globals.css) whenever the mobile
-          menu is open — that panel carries its own Reservations entry. */}
+          menu is open. */}
       <div
         data-hidden={hidden ? "true" : "false"}
         inert={hidden}

@@ -11,12 +11,6 @@ import { OpenStatus } from "@/components/shared/OpenStatus";
 import { interior } from "@/content/media";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
-/**
- * The closing scene. The button goes to the real reservation page and its
- * live availability/validation flow (src/app/api/reservations) — nothing here
- * is a stand-in. Groups are pointed at Private Dining, the only homepage
- * mention of it now that its own section is gone.
- */
 export function ReserveCta() {
   const dict = useDictionary();
   const t = dict.home.reserve;
@@ -54,12 +48,11 @@ export function ReserveCta() {
         </Reveal>
         <Reveal variant="fade-up" delay={120} className="mt-10">
           <ButtonLink
-            href="/reservations"
+            href="/location-contact"
             arrow
-            ariaLabel={dict.common.reserveATableAria}
             className="px-10 py-4 text-[15px]"
           >
-            {t.cta}
+            {dict.common.contactUs}
           </ButtonLink>
         </Reveal>
         <Reveal variant="fade" delay={170} className="mt-8 flex flex-col items-center gap-5 text-sm text-text-secondary">
