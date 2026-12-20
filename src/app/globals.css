@@ -283,6 +283,14 @@ p {
   transition: none;
 }
 
+/* Arming offscreen elements is a setup step. Only animate their entrance. */
+[data-motion-ready][data-reveal-in="false"],
+[data-motion-ready][data-reveal-in="false"] > :is([data-mask-inner], [data-image-inner]),
+[data-motion-ready][data-reveal-in="false"] > [data-image-inner] > *,
+[data-motion-ready][data-words="view"][data-in="false"] [data-word] {
+  transition: none;
+}
+
 [data-reveal] {
   opacity: 0;
 }
