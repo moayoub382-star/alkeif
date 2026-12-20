@@ -32,6 +32,7 @@ try {
   }
   const robots = await (await get("/robots.txt")).text();
   assert.match(robots, /Sitemap: https:\/\/alkeiflv\.com\/sitemap.xml/);
+  assert.match(robots, /User-Agent: \*[\s\S]*Allow: \/[\s\S]*Disallow: \/api\//i);
   const sitemap = await (await get("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
   assert.ok(paths.includes("/") && paths.includes("/menu"));
@@ -72,7 +73,31 @@ try {
     assert.ok(html.includes("tel:" + business.telephone));
     assert.ok(html.includes("https://wa.me/" + business.telephone.slice(1)));
     assert.ok(html.includes(business.hasMap));
-    assert.equal(business.hasMenu, "https://alkeiflv.com/menu");
+    const website = schemas.find(s => s["@type"] === "WebSite");
+    const page = schemas.find(s => s["@id"]?.endsWith("#webpage"));
+    const trail = schemas.find(s => s["@type"] === "BreadcrumbList");
+    const ids = schemas.map(s => s["@id"]);
+    assert.ok(ids.every(Boolean) && new Set(ids).size === ids.length, path);
+    assert.equal(schemas.filter(s => s["@type"] === "Restaurant").length, 1);
+    assert.equal(website.publisher["@id"], business["@id"]);
+    assert.equal(page.isPartOf["@id"], website["@id"]);
+    assert.equal(page.about["@id"], business["@id"]);
+    assert.equal(new URL(page.url).href, new URL(canonical).href);
+    assert.equal(business.hasMenu["@id"], "https://alkeiflv.com/menu#menu");
+    if (path === "/") assert.equal(page.mainEntity["@id"], business["@id"]);
+    if (path !== "/" && !path.startsWith("/legal/")) {
+      assert.equal(page.breadcrumb["@id"], trail["@id"]);
+      assert.equal(trail.itemListElement.at(-1).item, page.url);
+    }
+    if (path === "/faq") assert.equal(page.mainEntity.length, (html.match(/<summary\b/g) ?? []).length);
+    if (path === "/menu") {
+      const menu = schemas.find(s => s["@type"] === "Menu");
+      assert.equal(page.mainEntity["@id"], menu["@id"]);
+      assert.equal(menu.mainEntityOfPage["@id"], page["@id"]);
+      for (const section of menu.hasMenuSection) {
+        assert.ok(html.includes('id="' + new URL(section.url).hash.slice(1) + '"'));
+      }
+    }
     assert.doesNotMatch(html, /<form\b|temporarily unavailable|message form|inquiry form/i, path);
     if (path.startsWith("/legal/")) {
       const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
@@ -84,7 +109,7 @@ try {
       "tel:+17026409999", "mailto:alkeifrestaurantandloungevegas@gmail.com",
     ]), path);
     assert.equal(business.potentialAction, undefined);
-    assert.equal(business.acceptsReservations, undefined);
+    assert.equal(business.acceptsReservations, true);
     assert.doesNotMatch(html, /href="[^"]*\/reservations|ReserveAction/i);
     const types = schemas.map(s => s["@type"]);
     assert.ok(types.includes("Restaurant"), path);

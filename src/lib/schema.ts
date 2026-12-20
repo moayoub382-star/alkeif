@@ -1,7 +1,7 @@
 import { pageUrl } from "@/lib/url";
 import { site } from "@/content/site";
 import { happyHour, menuCategories } from "@/content/menu";
-import type { FaqItem } from "@/content/types";
+import { faqItems } from "@/content/faq";
 import type { Locale } from "@/i18n/config";
 
 // Structured data builders — PRD Section 14.7 / 26.
@@ -48,7 +48,9 @@ export function restaurantJsonLd(locale: Locale) {
       longitude: site.address.lng,
     },
     hasMap: site.address.mapsUrl,
-    hasMenu: pageUrl("/menu"),
+    hasMenu: { "@id": menuId },
+    acceptsReservations: true,
+    email: site.contact.email,
     // One spec entry per service period (a day with two — like Sunday's
     // brunch and dinner — gets two entries). `closes` earlier than `opens`
     // (e.g. 17:00 -> 01:00) is valid schema.org and is understood as
@@ -70,10 +72,13 @@ export function menuJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "Menu",
+    "@id": menuId,
+    mainEntityOfPage: { "@id": pageId("/menu") },
     name: `${site.name[locale]} Menu`,
     url: pageUrl("/menu"),
     hasMenuSection: menuCategories.map((cat) => ({
       "@type": "MenuSection",
+      url: pageUrl(`/menu#${cat.slug}`),
       name: cat.name[locale],
       hasMenuItem: cat.items.map((item) => ({
         "@type": "MenuItem",
@@ -98,37 +103,65 @@ export function menuJsonLd(locale: Locale) {
   };
 }
 
-export function faqJsonLd(items: FaqItem[], locale: Locale) {
+// Keep the established restaurant identifier. The website, pages and menu
+// have distinct fragment IDs even where they share a canonical URL.
+const websiteId = `${site.url}/#website`;
+const menuId = `${pageUrl("/menu")}#menu`;
+const pageId = (path: string) => `${pageUrl(path)}${path === "/" ? "/" : ""}#webpage`;
+
+export function websiteJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question[locale],
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer[locale],
-      },
-    })),
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: site.name[locale],
+    url: site.url,
+    inLanguage: locale,
+    publisher: { "@id": site.url },
   };
 }
 
-/**
- * `name` is a plain string, already resolved to the page's active locale by
- * the caller (via `dict.*`) — unlike menuJsonLd/faqJsonLd, these labels
- * aren't sourced from LocalizedText content data, so there's nothing to
- * re-resolve here. `locale` is kept for a stable call signature.
- */
+export function pageJsonLd(path: string, name: string, locale: Locale, breadcrumb: boolean) {
+  const page = {
+    "@context": "https://schema.org",
+    "@id": pageId(path),
+    "@type": "WebPage",
+    name,
+    url: pageUrl(path),
+    inLanguage: locale,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": site.url },
+    ...(breadcrumb && { breadcrumb: { "@id": `${pageUrl(path)}#breadcrumb` } }),
+  };
+
+  switch (path) {
+    case "/": return { ...page, mainEntity: { "@id": site.url } };
+    case "/our-story": return { ...page, "@type": "AboutPage" };
+    case "/location-contact": return { ...page, "@type": "ContactPage" };
+    case "/gallery": return { ...page, "@type": "ImageGallery" };
+    case "/menu": return { ...page, mainEntity: { "@id": menuId } };
+    case "/faq":
+      return {
+        ...page,
+        "@type": "FAQPage",
+        mainEntity: faqItems.map(item => ({
+          "@type": "Question",
+          name: item.question[locale],
+          acceptedAnswer: { "@type": "Answer", text: item.answer[locale] },
+        })),
+      };
+    default: return page;
+  }
+}
+
 export function breadcrumbJsonLd(items: { name: string; href: string }[], locale: Locale) {
   void locale;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: item.name,
-      item: pageUrl(item.href),
+    "@id": `${pageUrl(items[items.length - 1].href)}#breadcrumb`,
+    itemListElement: items.map(({ name, href }, index) => ({
+      "@type": "ListItem", position: index + 1, name, item: pageUrl(href),
     })),
   };
 }

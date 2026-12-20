@@ -1,4 +1,3 @@
-import { Analytics } from "@/components/seo/Analytics";
 import { pageUrl } from "@/lib/url";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -12,7 +11,8 @@ import { DictionaryProvider } from "@/i18n/DictionaryProvider";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { site } from "@/content/site";
-import { restaurantJsonLd } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { websiteJsonLd, restaurantJsonLd } from "@/lib/schema";
 
 const fraunces = localFont({
   src: "../../fonts/fraunces-latin-full-normal.woff2",
@@ -86,15 +86,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-text-primary">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd(locale)) }}
-        />
+        <JsonLd data={restaurantJsonLd(locale)} />
+        <JsonLd data={websiteJsonLd(locale)} />
         <DictionaryProvider locale={locale}>
           <a href="#main-content" className="skip-link">
             {dict.common.skipToContent}
           </a>
-          <Analytics />
           <Header />
           <main id="main-content" className="flex-1">
             {children}

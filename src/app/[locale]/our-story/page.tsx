@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/Link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -6,9 +7,8 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { PageSchema } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { restaurant } from "@/content/media";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -34,15 +34,7 @@ export default async function OurStoryPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd(
-          [
-            { name: dict.common.home, href: "/" },
-            { name: dict.meta.ourStory.title, href: "/our-story" },
-          ],
-          locale
-        )}
-      />
+      <PageSchema path="/our-story" name={dict.meta.ourStory.title} locale={locale} home={dict.common.home} />
 
       <PageHero eyebrow={t.eyebrow} title={t.title} />
 
@@ -68,6 +60,10 @@ export default async function OurStoryPage({ params }: { params: Promise<{ local
               </p>
               <Reveal variant="blur" delay={150}>
                 <p className="mt-10 max-w-md text-base leading-[1.8] text-text-secondary md:text-lg">{t.philosophyP2}</p>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-primary underline underline-offset-4">
+                  <Link href="/menu">Explore the menu</Link>
+                  <Link href="/gallery">Inside Al Keif</Link>
+                </div>
               </Reveal>
             </div>
           </div>

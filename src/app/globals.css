@@ -270,8 +270,19 @@ p {
  * Reveal primitives (src/components/ui/Reveal.tsx, RevealText.tsx)
  * ------------------------------------------------------------------ */
 
-/* Hidden until the [data-reveal-in] flag is set by IntersectionObserver in
-   useReveal. */
+/* Server HTML is visible until useReveal observes an offscreen element.
+   Keep keyboard focus visible even before its entrance transition. */
+:is([data-reveal-in], [data-words="view"]):is(:not([data-motion-ready]), :focus-within),
+[data-reveal-in]:is(:not([data-motion-ready]), :focus-within) > :is([data-mask-inner], [data-image-inner]),
+[data-reveal-in]:not([data-motion-ready]) > [data-image-inner] > *,
+[data-words="view"]:not([data-motion-ready]) [data-word] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: none;
+  transition: none;
+}
+
 [data-reveal] {
   opacity: 0;
 }

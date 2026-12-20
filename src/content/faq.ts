@@ -7,7 +7,7 @@ import type { FaqItem } from "./types";
 export const faqItems: FaqItem[] = [
   {
     question: { en: "How late is Al Keif open?" },
-    answer: { en: `${hoursSummary}, Las Vegas time. Closing times are the following morning.` },
+    answer: { en: `${hoursSummary}, Las Vegas time. Closing times are the following morning. For late-night dining, call ahead to check kitchen availability.` },
     href: "/location-contact",
     linkLabel: { en: `Get directions to ${street}` },
   },
@@ -19,7 +19,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     question: { en: "What kind of food and drinks are on the menu?" },
-    answer: { en: "Our international fusion menu includes sharing platters, burgers, pasta and desserts, alongside fresh coffee and handcrafted smoothies." },
+    answer: { en: "Our international fusion menu includes burgers, pasta and desserts such as tiramisu and chocolate lava cake. Drinks include hot and iced coffee and handcrafted fruit smoothies." },
     href: "/menu",
     linkLabel: { en: "Browse dishes and prices" },
   },
@@ -82,6 +82,14 @@ export const faqItems: FaqItem[] = [
     answer: {
       en: "Contact us about your birthday, anniversary or other celebration to check what is possible for your date.",
     },
+    href: "/private-dining#birthdays",
+    linkLabel: { en: "Plan a birthday dinner" },
+  },
+  {
+    question: { en: "Where is Al Keif in Las Vegas?" },
+    answer: { en: `Find us at ${street}, Las Vegas, NV ${site.address.zip}. ${site.address.landmark.en}` },
+    href: "/location-contact",
+    linkLabel: { en: "View the map and hours" },
   },
   {
     question: { en: "Is the restaurant accessible?" },

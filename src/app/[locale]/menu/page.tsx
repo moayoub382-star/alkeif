@@ -1,14 +1,15 @@
+import { Link } from "@/i18n/Link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { JsonLd, PageSchema } from "@/components/seo/JsonLd";
 import { MenuNav } from "@/components/shared/MenuNav";
 import { happyHour, menuCategories } from "@/content/menu";
 import { pageMetadata } from "@/lib/metadata";
 import { PricePair } from "@/components/shared/MenuPrices";
-import { menuJsonLd, breadcrumbJsonLd } from "@/lib/schema";
+import { menuJsonLd } from "@/lib/schema";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, type Locale } from "@/i18n/config";
 
@@ -39,15 +40,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <JsonLd data={menuJsonLd(locale)} />
-      <JsonLd
-        data={breadcrumbJsonLd(
-          [
-            { name: dict.common.home, href: "/" },
-            { name: dict.meta.menu.title, href: "/menu" },
-          ],
-          locale
-        )}
-      />
+      <PageSchema path="/menu" name={dict.meta.menu.title} locale={locale} home={dict.common.home} />
 
       <PageHero size="compact" eyebrow={t.eyebrow} title={t.title} />
 
@@ -130,6 +123,10 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
 
           <div className="py-14 text-center md:py-20">
             <p className="mx-auto max-w-sm text-sm leading-relaxed text-text-muted">{t.allergyNote}</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm text-primary underline underline-offset-4">
+              <Link href="/location-contact">Hours & directions</Link>
+              <Link href="/private-dining">Group dining</Link>
+            </div>
             <ButtonLink href="/location-contact" arrow className="mt-8 px-9 py-4">
               {dict.common.contactUs}
             </ButtonLink>

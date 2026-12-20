@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { Email, LegalArticle, Phone } from "../LegalArticle";
 import { Link } from "@/i18n/Link";
@@ -24,6 +25,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const dict = getDictionary(locale);
   return (
     <LegalArticle title={dict.meta.terms.title}>
+      <PageSchema path="/legal/terms" name={dict.meta.terms.title} locale={locale} />
       <p>
         These terms cover your use of the {site.name[locale]} website to browse our menu, plan a
         visit and contact the restaurant. Please use the site lawfully and avoid interfering with

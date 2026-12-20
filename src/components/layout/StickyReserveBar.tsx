@@ -15,6 +15,7 @@ const barLayoutClass = "flex items-stretch gap-2 border-t border-border p-3 lg:h
 const barPadding = { paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" };
 
 function BarButtons() {
+  const onContactPage = useLocalizedPathname() === "/location-contact";
   const dict = useDictionary();
   const locale = useLocale();
   return (
@@ -39,8 +40,8 @@ function BarButtons() {
           <BrandIcon icon={siWhatsapp} size={22} />
         </a>
       )}
-      <ButtonLink href="/location-contact" className="flex-1 px-2">
-        {dict.common.contactUs}
+      <ButtonLink href={onContactPage ? site.address.mapsUrl : "/location-contact"} className="flex-1 px-2">
+        {onContactPage ? dict.common.getDirections : dict.common.contactUs}
       </ButtonLink>
     </>
   );

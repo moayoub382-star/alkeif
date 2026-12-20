@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/Link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
@@ -7,9 +8,8 @@ import { SocialLinks } from "@/components/shared/SocialLinks";
 import { OpenStatus } from "@/components/shared/OpenStatus";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactActions } from "@/components/shared/ContactActions";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { PageSchema } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { weekHours } from "@/lib/hours";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -37,15 +37,7 @@ export default async function LocationContactPage({ params }: { params: Promise<
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd(
-          [
-            { name: dict.common.home, href: "/" },
-            { name: dict.meta.locationContact.title, href: "/location-contact" },
-          ],
-          locale
-        )}
-      />
+      <PageSchema path="/location-contact" name={dict.meta.locationContact.title} locale={locale} home={dict.common.home} />
 
       <PageHero eyebrow={t.eyebrow} title={t.title} />
 
@@ -107,7 +99,7 @@ export default async function LocationContactPage({ params }: { params: Promise<
               {/* Live: evaluated on the client, in Las Vegas time (this page
                   is statically generated, so it can't be computed here). */}
               <OpenStatus className="mt-3 text-sm text-text-secondary" />
-              <p className="mt-1 text-xs text-text-muted">{t.pacificTime}</p>
+              <p className="mt-1 text-xs text-text-muted">{t.pacificTime} · Closing times are the following morning. Call ahead for kitchen hours.</p>
               <table className="mt-5 w-full text-sm">
                 <caption className="sr-only">{t.hoursTitle}</caption>
                 <tbody>
@@ -149,6 +141,11 @@ export default async function LocationContactPage({ params }: { params: Promise<
             </a>.
           </p>
           <ContactActions />
+          <p className="mt-6 text-sm text-text-secondary">
+            Planning a group visit? Explore{" "}
+            <Link className="underline underline-offset-4" href="/private-dining">private dining</Link> or{" "}
+            <Link className="underline underline-offset-4" href="/events">game nights</Link>.
+          </p>
         </Container>
       </section>
     </>

@@ -132,6 +132,7 @@ export function Hero() {
 
         <Link
           href="/menu#hookah"
+          data-offer="happy-hour"
           className="group mt-5 flex w-fit flex-wrap items-center gap-x-5 gap-y-1 rounded-md border border-[#e9c98a]/60 bg-[#172e68]/95 px-4 py-3 text-white transition-colors hover:bg-[#254586] md:px-6 md:py-4"
         >
           <strong className="font-display text-[clamp(1.35rem,5.9vw,2rem)] leading-tight">

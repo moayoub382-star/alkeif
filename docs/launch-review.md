@@ -64,7 +64,7 @@ Mobile menu performance varied from 76 to 100 (median 100). The first run includ
 | 4 | Title differs from Google profile | Pending profile comparison. The homepage title begins with Alkeif Restaurant & Lounge. Verify exact spelling and spacing against signage and the claimed profile. |
 | 5 | Inadequate targeting | Addressed for confirmed services. Additional geographic and cuisine claims deferred. |
 | 6 | Too few website reviews | Pending permission or a licensed feed for genuine attributed reviews. No fabricated endorsements or rating markup. |
-| 7 | Missing FAQ | Addressed. Twelve questions on /faq plus matching FAQPage data. Rich results are not guaranteed. |
+| 7 | Missing FAQ | Addressed. Thirteen questions on /faq plus matching FAQPage data. Rich results are not guaranteed. |
 | 8 | Four Google reviews | Historical count only. Check the claimed profile, obtain an official review link and invite all guests equally after visits. No incentives, gating or pressure for positive ratings. |
 | 9 | Yelp name inconsistent | External. Verify the existing listing and correct its name from the approved record. Follow Yelp’s no-solicitation guidance. |
 | 10 | Missing MapQuest | External. Search by address and phone, claim or correct an existing pin before submitting a new record. |
@@ -88,9 +88,7 @@ Mobile menu performance varied from 76 to 100 (median 100). The first run includ
 
 Use delegated access to Google Business Profile, Search Console, GA4, Apple Business Connect, Yelp, MapQuest and YP. Confirm primary and secondary categories, duplicate records, official name, phone, hours, map pin and special hours. Use the canonical site, menu and contact URLs and real photos. Track profile links with consistent campaign tags. Do not publish listing changes before owner approval.
 
-For Search Console use DNS verification or GOOGLE_SITE_VERIFICATION (HTML content token). After authorized release inspect /, /menu, /location-contact and /private-dining, submit https://alkeiflv.com/sitemap.xml and monitor indexing, enhancements, local queries and field Core Web Vitals. Run Google’s Rich Results Test and Schema Markup Validator on the public URLs. Local structural checks do not validate Google eligibility.
-
-GA4 is optional and disabled by default. Set NEXT_PUBLIC_GA4_ID before building. The approved consent manager must set window.alkeifAnalyticsConsent to true only after opt-in, or false on withdrawal, then dispatch new Event("alkeif:consent") on window. Reapply stored consent on each page load. Test consent withdrawal and cookie handling before enabling it. Check page_view, phone_click, directions_click and whatsapp_click in DebugView. Email clicks and completed bookings are not measured by the current integration. Former form lead events are inactive.
+Management confirmed the deployed 16491fe homepage is indexed, Search Console is verified and the sitemap was submitted. The live deployment follows development/guest-experience. Future pushes to that branch require release approval. See [search discovery](search-discovery.md) for crawler controls, Bing, IndexNow and optional GA4 setup. The footer consent interface replaces the previous external consent event contract.
 
 ## Deployment and rollback
 

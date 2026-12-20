@@ -1,11 +1,11 @@
+import { Link } from "@/i18n/Link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { PageSchema } from "@/components/seo/JsonLd";
 import { ContactActions } from "@/components/shared/ContactActions";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { interior } from "@/content/media";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -32,15 +32,7 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd(
-          [
-            { name: dict.common.home, href: "/" },
-            { name: dict.meta.privateDining.title, href: "/private-dining" },
-          ],
-          locale
-        )}
-      />
+      <PageSchema path="/private-dining" name={dict.meta.privateDining.title} locale={locale} home={dict.common.home} />
 
       <PageHero
         tone="night"
@@ -77,7 +69,7 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
       <Container className="grid gap-10 py-10 md:grid-cols-2 md:gap-14 md:py-16">
         <section id="birthdays" className="scroll-mt-28">
           <h2 className="font-display text-3xl">Birthday dinners</h2>
-          <p className="my-5 leading-relaxed text-text-secondary">Call us to reserve a table for a birthday dinner. For a larger celebration, call or email our team with your preferred date and guest count.</p>
+          <p className="my-5 leading-relaxed text-text-secondary"><a className="underline underline-offset-4" href={`tel:${site.contact.phoneHref}`}>Call us</a> to reserve a table for a birthday dinner. For a larger celebration, <a className="underline underline-offset-4" href={`mailto:${site.contact.email}`}>email our team</a> with your preferred date and guest count.</p>
           <ButtonLink href="/location-contact" variant="secondary">{dict.common.contactUs}</ButtonLink>
         </section>
         <section id="venue" className="scroll-mt-28">
@@ -94,6 +86,10 @@ export default async function PrivateDiningPage({ params }: { params: Promise<{ 
             {t.inquireBody}
           </p>
           <ContactActions />
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-primary underline underline-offset-4">
+            <Link href="/gallery">See the dining room</Link>
+            <Link href="/menu">View the menu</Link>
+          </div>
         </Container>
       </section>
     </>

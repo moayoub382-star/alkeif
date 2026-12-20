@@ -1,13 +1,13 @@
 import { ContactActions } from "@/components/shared/ContactActions";
+import { Link } from "@/i18n/Link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Media } from "@/components/ui/Media";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { PageSchema } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { events } from "@/content/events";
 import { interior } from "@/content/media";
 import { site } from "@/content/site";
@@ -35,15 +35,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd(
-          [
-            { name: dict.common.home, href: "/" },
-            { name: dict.meta.events.title, href: "/events" },
-          ],
-          locale
-        )}
-      />
+      <PageSchema path="/events" name={dict.meta.events.title} locale={locale} home={dict.common.home} />
 
       <PageHero eyebrow={t.eyebrow} title={t.title} />
 
@@ -54,6 +46,10 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
               <h2 className="text-headline font-display text-text-primary">{t.emptyTitle}</h2>
               <p className="mt-6 max-w-md text-base leading-[1.8] text-text-secondary md:text-lg">{t.emptyDescription}</p>
               <ContactActions />
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-primary underline underline-offset-4">
+                <Link href="/menu">View the menu</Link>
+                <Link href="/location-contact">Hours & directions</Link>
+              </div>
               <ButtonLink href="/private-dining" variant="tertiary" arrow className="mt-4 block w-fit">
                 {t.cta}
               </ButtonLink>

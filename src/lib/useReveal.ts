@@ -21,7 +21,7 @@ export function useReveal<T extends HTMLElement>(options?: { delay?: number; roo
     if (!node) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
+    if (reduceMotion || typeof IntersectionObserver === "undefined") {
       // Deferred into a callback (rather than calling setInView synchronously
       // here) so the state update never happens directly in the effect body.
       const raf = requestAnimationFrame(() => setInView(true));
@@ -31,7 +31,12 @@ export function useReveal<T extends HTMLElement>(options?: { delay?: number; roo
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        // Only arm an animation after a working observer reports that this
+        // element is below the fold. Never hide content already on screen.
+        if (!entry.isIntersecting) {
+          if (entry.boundingClientRect.top >= window.innerHeight) node.dataset.motionReady = "true";
+          return;
+        }
         observer.disconnect();
         const delay = options?.delay ?? 0;
         if (delay > 0) {
@@ -47,6 +52,7 @@ export function useReveal<T extends HTMLElement>(options?: { delay?: number; roo
     return () => {
       observer.disconnect();
       if (timer) clearTimeout(timer);
+      delete node.dataset.motionReady;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

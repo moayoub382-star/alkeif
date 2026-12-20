@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { Email, LegalArticle, Phone } from "../LegalArticle";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,6 +24,7 @@ export default async function AccessibilityPage({ params }: { params: Promise<{ 
   const dict = getDictionary(locale);
   return (
     <LegalArticle title={dict.meta.accessibility.title}>
+      <PageSchema path="/legal/accessibility" name={dict.meta.accessibility.title} locale={locale} />
       <p>
         If you have difficulty using the {site.name[locale]} website, call <Phone /> or email{" "}
         <Email />. You can ask for menu details, prices, hours, directions or help planning your visit.

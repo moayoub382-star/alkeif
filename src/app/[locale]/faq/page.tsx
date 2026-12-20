@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/Link";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { PageSchema } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/schema";
 import { faqItems } from "@/content/faq";
 import { site } from "@/content/site";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -30,16 +29,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
 
   return (
     <>
-      <JsonLd data={faqJsonLd(faqItems, locale)} />
-      <JsonLd
-        data={breadcrumbJsonLd(
-          [
-            { name: dict.common.home, href: "/" },
-            { name: dict.meta.faq.title, href: "/faq" },
-          ],
-          locale
-        )}
-      />
+      <PageSchema path="/faq" name={dict.meta.faq.title} locale={locale} home={dict.common.home} />
 
       <PageHero eyebrow={t.eyebrow} title={t.title} />
 

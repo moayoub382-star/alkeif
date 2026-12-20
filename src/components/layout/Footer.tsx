@@ -1,5 +1,6 @@
 "use client";
 
+import { Analytics } from "@/components/seo/Analytics";
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { useDictionary, useLocale } from "@/i18n/DictionaryProvider";
@@ -131,6 +132,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {process.env.NEXT_PUBLIC_GA4_ID && <Analytics />}
           </ul>
         </div>
       </Container>

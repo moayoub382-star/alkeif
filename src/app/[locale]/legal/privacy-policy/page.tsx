@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { Email, LegalArticle, Phone } from "../LegalArticle";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,6 +24,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const dict = getDictionary(locale);
   return (
     <LegalArticle title={dict.meta.privacyPolicy.title}>
+      <PageSchema path="/legal/privacy-policy" name={dict.meta.privacyPolicy.title} locale={locale} />
       <p>
         This policy explains what information {site.name[locale]} may receive when you visit our website
         or use its links to contact our Las Vegas restaurant.
@@ -51,8 +53,10 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
       <h2>Optional analytics and your choices</h2>
       <p>
         If Google Analytics is enabled, the site loads it only after you opt in. It may use cookies
-        and device identifiers to measure page views and clicks on phone, directions and WhatsApp
-        links. These click events do not include the contents of your calls or messages.
+        and device identifiers to measure page views, referral sources and clicks on menus, directions
+        and contact links. These events exclude the contents of your calls and messages.
+        When available, use Analytics preferences in the footer to allow, decline or turn off
+        analytics. Your browser stores your choice on this device when storage is available.
       </p>
       <p>
         You can block or clear cookies in your browser. This may affect embedded maps. Google’s{" "}

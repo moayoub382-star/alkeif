@@ -1,3 +1,5 @@
+import { PageSchema } from "@/components/seo/JsonLd";
+import { site } from "@/content/site";
 import { Occasions } from "@/components/home/Occasions";
 import { Hero } from "@/components/home/Hero";
 import { MenuPreview } from "@/components/home/MenuPreview";
@@ -9,6 +11,7 @@ import { Contact } from "@/components/home/Contact";
 export default function Home() {
   return (
     <>
+      <PageSchema path="/" name={site.name.en} locale="en" />
       <Hero />
       <MenuPreview />
       <Experience />

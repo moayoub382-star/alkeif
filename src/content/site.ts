@@ -60,7 +60,7 @@ export const site = {
     // suite number — this note adds an arrival cue, not another repetition
     // of it.
     landmark: {
-      en: "Look for the ALKEIF signage at the entrance.",
+      en: "On South Jones Boulevard, look for the ALKEIF sign at the entrance to Suite 11.",
     } satisfies LocalizedText,
   },
 

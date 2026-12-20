@@ -46,6 +46,7 @@ export function MenuPreview() {
               <Link href="/menu#hookah">Hookah & Happy Hour</Link>
               <Link href="/menu#hot-coffee">Fresh coffee</Link>
               <Link href="/menu#fruit-blends">Handcrafted smoothies</Link>
+              <Link href="/menu#desserts">Desserts</Link>
             </div>
           </div>
 

@@ -369,7 +369,7 @@ export const en = {
       title: "Menu",
       seoTitle: "Food, Coffee & Hookah Menu | Alkeif Las Vegas",
       description:
-        "Compare cash and non-cash prices at Alkeif’s Las Vegas restaurant and hookah lounge. Explore burgers, pasta, fruit blends, coffee and Mazaya Happy Hour.",
+        "Explore Alkeif’s Las Vegas menu for burgers, pasta, desserts, coffee, fruit blends and Mazaya Hookah Happy Hour. See cash and non-cash prices.",
     },
     ourStory: {
       title: "Our Story",
@@ -397,15 +397,15 @@ export const en = {
     },
     events: {
       title: "Events",
-      seoTitle: "Sports & Private Events in Las Vegas | Alkeif",
+      seoTitle: "Sports Viewing & Game Nights in Las Vegas | Alkeif",
       description: (name: string) =>
-        `Ask about sporting events at ${name} in Las Vegas, plan a birthday dinner or inquire about venue rental for a private gathering.`,
+        `Watching a game in Las Vegas? Contact ${name} with the teams and start time to check the broadcast and group seating.`,
     },
     faq: {
       title: "FAQ",
-      seoTitle: "FAQ | Alkeif Restaurant & Lounge Las Vegas",
+      seoTitle: "Dining & Reservation FAQ | Alkeif Las Vegas",
       description: (name: string) =>
-        `Answers about hours, location, walk-ins, private events and dining at ${name}, ${street}, ${site.address.city}.`,
+        `Find hours, phone reservations, walk-in information, Happy Hour and private dining answers for ${name} in Las Vegas.`,
     },
     locationContact: {
       title: "Location & Hours",
